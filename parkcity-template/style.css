@@ -130,3 +130,47 @@ input:focus{outline:none;border-color:var(--gold);background:#fff}
 .video img{opacity:.8}
 .show figure.slot-speaker img{object-position:50% 45%}
 @media(max-width:799px){.show figure.slot-speaker:last-child{aspect-ratio:4/5}}
+/* rev2 hero: Charlie visible first, text never covers his face */
+.hero-charlie{display:block;min-height:0;padding:0;background:var(--black)}
+.hero-charlie:after{display:none}
+.hero-charlie>img{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/3.4;object-fit:cover;object-position:38% 0%;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+.hero-charlie .wrap{padding-top:0;margin-top:-56px;padding-bottom:44px}
+@media(min-width:900px){
+ .hero-charlie{display:grid;grid-template-columns:1fr 1fr;align-items:center;max-width:1180px;margin:0 auto;gap:40px;padding:24px 20px 56px}
+ .hero-charlie>img{order:2;aspect-ratio:4/4.4;border-radius:20px;object-position:40% 10%;-webkit-mask-image:none;mask-image:none}
+ .hero-charlie .wrap{margin:0;padding:0}
+ .hero-charlie h1{font-size:88px}
+}
+/* rev3: flyer banner hero (Charlie center/largest) */
+.hero-banner{display:block;min-height:0;padding:0;background:var(--black)}
+.hero-banner:after{display:none}
+.banner{position:relative}
+.banner img{position:static;width:100%;height:auto;display:block;aspect-ratio:9/10;object-fit:cover}
+.banner-head{position:absolute;left:0;right:0;top:0;padding:22px 20px 0;text-align:center;background:linear-gradient(rgba(7,7,7,.75),rgba(7,7,7,0))}
+.banner-head h1{font-size:clamp(54px,15vw,120px);margin-top:8px;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+.banner-head .eyebrow{color:var(--gold)}
+.hero-banner .wrap{position:relative;padding:0 20px 44px;margin-top:-30px;text-align:center}
+.hero-banner .lead{margin-left:auto;margin-right:auto}
+.hero-banner .facts,.hero-banner .hero-ig{justify-content:center}
+.hero-sub{font-size:clamp(30px,8vw,52px);margin-bottom:12px}
+.hero-sub span{color:var(--gold)}
+@media(min-width:800px){
+ .banner img{aspect-ratio:16/9;max-height:720px}
+ .banner-head{padding-top:36px}
+ .banner-head h1{font-size:110px}
+ .banner-head h1 br{display:none}
+}
+.book{display:flex;gap:14px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px}
+.book-ic{width:44px;height:44px;border-radius:10px;background:var(--gold);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.book p{margin:0}
+.book small{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#a7a19a}
+.book b{font-family:var(--display);font-weight:400;font-size:26px;line-height:1;display:block;color:#fff}
+.book span{display:block;font-size:13px;color:#d9d4cc;margin-top:2px}
+.book .ig{color:var(--gold);margin-top:6px;font-size:12px}
+@media(min-width:800px){.speakers{grid-template-columns:repeat(3,1fr)}.book{grid-column:1/-1}}
+.top img{height:40px}
+.speakers .book{background:var(--ink);border:0;color:#fff;display:flex}
+.speakers .book span{color:#d9d4cc}
+.speakers .book .ig{color:var(--gold)}
+.speakers .book small{color:#a7a19a}
+.speakers .book .book-ic{color:#111;margin:0}
