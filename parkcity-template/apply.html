@@ -1,0 +1,38 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Reserve Your Seat | The Mission Project in Park City</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="demo-bar">Template preview &middot; not a live checkout</div><header class="top"><a href="index.html"><img src="img/logo.png" alt="The Mission Project"></a><span class="steps">Step 2 of 3</span></header>
+<section style="padding-top:24px"><div class="wrap">
+<div class="eyebrow">Park City &middot; Jan 20&ndash;22, 2027</div><h2 style="margin:8px 0 22px">Reserve Your Seat.</h2>
+<div class="two">
+<form class="card" action="confirmed.html" onsubmit="location.href='confirmed.html';return false">
+<span class="stepn">1 &middot; Your details</span>
+<label for="n">Full name</label><input id="n" autocomplete="name" placeholder="First and last name" required>
+<label for="p">Mobile number</label><input id="p" type="tel" autocomplete="tel" placeholder="(555) 555-5555" required>
+<label for="m">Email</label><input id="m" type="email" autocomplete="email" placeholder="you@email.com" required>
+<div style="margin-top:26px"><span class="stepn">2 &middot; Checkout</span></div>
+<div class="pay"><b>Payment form embeds here (Stripe / Onyx)</b><span>Demo block only. No card details are collected on this template.</span></div>
+<div style="text-align:center;margin-top:22px"><button class="btn" type="submit">Reserve My Seat &middot; $7,500</button>
+<div class="trust"><span>&#128274; Secure checkout</span><span>Ask about payment plans</span></div></div>
+</form>
+<aside class="sum"><div class="eyebrow">Your investment</div><div class="price">$7,500</div>
+<div style="color:#cfcac2;font-size:14px">Park City retreat &middot; 3 days &middot; Application only</div><hr>
+<ul class="ticks"><li>3-day marketing &amp; branding mastermind, Jan 20&ndash;22, 2027</li><li>2&frac12;-hour marketing workshop with Charlie Rocket</li><li>Build a brand around your mission with Jenn Drummond</li><li>Erik Rock teaches The Game: take the mic as the voice of your brand</li><li>You take the mic, and our team films your message</li><li>Jan 22: the group at Shaun White&rsquo;s Snow League halfpipe</li><li>The Mission Project giveback (Park City&rsquo;s cause is a surprise)</li><li>A small room: shared meals and real time with the speakers</li></ul><hr>
+<div class="row"><span>Total today</span><span style="color:var(--gold)">$7,500</span></div>
+<div class="mini"><img src="img/t-nate-yoder.jpg" alt="Nate Yoder"><div><q>I joined the Mission Project in 2026, and it honestly changed my life.</q><small>Nate Yoder</small></div></div>
+</aside></div></div></section>
+<section class="carousel"><h3>Inside The Mission Project</h3>
+<div class="track" id="track"><img src="img/gallery-packed-room.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/gallery-dinner.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/gallery-tebow.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/gallery-carpet.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/gallery-coffey.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/gallery-connecting.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/gallery-on-stage.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/gallery-room.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/gallery-speaker-blue.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/gallery-lodge.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/gallery-mic.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/stage-firefighters.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/stage-speaker-beige.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/stage-singer.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/stage-headset.jpg" alt="Past Mission Project event" loading="lazy"><img src="img/stage-ocean-sunset.jpg" alt="Past Mission Project event" loading="lazy"></div></section>
+<footer>&copy; 2026 The Mission Project &middot; Park City, Utah &middot; January 20&ndash;22, 2027</footer>
+<script>(function(){var t=document.getElementById('track');if(!t)return;var p=false,last=0;
+t.innerHTML+=t.innerHTML;
+['pointerdown','touchstart','mouseenter'].forEach(function(ev){t.addEventListener(ev,function(){p=true},{passive:true})});
+['pointerup','touchend','mouseleave'].forEach(function(ev){t.addEventListener(ev,function(){setTimeout(function(){p=false},1500)},{passive:true})});
+t.style.scrollSnapType='none';
+function step(ts){if(!last)last=ts;var dt=ts-last;last=ts;if(!p){t.scrollLeft+=dt*0.04;if(t.scrollLeft>=t.scrollWidth/2)t.scrollLeft-=t.scrollWidth/2;}requestAnimationFrame(step)}
+if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(step);})();</script>
+</body></html>
