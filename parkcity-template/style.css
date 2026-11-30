@@ -302,3 +302,47 @@ input:focus{outline:none;border-color:var(--gold);background:#fff}
 .hero-flyer .hero-ig>span:first-child{flex-basis:100%}
 .hero-flyer .boxcta{margin-top:16px}
 .hero-flyer .hf-copy{margin-top:18px}
+/* rev7: flyer banner hero (cropped middle of Danny's flyer) + live HTML below */
+.hero-banner{display:block;min-height:0;padding:0;background:#070707;overflow:hidden}
+.hero-banner:after{display:none}
+.hb{max-width:1180px;margin:0 auto}
+.hb-frame{position:relative;width:100%;margin:0 auto;line-height:0}
+.hb-frame img{width:100%;height:auto;display:block}
+.hb-frame:before,.hb-frame:after{content:"";position:absolute;left:0;right:0;z-index:2;pointer-events:none}
+.hb-frame:before{top:0;height:44px;background:linear-gradient(#070707,rgba(7,7,7,0))}
+.hb-frame:after{bottom:0;height:14px;background:linear-gradient(rgba(7,7,7,0),rgba(7,7,7,.85))}
+.hb-below{text-align:center;padding:22px 20px 44px}
+.hb-below .hf-date{color:var(--gold);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.hb-below .hf-date i{font-style:normal;opacity:.5;margin:0 6px}
+.hb-below .hero-sub{margin-top:10px}
+.hb-below .hero-ig,.hb-below .facts{justify-content:center}
+.hb-below .lead{margin-left:auto;margin-right:auto}
+@media(min-width:900px){
+ .hb{display:grid;grid-template-columns:561px 1fr;gap:56px;align-items:center;padding:36px 40px 56px}
+ .hb-frame{border-radius:18px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06)}
+ .hb-frame:before,.hb-frame:after{display:none}
+ .hb-below{text-align:left;padding:0}
+ .hb-below .hero-ig,.hb-below .facts{justify-content:flex-start}
+ .hb-below .lead{margin-left:0}
+ .hb-below .btn{width:auto}
+}
+/* rev7: full flyer in the big showcase slot */
+.show figure.slot-park-city-night{aspect-ratio:1122/1402;background:#0b1026}
+.show figure.slot-park-city-night img{object-fit:contain}
+@media(min-width:800px){.show figure.slot-park-city-night{aspect-ratio:1122/1402}}
+.show figure.slot-embrace img{object-position:50% 30%}
+/* rev7: keynote logo strip */
+.trusted{margin-top:22px;padding-top:18px;border-top:1px solid rgba(0,0,0,.08);text-align:center}
+.tr-h{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#7b766e}
+.tr-logos{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 22px;margin:12px auto 0;max-width:880px;padding:0}
+.tr-logos li{display:flex;align-items:center;height:26px}
+.tr-logos img{height:22px;width:auto;max-width:86px;object-fit:contain;filter:brightness(0);opacity:.62}
+.tr-logos .l-nascar img,.tr-logos .l-ted img{height:13px}
+.tr-logos .l-adobe img{height:15px}
+.tr-logos .l-realtor img{height:20px}
+.tr-logos .l-eo img{height:20px}
+.tr-logos .l-veecon img{height:26px}
+@media(min-width:800px){.tr-logos{gap:14px 34px}.tr-logos img{height:26px;max-width:110px}.tr-logos .l-nascar img,.tr-logos .l-ted img{height:15px}.tr-logos .l-adobe img{height:18px}.tr-logos .l-veecon img{height:30px}}
+.tr-logos .l-ted img{height:17px}
+@media(min-width:800px){.tr-logos{max-width:none;gap:14px 26px}.tr-logos img{height:24px;max-width:100px}.tr-logos .l-ted img{height:18px}.tr-logos .l-nascar img{height:14px}.tr-logos .l-veecon img{height:28px}.tr-logos .l-realtor img{height:22px}}
+.show figure.slot-park-city-night figcaption{display:none}
