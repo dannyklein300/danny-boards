@@ -398,3 +398,6 @@ input:focus{outline:none;border-color:var(--gold);background:#fff}
 .tnav svg{display:block;width:20px;height:20px;flex:none}
 .tnav:hover{background:#1f1f22;border-color:#e2c27a;color:#f4c65d}
 .tnav.prev{left:calc(50% - 52px)}.tnav.next{left:calc(50% + 8px)}
+/* t102u video heading */
+.v-h{margin-bottom:6px}
+.lead.v-sub{color:var(--cream,#e9dfc7);font-weight:500;margin:0 0 22px}
