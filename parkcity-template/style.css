@@ -107,3 +107,26 @@ input:focus{outline:none;border-color:var(--gold);background:#fff}
 .ph{outline:2px dashed rgba(226,179,111,.7);outline-offset:-2px}
 @media(max-width:799px){.show figure:last-child:nth-child(even){grid-column:1/-1;aspect-ratio:16/10}}
 @media(min-width:900px){.video{max-width:860px}}
+/* rev2: brand match (amissionproject.com: #070707 bg, Inter body, Bebas Neue heads, #E8DFC8 CTA w/ #1a1a1a text, 6px radius) */
+:root{--gold:#E8DFC8}
+.btn{border-radius:6px;text-transform:uppercase;letter-spacing:.12em;font-size:15px;font-weight:700;color:#1a1a1a;box-shadow:0 10px 30px rgba(232,223,200,.18)}
+.light .eyebrow{color:#61615c}
+.hero-charlie>img{object-position:30% 25%}
+@media(max-width:799px){.hero-charlie{min-height:92vh}.hero-charlie>img{object-position:28% 20%}}
+.hero-ig{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:-4px 0 16px;font-size:13px;color:#d9d4cc}
+.hero-ig span:first-child{font-weight:600}
+.ig{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;text-decoration:none;color:inherit;opacity:.85}
+.ig:hover{opacity:1;text-decoration:underline}
+.fol{font-size:12px;color:#9c968e;margin-left:8px}
+.hero-ig .fol{margin-left:0}
+.igrow{margin-top:8px}
+.t .igrow .ig{color:#cfcac2}
+.speakers div{display:flex;gap:14px;align-items:center}
+.speakers img{width:64px;height:64px;border-radius:50%;flex:none;object-fit:cover;border:2px solid var(--line)}
+.speakers p{margin:0}
+.speakers span{display:block;font-size:13px;line-height:1.4;margin-top:2px}
+.speakers .ig{margin-top:6px;color:var(--ink)}
+.video{cursor:pointer}
+.video img{opacity:.8}
+.show figure.slot-speaker img{object-position:50% 45%}
+@media(max-width:799px){.show figure.slot-speaker:last-child{aspect-ratio:4/5}}
