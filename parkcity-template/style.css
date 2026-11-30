@@ -346,3 +346,50 @@ input:focus{outline:none;border-color:var(--gold);background:#fff}
 .tr-logos .l-ted img{height:17px}
 @media(min-width:800px){.tr-logos{max-width:none;gap:14px 26px}.tr-logos img{height:24px;max-width:100px}.tr-logos .l-ted img{height:18px}.tr-logos .l-nascar img{height:14px}.tr-logos .l-veecon img{height:28px}.tr-logos .l-realtor img{height:22px}}
 .show figure.slot-park-city-night figcaption{display:none}
+/* rev8: Charlie card + his logo strip, then Jenn & Erik */
+.speakers.sp-lead{display:block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;margin-top:22px}
+.speakers.sp-lead>div:first-child{background:none;border:0;padding:0;border-radius:0}
+.speakers.sp-lead .trusted{display:block;background:none;border:0;border-top:1px solid var(--line);border-radius:0;margin-top:14px;padding:12px 0 0}
+.speakers.sp-lead .trusted .tr-logos{margin-top:10px}
+.speakers.sp-two{margin-top:10px}
+@media(min-width:800px){.speakers.sp-two{grid-template-columns:1fr 1fr}}
+.speakers img{object-position:50% 50%}
+.speakers .trusted img{border:0;border-radius:0}
+.speakers .trusted .tr-h{display:block;background:none;border:0;padding:0;border-radius:0}
+/* rev8: page-1 CTA, gold/sunset gradient with glow */
+.btn.btn-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:440px;padding:19px 26px;border-radius:12px;
+ background:linear-gradient(180deg,#ffd77a 0%,#f4b546 48%,#e8892f 100%);color:#1a0f02;font-weight:800;font-size:16px;letter-spacing:.1em;text-transform:uppercase;
+ border:1px solid rgba(255,226,150,.9);text-shadow:0 1px 0 rgba(255,240,200,.5);
+ box-shadow:0 0 0 4px rgba(244,181,70,.14),0 12px 32px rgba(232,137,47,.38),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(150,70,0,.25);
+ position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s,filter .15s}
+.btn.btn-cta:after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:ctaShine 3.6s ease-in-out infinite}
+@keyframes ctaShine{0%,60%{left:-60%}100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.btn.btn-cta:after{animation:none;display:none}}
+.btn.btn-cta:hover{transform:translateY(-2px);filter:brightness(1.05);box-shadow:0 0 0 5px rgba(244,181,70,.2),0 16px 40px rgba(232,137,47,.5),inset 0 1px 0 rgba(255,255,255,.55),inset 0 -2px 0 rgba(150,70,0,.25)}
+.btn.btn-cta:active{transform:translateY(0)}
+.cta-arr{flex:none;transition:transform .15s}
+.btn.btn-cta:hover .cta-arr{transform:translateX(3px)}
+.cta-urgency{margin-top:12px;font-size:13px;color:#e9dcc3;letter-spacing:.02em}
+.cta-urgency b{color:#f4c65d;font-weight:700}
+.cta-urgency b:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#f4a63b;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 3px rgba(244,166,59,.22)}
+.cta-urgency+.fine{margin-top:4px}
+@media(min-width:900px){.hb-below .btn.btn-cta{width:auto}}
+@media(max-width:480px){.btn.btn-cta{font-size:14px;letter-spacing:.05em;padding:18px 16px;gap:8px}.cta-urgency{font-size:12.5px}}
+/* rev8: Charlie featured headliner card */
+.speakers.sp-lead{position:relative;padding:22px 20px 16px;border:1.5px solid #e2c27a;background:linear-gradient(180deg,#fffaf0,#fff 55%);box-shadow:0 14px 36px rgba(120,80,20,.12),0 0 0 4px rgba(226,194,122,.14)}
+.sp-badge{position:absolute;top:-11px;left:20px;background:linear-gradient(180deg,#ffd77a,#f0a640);color:#1a0f02;font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:4px 10px;border-radius:999px;box-shadow:0 4px 12px rgba(232,137,47,.3)}
+.speakers.sp-lead>div:first-of-type{gap:16px}
+.speakers.sp-lead>div:first-of-type img{width:96px;height:96px;border:3px solid #e2c27a;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.speakers.sp-lead>div:first-of-type b{font-size:36px}
+.speakers.sp-lead>div:first-of-type span{font-size:14.5px;color:#4a4740}
+.speakers.sp-lead>div:first-of-type{background:none;border:0;padding:0}
+.speakers.sp-two>div{padding:12px 14px}
+.speakers.sp-two img{width:56px;height:56px}
+.speakers.sp-two b{font-size:24px}
+@media(min-width:800px){
+ .speakers.sp-lead{padding:30px 34px 20px}
+ .speakers.sp-lead>div:first-of-type img{width:120px;height:120px}
+ .speakers.sp-lead>div:first-of-type b{font-size:46px}
+ .speakers.sp-lead>div:first-of-type span{font-size:16px}
+ .sp-badge{left:34px}
+}
