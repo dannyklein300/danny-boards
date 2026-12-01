@@ -401,3 +401,33 @@ input:focus{outline:none;border-color:var(--gold);background:#fff}
 /* t102u video heading */
 .v-h{margin-bottom:6px}
 .lead.v-sub{color:var(--cream,#e9dfc7);font-weight:500;margin:0 0 22px}
+/* t103u native video + Snow League band */
+.vwrap.vwrap-land{aspect-ratio:3/2;max-width:760px}
+.vwrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;display:block}
+.sl{padding:0 0 56px;background:var(--black)}
+.sl-hero{position:relative;min-height:330px;display:flex;align-items:flex-end;overflow:hidden}
+.sl-hero picture,.sl-hero picture img{position:absolute;inset:0;width:100%;height:100%}
+.sl-hero picture img{object-fit:cover;object-position:50% 40%}
+.sl-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#070707 0%,rgba(7,7,7,0) 22%,rgba(7,7,7,0) 45%,rgba(7,7,7,.78) 80%,#070707 100%)}
+.sl-copy{position:relative;z-index:1;width:100%;padding-bottom:6px}
+.sl-copy h2{font-size:clamp(36px,9vw,64px);line-height:.95;text-shadow:0 2px 18px rgba(0,0,0,.55)}
+.sl-copy h2 span{color:var(--beige)}
+.sl-copy .eyebrow{text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.sl-txt{color:#cfcac2;font-size:16px;line-height:1.55;margin:12px 0 20px;max-width:640px}
+.sl-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:10px}
+.sl-grid figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#111}
+.sl-grid img{width:100%;height:100%;object-fit:cover;display:block}
+.sl-medal{grid-row:span 2}
+.sl-medal img{object-position:50% 20%}
+.sl-pipe,.sl-air{aspect-ratio:4/3}
+.sl-pipe img{object-position:40% 50%}
+.sl-air img{object-position:60% 8%}
+.sl-grid figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;font-size:12px;font-weight:600;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}
+@media(min-width:800px){
+ .sl-hero{min-height:500px}
+ .sl-txt{font-size:17px}
+ .sl-grid{grid-template-columns:.66fr 1.5fr .8fr;grid-template-rows:300px}
+ .sl-medal{grid-row:auto}
+ .sl-pipe,.sl-air{aspect-ratio:auto}
+ .sl-grid figcaption{font-size:13px;padding:26px 14px 10px}
+}
