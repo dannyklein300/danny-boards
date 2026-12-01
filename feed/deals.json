@@ -1,1 +1,1 @@
-{"version": 1, "period": "2026-12", "generated": "2026-12-01T00:42:32-07:00", "totals": {"combined": {"ap": 0, "deals": 0}, "UL": {"ap": 0, "deals": 0}, "SML": {"ap": 0, "deals": 0}}, "deals": []}
+{"version": 1, "period": "2026-12", "generated": "2026-12-01T09:53:46-07:00", "totals": {"combined": {"ap": 827.88, "deals": 1}, "UL": {"ap": 0, "deals": 0}, "SML": {"ap": 827.88, "deals": 1}}, "deals": [{"agent": "Izick Ruiz", "team": "SML", "ap": 827.88, "carrier": "Ethos", "product": "", "time": "2026-12-01T09:53:46-07:00"}]}
