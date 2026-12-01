@@ -444,3 +444,6 @@ input:focus{outline:none;border-color:var(--gold);background:#fff}
 .show figure.slot-halfpipe .ph img{object-position:50% 35%}
 @media(min-width:800px){.pillar .ph{aspect-ratio:auto;flex:1;min-height:300px}.pillar .pt{padding:60px 16px 14px}.pillar .pt span{font-size:26px}.pillar .pt b{font-size:26px}.pillar .pq{font-size:14.5px}}
 @media(max-width:799px){.pillar .pt{padding:30px 10px 9px;background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.7) 40%,rgba(0,0,0,.92) 100%)}.pillar .pt span{font-size:16px}.pillar .pt b{font-size:18px;line-height:1.04}.pillar .pq{font-size:13px}}
+.show figure.slot-comm .ph img{object-position:50% 30%}
+.pillar .pt{padding-top:36px}
+.pillar .pq{color:#d8d3cb}
