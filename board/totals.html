@@ -3,35 +3,35 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Undeniable Life × Self Made Life · December 2026 Team Totals</title>
-<meta name="theme-color" content="#f7f1e7" />
+<title>THE COLLECTIVE · December 2026 Team Totals</title>
+<meta name="theme-color" content="#060709" />
 <link rel="icon" href="assets/sml_icon.png" />
 <style>
 :root{
-  --bg:#faf6ef; --ink:#0b1630; --ink2:#22314f; --muted:#6b7590; --line:rgba(11,22,48,.09); --card:#ffffff;
+  --bg:#060709; --ink:#F4F3F0; --ink2:#D8D9DC; --muted:#8E9298; --line:rgba(255,255,255,.09); --card:rgba(255,255,255,.045);
+  --on:#F4F3F0; --on-fg:#060709;
   --magenta:#e1197a; --orange:#ff7a1a; --gold:#ffb020; --blue:#2165ff; --sky:#3fb6ff; --violet:#7a3cff;
   --ul:linear-gradient(120deg,#e1197a,#ff7a1a 70%,#ffb020);
   --sml:linear-gradient(120deg,#1546d6,#2165ff 55%,#3fb6ff);
   --brand:linear-gradient(100deg,#e1197a 0%,#ff7a1a 28%,#b23cc9 55%,#2165ff 78%,#3fb6ff 100%);
-  --brand-soft:linear-gradient(100deg,rgba(225,25,122,.12),rgba(255,122,26,.1) 30%,rgba(122,60,255,.08) 55%,rgba(33,101,255,.1) 80%,rgba(63,182,255,.12));
+  --brand-soft:linear-gradient(100deg,rgba(225,25,122,.16),rgba(255,122,26,.12) 30%,rgba(122,60,255,.10) 55%,rgba(33,101,255,.14) 80%,rgba(63,182,255,.12));
   --green:#14a06a;
   --font:"Inter","SF Pro Display","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
-  --shadow:0 1px 2px rgba(11,22,48,.04),0 12px 32px rgba(11,22,48,.07);
-  --shadow-lg:0 2px 4px rgba(11,22,48,.04),0 24px 60px rgba(11,22,48,.1);
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.28);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.35),0 24px 60px rgba(0,0,0,.35);
+  --glass:rgba(255,255,255,.045); --glass-border:1px solid rgba(255,255,255,.09);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0; min-height:100vh; color:var(--ink); text-align:center; font-family:var(--font); -webkit-font-smoothing:antialiased; overflow-x:hidden;
   background:
-    radial-gradient(820px 420px at 8% -10%, rgba(225,25,122,.13), transparent 62%),
-    radial-gradient(620px 360px at 34% -6%, rgba(255,122,26,.10), transparent 60%),
-    radial-gradient(620px 360px at 66% -6%, rgba(122,60,255,.07), transparent 60%),
-    radial-gradient(820px 420px at 94% -10%, rgba(33,101,255,.14), transparent 62%),
-    linear-gradient(180deg,#fffdf9 0%, var(--bg) 38%, #f1f2f7 100%);
+    radial-gradient(1000px 560px at 50% -8%, #111318 0%, transparent 68%),
+    radial-gradient(900px 480px at 50% 118%, #101214 0%, transparent 70%),
+    #060709;
 }
 .bg-grid{position:fixed; inset:0; pointer-events:none; opacity:.5;
-  background-image:radial-gradient(rgba(11,22,48,.07) 1px, transparent 1.2px); background-size:22px 22px;
+  background-image:radial-gradient(rgba(255,255,255,.06) 1px, transparent 1.2px); background-size:22px 22px;
   -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 20%,transparent 75%); mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 20%,transparent 75%)}
 .wrap{width:100%; max-width:960px; margin:0 auto; padding:0 16px 64px; position:relative}
 .num{font-weight:900; font-variant-numeric:tabular-nums; letter-spacing:-.02em}
@@ -40,11 +40,11 @@ body{
 /* header */
 header{padding:26px 0 0; display:flex; flex-direction:column; align-items:center}
 .brandbar{display:flex; align-items:center; justify-content:center; max-width:94%; padding:4px 0}
-.brandbar .logo{width:min(600px,100%); height:auto; display:block;
-  filter:drop-shadow(0 1px 1px rgba(11,22,48,.35)) drop-shadow(0 10px 18px rgba(11,22,48,.18)); animation:logoIn .8s cubic-bezier(.2,.9,.3,1.2) both}
+.brandbar .logo{width:min(560px,92%); height:auto; display:block;
+  filter:none; animation:logoIn .8s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes logoIn{from{opacity:0; transform:translateY(-8px) scale(.97)}}
 .eyebrow{display:inline-flex; gap:8px; align-items:center; margin:18px auto 10px; padding:6px 12px; border-radius:999px;
-  font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2); background:rgba(255,255,255,.75); border:1px solid var(--line)}
+  font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--ink2); background:var(--glass); border:var(--glass-border)}
 .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(20,160,106,.18);animation:pulse 1.8s infinite}
 .eyebrow .sep{opacity:.35}
 @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(20,160,106,0)}}
@@ -55,16 +55,16 @@ h1 .grad-text{padding-right:2px}
 .updated b{color:var(--ink2)}
 
 /* tabs */
-.tabs{display:inline-flex; gap:4px; padding:5px; margin:20px auto 20px; border-radius:999px; background:rgba(255,255,255,.85); border:1px solid var(--line); box-shadow:var(--shadow); max-width:100%}
+.tabs{display:inline-flex; gap:4px; padding:5px; margin:20px auto 20px; border-radius:999px; background:var(--glass); border:var(--glass-border); box-shadow:var(--shadow); max-width:100%}
 .tabs a{display:inline-flex; align-items:center; gap:6px; text-decoration:none; color:var(--ink2); font-weight:800; font-size:13px; padding:10px 16px; border-radius:999px; transition:background .2s,color .2s; white-space:nowrap}
-.tabs a:hover{background:rgba(11,22,48,.05)}
-.tabs a.on{background:var(--ink); color:#fff; box-shadow:0 8px 20px rgba(11,22,48,.22)}
+.tabs a:hover{background:rgba(255,255,255,.06)}
+.tabs a.on{background:var(--on); color:var(--on-fg); box-shadow:0 8px 20px rgba(0,0,0,.35)}
 .tabs a.on::before{content:""; width:7px; height:7px; border-radius:50%; background:var(--brand)}
 .tabs a .ext{font-size:10px; opacity:.6}
 @media (max-width:520px){ .tabs{gap:2px; padding:4px} .tabs a{padding:9px 10px; font-size:12px; gap:5px} .tabs a.on::before{width:6px; height:6px} }
 @media (max-width:400px){ .tabs a{padding:8px 8px; font-size:11.5px} }
 
-.panel{background:rgba(255,255,255,.88); border:1px solid rgba(255,255,255,.95); border-radius:26px; box-shadow:var(--shadow-lg); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); padding:24px 22px; position:relative; overflow:hidden}
+.panel{background:var(--glass); border:var(--glass-border); border-radius:26px; box-shadow:var(--shadow-lg); -webkit-backdrop-filter:blur(14px); backdrop-filter:blur(14px); padding:24px 22px; position:relative; overflow:hidden}
 .kicker{font-size:11px; font-weight:900; letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
 .section-title{margin:30px 0 14px; font-size:12px; font-weight:900; letter-spacing:.2em; text-transform:uppercase; color:var(--ink2);
   display:flex; align-items:center; justify-content:center; gap:12px}
@@ -76,7 +76,7 @@ h1 .grad-text{padding-right:2px}
 .hero::before{content:""; position:absolute; inset:0 0 auto 0; height:4px; background:var(--brand)}
 .hero .big{font-size:clamp(40px,8vw,66px); line-height:1.02; margin-top:6px}
 .chips{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px}
-.chip{background:#fff; border:1px solid var(--line); border-radius:16px; padding:11px 8px}
+.chip{background:var(--glass); border:var(--glass-border); border-radius:16px; padding:11px 8px}
 .chip b{display:block; font-size:19px}
 .chip span{font-size:10px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; color:var(--muted)}
 @media (max-width:560px){ .chips{grid-template-columns:1fr 1fr} }
@@ -86,11 +86,11 @@ h1 .grad-text{padding-right:2px}
 .chart-head .s{font-size:12px; font-weight:700; color:var(--muted)}
 .chart-head .s b{color:var(--green)}
 .chart svg{display:block; width:100%; height:auto; overflow:visible}
-.chart .ax{font:700 10px var(--font); fill:#8a93a9}
-.chart .grid{stroke:rgba(11,22,48,.07); stroke-width:1}
+.chart .ax{font:700 10px var(--font); fill:#8E9298}
+.chart .grid{stroke:rgba(255,255,255,.08); stroke-width:1}
 .chart .line{fill:none; stroke:url(#gLine); stroke-width:3; stroke-linecap:round; stroke-linejoin:round}
-.chart .proj{fill:none; stroke:rgba(11,22,48,.22); stroke-width:2; stroke-dasharray:4 6}
-.chart .pt{fill:#fff; stroke-width:2.5}
+.chart .proj{fill:none; stroke:rgba(255,255,255,.25); stroke-width:2; stroke-dasharray:4 6}
+.chart .pt{fill:#16181C; stroke-width:2.5}
 .chart .pt:hover{r:7}
 .chart .now{font:800 10px var(--font); fill:var(--ink2)}
 .drawline{stroke-dasharray:var(--len); stroke-dashoffset:var(--len); animation:draw 1.6s cubic-bezier(.3,.7,.2,1) .2s forwards}
@@ -98,14 +98,14 @@ h1 .grad-text{padding-right:2px}
 .milestone{margin-top:16px}
 .milestone .row{display:flex; justify-content:space-between; font-size:12px; font-weight:800; color:var(--muted); margin-bottom:6px}
 .milestone .row b{color:var(--ink)}
-.mbar{height:12px; border-radius:999px; background:rgba(11,22,48,.07); overflow:hidden}
+.mbar{height:12px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden}
 .mbar i{display:block; height:100%; width:0; border-radius:999px; background:var(--brand); transition:width 1.4s cubic-bezier(.2,.8,.2,1); position:relative; overflow:hidden}
 .mbar i::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent); transform:translateX(-100%); animation:sweep 2.8s ease-in-out infinite}
 @keyframes sweep{60%,100%{transform:translateX(100%)}}
 
 /* team badge under names */
 .tb{display:inline-flex; align-items:center; line-height:1; vertical-align:middle}
-.tb img{height:22px; width:auto; display:block; filter:drop-shadow(0 1px .5px rgba(11,22,48,.45)) drop-shadow(0 3px 5px rgba(11,22,48,.16))}
+.tb img{height:22px; width:auto; display:block; filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
 .tb.sml img{height:28px}
 
 .note{color:var(--muted); font-size:12px; margin-top:22px; line-height:1.65}
@@ -114,26 +114,26 @@ h1 .grad-text{padding-right:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important; transition:none!important}}
 
 .agencies{display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:860px; margin:0 auto}
-.team-card{position:relative; border-radius:26px; padding:22px 18px 18px; background:rgba(255,255,255,.92); border:1px solid var(--line); overflow:hidden;
+.team-card{position:relative; border-radius:26px; padding:22px 18px 18px; background:var(--glass); border:var(--glass-border); overflow:hidden;
   box-shadow:var(--shadow-lg); animation:rise .6s both; display:flex; flex-direction:column; align-items:center}
 .team-card::before{content:""; position:absolute; left:0; right:0; top:0; height:4px}
 .team-card.ul::before{background:var(--ul)} .team-card.sml::before{background:var(--sml)}
-.team-card.ul{background:linear-gradient(180deg,rgba(255,240,246,.95),#fff 42%)}
-.team-card.sml{background:linear-gradient(180deg,rgba(236,244,255,.95),#fff 42%)}
+.team-card.ul{background:linear-gradient(180deg,rgba(225,25,122,.16),rgba(255,255,255,.045) 42%)}
+.team-card.sml{background:linear-gradient(180deg,rgba(33,101,255,.16),rgba(255,255,255,.045) 42%)}
 .team-card.sml{animation-delay:.08s}
 @keyframes rise{from{opacity:0; transform:translateY(12px)}}
 .team-card.sml .tlogo{height:68px}
-.tlogo{height:56px; width:auto; max-width:88%; display:block; margin:10px auto 2px; filter:drop-shadow(0 1px 1px rgba(11,22,48,.4)) drop-shadow(0 8px 14px rgba(11,22,48,.18))}
+.tlogo{height:56px; width:auto; max-width:88%; display:block; margin:10px auto 2px; filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
 .team-card .tap{font-size:clamp(30px,5vw,44px); line-height:1.1; margin:12px 0 2px}
 .team-card.ul .tap{background:var(--ul); -webkit-background-clip:text; background-clip:text; color:transparent}
 .team-card.sml .tap{background:var(--sml); -webkit-background-clip:text; background-clip:text; color:transparent}
 .tap-l{font-size:11px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
 .tstats{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; width:100%; margin-top:16px}
-.tstats div{background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px 6px}
+.tstats div{background:var(--glass); border:var(--glass-border); border-radius:14px; padding:10px 6px}
 .tstats b{display:block; font-size:19px}
 .tstats b small{font-size:12px; color:var(--muted); font-weight:800}
 .tstats span{font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
-.mvp{display:flex; align-items:center; gap:10px; width:100%; margin-top:10px; padding:10px 12px; border-radius:16px; background:#fff; border:1px solid var(--line); text-align:left}
+.mvp{display:flex; align-items:center; gap:10px; width:100%; margin-top:10px; padding:10px 12px; border-radius:16px; background:var(--glass); border:var(--glass-border); text-align:left}
 .mvp .av{width:40px; height:40px; flex:0 0 40px; border-radius:50%; display:grid; place-items:center; color:#fff; font-weight:900}
 .team-card.ul .mvp .av{background:var(--ul)} .team-card.sml .mvp .av{background:var(--sml)}
 .mvp .k{font-size:10px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
@@ -141,14 +141,14 @@ h1 .grad-text{padding-right:2px}
 .mvp .amt{margin-left:auto; font-size:15px}
 
 .tops{display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:860px; margin:0 auto}
-.top-col{background:rgba(255,255,255,.92); border:1px solid var(--line); border-radius:22px; padding:14px; text-align:left; box-shadow:var(--shadow)}
+.top-col{background:var(--glass); border:var(--glass-border); border-radius:22px; padding:14px; text-align:left; box-shadow:var(--shadow)}
 .top-h{display:flex; justify-content:center; padding:8px 6px 12px; margin-bottom:6px; border-bottom:1px solid var(--line)}
 .top-col.sml .top-h img{height:44px}
-.top-h img{height:36px; width:auto; filter:drop-shadow(0 1px 1px rgba(11,22,48,.4)) drop-shadow(0 6px 10px rgba(11,22,48,.16))}
+.top-h img{height:36px; width:auto; filter:drop-shadow(0 2px 8px rgba(0,0,0,.45))}
 .top-col ol{list-style:none; margin:0; padding:0}
 .top-col li{display:flex; align-items:center; gap:10px; padding:9px 4px; border-bottom:1px dashed var(--line); font-weight:800; font-size:14px}
 .top-col li:last-child{border-bottom:0}
-.top-col li .rk{width:26px; height:26px; flex:0 0 26px; border-radius:9px; display:grid; place-items:center; font-size:12px; background:rgba(11,22,48,.06)}
+.top-col li .rk{width:26px; height:26px; flex:0 0 26px; border-radius:9px; display:grid; place-items:center; font-size:12px; background:rgba(255,255,255,.08)}
 .top-col.ul li .rk.g{background:var(--ul); color:#fff} .top-col.sml li .rk.g{background:var(--sml); color:#fff}
 .top-col li .d{color:var(--muted); font-size:11px; font-weight:700}
 .top-col li .a{margin-left:auto; font-size:14px; white-space:nowrap}
@@ -156,7 +156,7 @@ h1 .grad-text{padding-right:2px}
 
 .carriers{max-width:860px; margin:0 auto; text-align:left; padding:18px 20px}
 .cr{display:grid; grid-template-columns:150px 1fr 120px; gap:12px; align-items:center; padding:7px 0; font-weight:800; font-size:13px}
-.cr .bar{height:10px; border-radius:999px; background:rgba(11,22,48,.06); overflow:hidden}
+.cr .bar{height:10px; border-radius:999px; background:rgba(255,255,255,.08); overflow:hidden}
 .cr .bar i{display:block; height:100%; width:0; border-radius:999px; background:var(--brand); transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
 .cr .v{text-align:right; font-variant-numeric:tabular-nums}
 .cr .v small{display:block; font-size:10px; color:var(--muted); font-weight:700}
@@ -173,7 +173,7 @@ h1 .grad-text{padding-right:2px}
 <canvas id="confetti"></canvas>
 <div class="wrap">
   <header>
-    <div class="brandbar"><img class="logo" src="assets/logo_cobrand.png" alt="Undeniable Life × Self Made Life" /></div>
+    <div class="brandbar"><img class="logo" src="assets/logo_collective.png" alt="THE COLLECTIVE" /></div>
     <div class="eyebrow"><span class="dot"></span><span>December 2026</span><span class="sep">•</span><span id="daysLeft"></span></div>
     <h1>Team <span class="grad-text">Totals</span></h1>
     <p class="sub">Combined December growth with a breakdown by agency.</p>
@@ -184,7 +184,7 @@ h1 .grad-text{padding-right:2px}
     <a href="index.html">Leaderboard</a>
     <a href="totals.html" class="on" aria-current="page">Team Totals</a>
     <a href="daily.html">Daily Revenue</a>
-    <a href="https://dannyklein300.github.io/danny-boards/kpis/">KPIs <span class="ext">↗</span></a>
+    <a href="https://ulxsml-kpis.surge.sh">KPIs <span class="ext">↗</span></a>
   </nav>
 <!-- TEAM TOTALS STRIP (month AP + deals per agency; every counted deal, incl. Danny's real deals) -->
 <style>
@@ -374,7 +374,7 @@ function renderGrowthChart(el, opts={}){
     <path d="${area}" fill="url(#gArea)"/>
     <path class="line drawline" d="${path}" style="--len:${Math.ceil(len)}"/>
     ${dots.join('')}
-    <line x1="${lx}" x2="${lx}" y1="${P.t}" y2="${H-P.b}" stroke="rgba(11,22,48,.18)" stroke-dasharray="3 4"/>
+    <line x1="${lx}" x2="${lx}" y1="${P.t}" y2="${H-P.b}" stroke="rgba(255,255,255,.18)" stroke-dasharray="3 4"/>
     <text class="now" x="${Math.min(lx+8,W-P.r-60)}" y="${Math.max(ly-10,P.t+10)}">${money(cum[dd])}</text>
   </svg>`;
 }
