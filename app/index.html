@@ -47,7 +47,7 @@ html.sim-insets #weekly{padding:calc(20px + var(--sat)) 18px calc(20px + var(--s
 #weekly .range{margin:0 0 16px;font-size:13px;font-weight:700;color:#8E9298}
 #weekly ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;text-align:left}
 #weekly li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
-#weekly li .md{font-size:28px;line-height:1;text-align:center}#weekly li .nm{font-size:16px;font-weight:900}#weekly li .tm{font-size:11px;font-weight:800;color:#8E9298}#weekly li .ap{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
+#weekly li .md{font-size:28px;line-height:1;text-align:center}#weekly li .nm{font-size:16px;font-weight:900}#weekly li .tm{font-size:11px;font-weight:800;color:#8E9298;display:flex;align-items:center;gap:6px}#weekly li .tm img{width:16px;height:16px;border-radius:50%;object-fit:cover}#weekly li .ap{font-size:18px;font-weight:900;font-variant-numeric:tabular-nums}
 #weekly li.r1{border-color:rgba(255,176,32,.45);box-shadow:0 0 22px rgba(255,176,32,.18)}#weekly li.r1 .ap{color:#ffb020}
 #weekly li.r2 .ap{color:#cfd5dd}#weekly li.r3 .ap{color:#c27a3e}
 #weekly .ok{margin-top:16px;width:100%;border:0;border-radius:999px;padding:13px 16px;font:800 16px Inter,system-ui,sans-serif;background:#F4F3F0;color:#060709}
@@ -178,7 +178,7 @@ $('#weekly').addEventListener('click',e=>{if(e.target.id==='weekly')closeWeekly(
     let seen='';try{seen=localStorage.getItem(WK_KEY)||''}catch(e){}
     if(!forceWeekly&&seen===w.show_monday)return;
     $('#weekly')._week=w;$('#wkrange').textContent=w.label||'';
-    $('#wklist').innerHTML=w.top3.slice(0,3).map((a,i)=>`<li class="r${i+1}"><span class="md">${MEDAL[i]}</span><span><div class="nm"></div><div class="tm">${TEAM[a.team]||a.team||''}</div></span><span class="ap">${money(a.ap)}</span></li>`).join('');
+    $('#wklist').innerHTML=w.top3.slice(0,3).map((a,i)=>{const n=TEAM[a.team]||a.team||'';const k=a.team==='SML'?'sml':'ul';const ico=n?`<img src="../icons/icon_${k}.png" alt="${n}" title="${n}" width="16" height="16"/>`:'';return `<li class="r${i+1}"><span class="md">${MEDAL[i]}</span><span><div class="nm"></div><div class="tm">${ico}${n}</div></span><span class="ap">${money(a.ap)}</span></li>`}).join('');
     [...$('#wklist').querySelectorAll('.nm')].forEach((el,i)=>{el.textContent=w.top3[i].name});
     $('#weekly').classList.add('on');
   }catch(e){}
