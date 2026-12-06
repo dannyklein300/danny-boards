@@ -1,0 +1,322 @@
+{
+"generated": "2026-12-06T11:48:47-07:00",
+"timezone": "America/Phoenix",
+"weeks": [
+{
+"show_monday": "2026-12-07",
+"show_at": "2026-12-07T08:00:00-07:00",
+"week_start": "2026-11-30",
+"week_end": "2026-12-06",
+"label": "Nov 30 – Dec 6, 2026",
+"top3": [
+{
+"rank": 1,
+"name": "Joe DelPino",
+"team": "SML",
+"ap": 12612.84,
+"deals": 8
+},
+{
+"rank": 2,
+"name": "Logan Knecht",
+"team": "SML",
+"ap": 12390.24,
+"deals": 6
+},
+{
+"rank": 3,
+"name": "Steve Shatkin",
+"team": "SML",
+"ap": 8005.0,
+"deals": 5
+}
+]
+},
+{
+"show_monday": "2026-11-30",
+"show_at": "2026-11-30T08:00:00-07:00",
+"week_start": "2026-11-23",
+"week_end": "2026-11-29",
+"label": "Nov 23 – Nov 29, 2026",
+"top3": [
+{
+"rank": 1,
+"name": "Joe DelPino",
+"team": "SML",
+"ap": 9241.92,
+"deals": 6
+},
+{
+"rank": 2,
+"name": "Chayce Glassow",
+"team": "SML",
+"ap": 7436.16,
+"deals": 5
+},
+{
+"rank": 3,
+"name": "Spencer",
+"team": "SML",
+"ap": 5713.0,
+"deals": 4
+}
+]
+},
+{
+"show_monday": "2026-11-23",
+"show_at": "2026-11-23T08:00:00-07:00",
+"week_start": "2026-11-16",
+"week_end": "2026-11-22",
+"label": "Nov 16 – Nov 22, 2026",
+"top3": [
+{
+"rank": 1,
+"name": "Salote Tupoumalohi",
+"team": "SML",
+"ap": 17640.21,
+"deals": 12
+},
+{
+"rank": 2,
+"name": "Spencer",
+"team": "SML",
+"ap": 8559.0,
+"deals": 5
+},
+{
+"rank": 3,
+"name": "Tyler Lehmann",
+"team": "SML",
+"ap": 7630.0,
+"deals": 2
+}
+]
+},
+{
+"show_monday": "2026-11-16",
+"show_at": "2026-11-16T08:00:00-07:00",
+"week_start": "2026-11-09",
+"week_end": "2026-11-15",
+"label": "Nov 9 – Nov 15, 2026",
+"top3": [
+{
+"rank": 1,
+"name": "Spencer",
+"team": "SML",
+"ap": 16882.0,
+"deals": 9
+},
+{
+"rank": 2,
+"name": "Salote Tupoumalohi",
+"team": "SML",
+"ap": 11308.79,
+"deals": 8
+},
+{
+"rank": 3,
+"name": "Jaiden Javier",
+"team": "SML",
+"ap": 7768.16,
+"deals": 7
+}
+]
+},
+{
+"show_monday": "2026-11-09",
+"show_at": "2026-11-09T08:00:00-07:00",
+"week_start": "2026-11-02",
+"week_end": "2026-11-08",
+"label": "Nov 2 – Nov 8, 2026",
+"top3": [
+{
+"rank": 1,
+"name": "Geno",
+"team": "SML",
+"ap": 8256.0,
+"deals": 2
+},
+{
+"rank": 2,
+"name": "Spencer",
+"team": "SML",
+"ap": 7725.0,
+"deals": 3
+},
+{
+"rank": 3,
+"name": "Chayce Glassow",
+"team": "SML",
+"ap": 6703.92,
+"deals": 4
+}
+]
+},
+{
+"show_monday": "2026-11-02",
+"show_at": "2026-11-02T08:00:00-07:00",
+"week_start": "2026-10-26",
+"week_end": "2026-11-01",
+"label": "Oct 26 – Nov 1, 2026",
+"top3": [
+{
+"rank": 1,
+"name": "Justin McKnight",
+"team": "SML",
+"ap": 14589.0,
+"deals": 4
+},
+{
+"rank": 2,
+"name": "Logan Knecht",
+"team": "SML",
+"ap": 9314.48,
+"deals": 2
+},
+{
+"rank": 3,
+"name": "Johann Kleisch Sr.",
+"team": "SML",
+"ap": 9221.0,
+"deals": 4
+}
+]
+},
+{
+"show_monday": "2026-10-26",
+"show_at": "2026-10-26T08:00:00-07:00",
+"week_start": "2026-10-19",
+"week_end": "2026-10-25",
+"label": "Oct 19 – Oct 25, 2026",
+"top3": [
+{
+"rank": 1,
+"name": "Joe DelPino",
+"team": "SML",
+"ap": 12048.24,
+"deals": 9
+},
+{
+"rank": 2,
+"name": "Geno",
+"team": "SML",
+"ap": 6800.0,
+"deals": 2
+},
+{
+"rank": 3,
+"name": "Izick Ruiz",
+"team": "SML",
+"ap": 6599.64,
+"deals": 6
+}
+]
+},
+{
+"show_monday": "2026-10-19",
+"show_at": "2026-10-19T08:00:00-07:00",
+"week_start": "2026-10-12",
+"week_end": "2026-10-18",
+"label": "Oct 12 – Oct 18, 2026",
+"top3": [
+{
+"rank": 1,
+"name": "Steve Shatkin",
+"team": "SML",
+"ap": 12056.0,
+"deals": 8
+},
+{
+"rank": 2,
+"name": "Jared Timmons",
+"team": "SML",
+"ap": 8991.0,
+"deals": 1
+},
+{
+"rank": 3,
+"name": "Salote Tupoumalohi",
+"team": "SML",
+"ap": 8339.64,
+"deals": 5
+}
+]
+},
+{
+"show_monday": "2026-10-12",
+"show_at": "2026-10-12T08:00:00-07:00",
+"week_start": "2026-10-05",
+"week_end": "2026-10-11",
+"label": "Oct 5 – Oct 11, 2026",
+"top3": [
+{
+"rank": 1,
+"name": "Naki Tupoumalohi",
+"team": "SML",
+"ap": 22126.68,
+"deals": 3
+},
+{
+"rank": 2,
+"name": "Steve Shatkin",
+"team": "SML",
+"ap": 14025.0,
+"deals": 5
+},
+{
+"rank": 3,
+"name": "Justin McKnight",
+"team": "SML",
+"ap": 10758.12,
+"deals": 6
+}
+]
+},
+{
+"show_monday": "2026-10-05",
+"show_at": "2026-10-05T08:00:00-07:00",
+"week_start": "2026-09-28",
+"week_end": "2026-10-04",
+"label": "Sep 28 – Oct 4, 2026",
+"top3": [
+{
+"rank": 1,
+"name": "Geno",
+"team": "SML",
+"ap": 5818.0,
+"deals": 3
+},
+{
+"rank": 2,
+"name": "Justin McKnight",
+"team": "SML",
+"ap": 2985.12,
+"deals": 1
+},
+{
+"rank": 3,
+"name": "Steve Shatkin",
+"team": "SML",
+"ap": 2345.0,
+"deals": 2
+}
+]
+},
+{
+"show_monday": "2026-09-28",
+"show_at": "2026-09-28T08:00:00-07:00",
+"week_start": "2026-09-21",
+"week_end": "2026-09-27",
+"label": "Sep 21 – Sep 27, 2026",
+"top3": []
+},
+{
+"show_monday": "2026-09-21",
+"show_at": "2026-09-21T08:00:00-07:00",
+"week_start": "2026-09-14",
+"week_end": "2026-09-20",
+"label": "Sep 14 – Sep 20, 2026",
+"top3": []
+}
+]
+}

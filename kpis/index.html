@@ -447,6 +447,35 @@ body.cal-open{overflow:hidden}
 .toast{position:fixed; left:50%; top:18px; transform:translate(-50%,-140%); z-index:41; background:var(--ink); color:#fff; padding:12px 18px; border-radius:14px; font-weight:800; font-size:14px; box-shadow:0 18px 40px rgba(7,21,40,.3); transition:transform .45s cubic-bezier(.2,1.4,.4,1), opacity .3s; max-width:90vw; opacity:0; visibility:hidden}
 .toast.show{transform:translate(-50%,0); opacity:1; visibility:visible}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important; transition:none!important}}
+
+
+/* dark-contrast: readable pills, tabs, and form fields on the dark theme (2026-12-06) */
+.tabs{background:#16181C;border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.tabs a{color:#D8D9DC}
+.tabs a:hover{background:rgba(255,255,255,.08);color:#F4F3F0}
+.tabs a.on{background:#F4F3F0;color:#060709;box-shadow:none}
+.eyebrow{background:#16181C;color:#D8D9DC;border:1px solid rgba(255,255,255,.16)}
+.pill{background:#16181C;color:#D8D9DC;border:1px solid rgba(255,255,255,.16)}
+.pill:hover{color:#F4F3F0}
+.pill.active{background:#F4F3F0;color:#060709;border-color:#F4F3F0;box-shadow:none}
+.checkout input,.checkout select,.combo input[type=text],.newagent input,
+input[type=text],input[type=number],input[type=date],input[type=tel],select,textarea{
+  background:#16181C;color:#F4F3F0;border:1.5px solid rgba(255,255,255,.22);color-scheme:dark;caret-color:#F4F3F0;
+}
+.checkout input::placeholder,.combo input::placeholder,.newagent input::placeholder,
+input::placeholder,textarea::placeholder{color:#9AA0A6;opacity:1}
+.checkout select:focus,.checkout input:focus,.combo input:focus,input:focus,select:focus{
+  outline:0;border-color:#ffb020;box-shadow:0 0 0 4px rgba(255,176,32,.2)
+}
+.combo.ok input[type=text]{background:#16181C;border-color:rgba(34,211,138,.55)}
+.combo-list{background:#16181C;color:#F4F3F0;border:1px solid rgba(255,255,255,.16)}
+.combo-list li{color:#F4F3F0}
+.combo-list li.act,.combo-list li:hover{background:rgba(255,255,255,.08);color:#F4F3F0}
+.combo-clear{background:rgba(255,255,255,.08);color:#D8D9DC}
+.newagent{background:rgba(22,24,28,.95)}
+.newagent .seg label{background:#16181C;color:#F4F3F0}
+.newagent .addbtn{background:#F4F3F0;color:#060709}
+
 </style>
 <!--collective-app--><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Collective"></head>
 <body>
