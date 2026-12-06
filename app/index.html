@@ -14,10 +14,12 @@
 <style>
 :root{--bar:58px;--bg:#060709;--sat:0px;--sab:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;width:100%;background:var(--bg);color:#F4F3F0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
-/* Fill the screen with position:fixed;inset:0 — no 100vh/dvh (those run short in iOS standalone). */
-#app{position:fixed;inset:0;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;background:var(--bg);
-  padding-top:calc(8px + env(safe-area-inset-top, 0px))}
+html,body{margin:0;width:100%;background:var(--bg);color:#F4F3F0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;
+  height:100%;height:100vh;height:100lvh;min-height:-webkit-fill-available;height:calc(100% + env(safe-area-inset-top, 0px))}
+/* Don't use inset:0 / bottom:0 — iOS standalone + black-translucent shortens that box. Size from the top with a real pixel height. */
+#app{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%;display:flex;flex-direction:column;background:var(--bg);box-sizing:border-box;
+  height:100vh;height:100lvh;min-height:-webkit-fill-available;height:var(--app-h, 100vh);
+  padding-top:calc(8px + env(safe-area-inset-top, 0px));padding-bottom:0}
 html.sim-insets #app{padding-top:calc(8px + var(--sat))}
 #hint{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top, 0px));z-index:30;display:none;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:#16181C;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.6);font-size:13px;font-weight:700;line-height:1.3}
 html.sim-insets #hint{top:calc(8px + var(--sat))}
@@ -26,9 +28,11 @@ html.sim-insets #hint{top:calc(8px + var(--sat))}
 #frames{flex:1;min-height:0;position:relative;width:100%;background:var(--bg)}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg);display:none}
 iframe.on{display:block}
-#tabs{flex:0 0 auto;display:flex;align-items:stretch;width:100%;min-height:var(--bar);background:var(--bg);border-top:1px solid rgba(255,255,255,.1);z-index:10;
+#tabs{position:relative;flex:0 0 auto;display:flex;align-items:stretch;width:100%;min-height:var(--bar);background:var(--bg);border-top:1px solid rgba(255,255,255,.1);z-index:10;
   padding-bottom:env(safe-area-inset-bottom, 0px)}
 html.sim-insets #tabs{padding-bottom:var(--sab)}
+/* Same-color extension below the bar so any leftover sliver still looks like the tab bar, not a dead band. */
+#tabs::after{content:"";position:absolute;left:0;right:0;top:100%;height:50vh;background:var(--bg);pointer-events:none}
 #tabs button{flex:1;height:var(--bar);border:0;background:transparent;color:#8E9298;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:800 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;padding:0;margin:0}
 #tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 #tabs button.on{color:#F4F3F0}#tabs button.on svg{stroke:#ffb020}
@@ -74,6 +78,39 @@ html.sim-insets #weekly{padding:calc(20px + var(--sat)) 18px calc(20px + var(--s
 /* Test hook: window.__collectiveInsets(47,34) simulates a translucent iPhone; (0,34) an opaque status bar. */
 window.__collectiveInsets=function(t,b){const r=document.documentElement;if(t==null&&b==null){r.classList.remove('sim-insets');return}r.style.setProperty('--sat',(+t||0)+'px');r.style.setProperty('--sab',(+b||0)+'px');r.classList.add('sim-insets')};
 const Q=new URLSearchParams(location.search);
+function isStandalone(){return !!(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone)}
+function probeInset(side,cssVar){
+  if(document.documentElement.classList.contains('sim-insets'))return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(cssVar))||0;
+  const d=document.createElement('div');
+  d.style.cssText='position:fixed;visibility:hidden;pointer-events:none;padding-'+side+':env(safe-area-inset-'+side+', 0px)';
+  (document.body||document.documentElement).appendChild(d);
+  const key='padding'+side.charAt(0).toUpperCase()+side.slice(1);
+  const n=parseFloat(getComputedStyle(d)[key])||0;d.remove();return n
+}
+function cssViewportH(){
+  const p=document.createElement('div');
+  p.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;width:0;height:100vh';
+  document.documentElement.appendChild(p);
+  const vh=p.getBoundingClientRect().height;
+  try{p.style.height='100lvh'}catch(e){}
+  const lvh=p.getBoundingClientRect().height;
+  p.remove();
+  return Math.max(vh||0,lvh||0)
+}
+window.__collectiveFit=function(){
+  const vv=window.visualViewport;
+  const cand=[window.innerHeight,document.documentElement.clientHeight,vv?(vv.height+(vv.offsetTop||0)):0,cssViewportH()];
+  if(isStandalone())cand.push(window.outerHeight,screen.height,screen.availHeight);
+  const h=Math.max(0,...cand.filter(n=>n&&isFinite(n)));
+  document.documentElement.style.setProperty('--app-h',Math.round(h)+'px');
+  if(window.__collectiveDebug)window.__collectiveDebug();
+  return h
+};
+['resize','orientationchange','pageshow'].forEach(ev=>addEventListener(ev,()=>window.__collectiveFit(),{passive:true}));
+if(window.visualViewport){visualViewport.addEventListener('resize',()=>window.__collectiveFit(),{passive:true});visualViewport.addEventListener('scroll',()=>window.__collectiveFit(),{passive:true})}
+window.__collectiveFit();
+setTimeout(window.__collectiveFit,0);
+setTimeout(window.__collectiveFit,300);
 const TABS={live:'../kpis/mobile.html',board:'../board/',teams:'../board/totals.html',daily:'../board/daily.html',kpis:'../kpis/'};
 const $=s=>document.querySelector(s),F=$('#frames');let cur='live';
 function tabSrc(t){const u=new URL(TABS[t],location.href);if(t==='live'){if(Q.get('banner'))u.searchParams.set('banner',Q.get('banner'));if(Q.get('nontfy'))u.searchParams.set('nontfy','1');if(Q.get('nosw'))u.searchParams.set('nosw','1')}return u.pathname+u.search}
@@ -87,6 +124,28 @@ document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',
 let start='live';try{start=(location.hash||'').replace(/^#/,'').split('?')[0]||Q.get('tab')||'live'}catch(e){}
 if(start==='weekly')start='live';
 show(start);
+window.__collectiveFit();
+if(Q.has('debug')){
+  const box=document.createElement('pre');box.id='dbg';
+  box.style.cssText='position:fixed;left:8px;right:8px;top:calc(8px + env(safe-area-inset-top, 0px));z-index:9999;background:rgba(0,0,0,.84);color:#9ef7c0;font:11px/1.4 ui-monospace,Menlo,monospace;padding:8px 10px;border-radius:10px;max-height:46vh;overflow:auto;white-space:pre-wrap;pointer-events:none';
+  document.body.appendChild(box);
+  window.__collectiveDebug=function(){
+    const app=document.getElementById('app'),tabs=document.getElementById('tabs'),vv=window.visualViewport;
+    const ar=app?app.getBoundingClientRect():{},tr=tabs?tabs.getBoundingClientRect():{};
+    const as=app?getComputedStyle(app):{},ts=tabs?getComputedStyle(tabs):{};
+    box.textContent=[
+      'standalone='+isStandalone()+'  --app-h='+getComputedStyle(document.documentElement).getPropertyValue('--app-h').trim(),
+      'innerH='+innerHeight+'  outerH='+outerHeight+'  clientH='+document.documentElement.clientHeight,
+      'screenH='+screen.height+'  availH='+screen.availHeight,
+      'vv.h='+(vv&&Math.round(vv.height))+'  vv.offsetTop='+(vv&&Math.round(vv.offsetTop||0))+'  vv.scale='+(vv&&vv.scale),
+      'sat='+probeInset('top','--sat')+'  sab='+probeInset('bottom','--sab'),
+      'app top/bot/h='+[ar.top,ar.bottom,ar.height].map(v=>Math.round(v||0)).join('/')+'  padT='+as.paddingTop,
+      'tabs top/bot/h='+[tr.top,tr.bottom,tr.height].map(v=>Math.round(v||0)).join('/')+'  padB='+ts.paddingBottom,
+      'gap below tabs: inner='+Math.round((innerHeight||0)-(tr.bottom||0))+'  screen='+Math.round((screen.height||0)-(tr.bottom||0))
+    ].join('\n');
+  };
+  window.__collectiveDebug();
+}
 /* install hint — hidden once the app is on the home screen */
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const ua=navigator.userAgent,iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
