@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
+<title>The Collective</title>
+<meta name="theme-color" content="#060709"/><meta name="color-scheme" content="dark"/>
+<link rel="manifest" href="../manifest.webmanifest"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/><meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/><meta name="apple-mobile-web-app-title" content="Collective"/>
+<link rel="icon" type="image/png" href="../icons/favicon-32.png"/>
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png"/>
+<meta property="og:title" content="The Collective"><meta property="og:description" content="Live leaderboards for The Collective. Add to your Home Screen.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://the-collective-leaderboard.surge.sh/app/">
+<meta property="og:image" content="https://the-collective-leaderboard.surge.sh/assets/og-leaderboard.png"><meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px);--bar:58px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#060709;color:#F4F3F0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none}
+#top{position:fixed;left:0;right:0;top:0;height:var(--sat);background:#060709;z-index:5}
+#hint{position:fixed;left:10px;right:10px;top:calc(var(--sat) + 8px);z-index:30;display:none;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:#16181C;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.6);font-size:13px;font-weight:700;line-height:1.3}
+#hint.on{display:flex}#hint img{width:34px;height:34px;border-radius:8px}#hint .tx{flex:1}#hint b{color:#fff}
+#hint button{border:0;border-radius:99px;padding:8px 14px;font-weight:800;font-size:13px;background:#F4F3F0;color:#0b0c0e}#hint button.x{background:transparent;color:#8E9298;padding:6px 8px;font-size:18px}
+#frames{position:fixed;left:0;right:0;top:var(--sat);bottom:calc(var(--bar) + var(--sab))}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#060709;display:none}
+iframe.on{display:block}
+#tabs{position:fixed;left:0;right:0;bottom:0;height:calc(var(--bar) + var(--sab));padding-bottom:var(--sab);display:flex;background:rgba(10,11,13,.96);border-top:1px solid rgba(255,255,255,.1);z-index:10;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+#tabs button{flex:1;border:0;background:none;color:#8E9298;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:800 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;padding:0}
+#tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#tabs button.on{color:#F4F3F0}#tabs button.on svg{stroke:#ffb020}
+</style></head>
+<body>
+<div id="top"></div>
+<div id="hint"><img src="../icons/icon-192.png" alt=""/><div class="tx" id="hinttx"></div><button id="hintbtn" style="display:none">Install</button><button class="x" id="hintx" aria-label="Dismiss">✕</button></div>
+<div id="frames"></div>
+<nav id="tabs">
+<button data-t="live"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Live</button>
+<button data-t="board"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Board</button>
+<button data-t="teams"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.5 6 5.5"/></svg>Teams</button>
+<button data-t="daily"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Daily</button>
+<button data-t="kpis"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>KPIs</button>
+</nav>
+<script>
+const TABS={live:'../kpis/mobile.html',board:'../board/',teams:'../board/totals.html',daily:'../board/daily.html',kpis:'../kpis/'};
+const $=s=>document.querySelector(s),F=$('#frames');let cur='live';
+function show(t,fromTap){if(!TABS[t])t='live';let f=document.getElementById('f-'+t);
+ if(!f){f=document.createElement('iframe');f.id='f-'+t;f.title=t;f.src=TABS[t];f.setAttribute('allow','');F.appendChild(f)}
+ else if(fromTap&&t===cur){try{f.contentWindow.scrollTo({top:0,behavior:'smooth'})}catch(e){}}
+ document.querySelectorAll('iframe').forEach(x=>x.classList.toggle('on',x===f));
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ cur=t;try{localStorage.setItem('collective_tab',t)}catch(e){}if(history.replaceState)history.replaceState(null,'','#'+t)}
+document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t,true)));
+let start='live';try{start=(location.hash||'').slice(1)||new URLSearchParams(location.search).get('tab')||'live'}catch(e){}
+show(start);
+/* install hint */
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const ua=navigator.userAgent,iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let dp=null,dismissed=false;try{dismissed=localStorage.getItem('collective_hint_x')==='1'}catch(e){}
+function hint(html,btn){if(standalone||dismissed)return;$('#hinttx').innerHTML=html;$('#hintbtn').style.display=btn?'':'none';$('#hint').classList.add('on')}
+if(iOS)hint('<b>Install the app:</b> tap <b>Share</b> <span style="font-size:15px">⎙</span> then <b>Add to Home Screen</b>.');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;hint('<b>Install The Collective</b> for one-tap access to the live boards.',true)});
+$('#hintbtn').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('#hint').classList.remove('on')});
+$('#hintx').addEventListener('click',()=>{$('#hint').classList.remove('on');try{localStorage.setItem('collective_hint_x','1')}catch(e){}});
+addEventListener('appinstalled',()=>$('#hint').classList.remove('on'));
+if(!iOS&&!standalone)setTimeout(()=>{if(!dp&&!dismissed&&/Android/.test(ua))hint('<b>Install the app:</b> open the browser menu <b>⋮</b> then <b>Install app</b> / <b>Add to Home screen</b>.')},4000);
+if('serviceWorker' in navigator&&window.isSecureContext)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));
+</script></body></html>
