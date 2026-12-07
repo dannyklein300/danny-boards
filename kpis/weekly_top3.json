@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-06T12:29:35-07:00",
+"generated": "2026-12-06T18:20:40-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -11,17 +11,17 @@
 "top3": [
 {
 "rank": 1,
+"name": "Logan Knecht",
+"team": "SML",
+"ap": 13721.52,
+"deals": 7
+},
+{
+"rank": 2,
 "name": "Joe DelPino",
 "team": "SML",
 "ap": 12612.84,
 "deals": 8
-},
-{
-"rank": 2,
-"name": "Logan Knecht",
-"team": "SML",
-"ap": 12390.24,
-"deals": 6
 },
 {
 "rank": 3,
