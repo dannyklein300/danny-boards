@@ -1,7 +1,23 @@
 {
-"generated": "2026-12-06T18:41:24-07:00",
+"generated": "2026-12-07T10:50:00-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
+{
+"show_monday": "2026-12-14",
+"show_at": "2026-12-14T08:00:00-07:00",
+"week_start": "2026-12-07",
+"week_end": "2026-12-13",
+"label": "Dec 7 – Dec 13, 2026",
+"top3": [
+{
+"rank": 1,
+"name": "Justin McKnight",
+"team": "SML",
+"ap": 2357.52,
+"deals": 1
+}
+]
+},
 {
 "show_monday": "2026-12-07",
 "show_at": "2026-12-07T08:00:00-07:00",
@@ -308,14 +324,6 @@
 "week_start": "2026-09-21",
 "week_end": "2026-09-27",
 "label": "Sep 21 – Sep 27, 2026",
-"top3": []
-},
-{
-"show_monday": "2026-09-21",
-"show_at": "2026-09-21T08:00:00-07:00",
-"week_start": "2026-09-14",
-"week_end": "2026-09-20",
-"label": "Sep 14 – Sep 20, 2026",
 "top3": []
 }
 ]
