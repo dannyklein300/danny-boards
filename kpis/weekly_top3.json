@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-09T12:05:24-07:00",
+"generated": "2026-12-09T12:36:50-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -18,17 +18,17 @@
 },
 {
 "rank": 2,
-"name": "Salote Tupoumalohi",
+"name": "Justin McKnight",
 "team": "SML",
-"ap": 5794.32,
+"ap": 9678.6,
 "deals": 3
 },
 {
 "rank": 3,
-"name": "Justin McKnight",
+"name": "Salote Tupoumalohi",
 "team": "SML",
-"ap": 5753.52,
-"deals": 2
+"ap": 5794.32,
+"deals": 3
 }
 ]
 },
