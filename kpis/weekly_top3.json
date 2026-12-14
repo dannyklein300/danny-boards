@@ -1,7 +1,23 @@
 {
-"generated": "2026-12-13T19:47:49-07:00",
+"generated": "2026-12-14T10:30:45-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
+{
+"show_monday": "2026-12-21",
+"show_at": "2026-12-21T08:00:00-07:00",
+"week_start": "2026-12-14",
+"week_end": "2026-12-20",
+"label": "Dec 14 – Dec 20, 2026",
+"top3": [
+{
+"rank": 1,
+"name": "Jaiden Javier",
+"team": "SML",
+"ap": 1611.0,
+"deals": 1
+}
+]
+},
 {
 "show_monday": "2026-12-14",
 "show_at": "2026-12-14T08:00:00-07:00",
@@ -331,14 +347,6 @@
 "deals": 2
 }
 ]
-},
-{
-"show_monday": "2026-09-28",
-"show_at": "2026-09-28T08:00:00-07:00",
-"week_start": "2026-09-21",
-"week_end": "2026-09-27",
-"label": "Sep 21 – Sep 27, 2026",
-"top3": []
 }
 ]
 }
