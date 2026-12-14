@@ -3,7 +3,7 @@
    - The cache is only an offline fallback (last good copy); a successful network response always replaces it.
    - Icons/images: stale-while-revalidate. Never touches cross-origin requests (ntfy etc.), media, or the office TV board
      (tv.html, and tv_data.json when requested by tv.html) so the TV's own reload logic is never affected. */
-const VER = 'collective-v22';
+const VER = 'collective-v24';
 const SCOPE = self.registration.scope;
 const PRECACHE = ['app/', 'kpis/mobile.html', 'kpis/tv_data.json', 'board/', 'board/totals.html', 'board/daily.html', 'kpis/', 'offline.html',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon-180.png'];

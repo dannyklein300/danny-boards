@@ -122,6 +122,22 @@ details.catacc:not([open])>.hint,details.catacc:not([open])>.grid{display:none}
 /* additional-pinnacle-daily-training (2026-12-14): same style as Live Weekly Trainings */
 .lwt.pdt{margin-top:-2px}
 .lwt .dy.coast{color:#0b0c0e;background:var(--gold);border-radius:999px;padding:3px 9px;letter-spacing:.14em;min-width:0}
+
+/* training-row-colors (2026-12-14): each training row gets its own accent: colored left edge, soft tint, colored day pill */
+.lwt li.tc{--ac:255,255,255;margin:8px 0 0;padding:12px 14px 12px 22px;border-radius:14px;border:1.5px solid rgba(var(--ac),.55);background:linear-gradient(90deg,rgba(var(--ac),.24),rgba(var(--ac),.08) 75%);box-shadow:inset 6px 0 0 rgb(var(--ac)),0 0 18px rgba(var(--ac),.16),0 4px 14px rgba(0,0,0,.25)}
+/* training-row-pop (2026-12-14): stronger tint, 6px bright edge, bolder border, soft glow; 16px breathing room after the 6px edge */
+.lwt li.daily{margin:4px -4px 2px;padding:12px 14px 12px 16px;box-shadow:0 0 18px rgba(255,176,32,.14)}
+/* narrow phones: keep Join on one line now that rows have more side padding */
+@media (max-width:380px){.lwt li .bt .join{white-space:nowrap;padding-left:6px;padding-right:6px}.lwt li .bt{gap:6px}}
+@media (max-width:374px){.lwt ul{padding-left:2px;padding-right:2px}}
+.lwt li.tc .dy{color:rgb(var(--ac))}
+.lwt li.tc .dy.coast{color:rgb(var(--ac));background:rgba(var(--ac),.20);border-color:rgba(var(--ac),.55)}
+.lwt li.c-mon{--ac:96,165,250}
+.lwt li.c-tue{--ac:192,132,252}
+.lwt li.c-wed{--ac:45,212,191}
+.lwt li.c-thu{--ac:255,122,89}
+.lwt li.c-west{--ac:56,189,248}
+.lwt li.c-east{--ac:74,222,128}
 /* pinnacle-youtube button (2026-12-14): directly under Pinnacle Skool, same style */
 .skoolbtn + .skoolbtn.ytbtn{margin-top:-2px}
 .skoolbtn.ytbtn .yti{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:#0b0c0e;display:grid;place-items:center}
@@ -134,17 +150,17 @@ details.catacc:not([open])>.hint,details.catacc:not([open])>.grid{display:none}
 <div class="lwt-h"><h2 id="lwt-t"><span class="dot" aria-hidden="true"></span>Live Weekly Trainings</h2><div class="lwt-tz">All Training is at 12PM PST | 1PM MST | 2PM CST | 3PM EST</div></div>
 <ul>
 <li class="daily"><div class="rw"><span class="dy">Daily</span><span class="nm">Daily Team Huddle</span></div><div class="tm">Mon–Fri · 10:30 AM MST · 30 min</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/82180047277?pwd=rVCC39WVcawdEksmrhJ4WkziXQgcaY.1" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="0" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
-<li class=""><div class="rw"><span class="dy">Monday</span><span class="nm">Pinnacle Company Call</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://pinnaclelivetraining.com/" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="1" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
-<li class=""><div class="rw"><span class="dy">Tuesday</span><span class="nm">Sales Training</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/88595753684?pwd=hogp1ITfKBQpLCXrxz7gIOTKbLW6zX.1" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="2" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
-<li class=""><div class="rw"><span class="dy">Wednesday</span><span class="nm">New Agent First 45 Days</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/88916304254" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="3" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
-<li class=""><div class="rw"><span class="dy">Thursday</span><span class="nm">National Call</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/87610061202" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="4" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
+<li class="tc c-mon"><div class="rw"><span class="dy">Monday</span><span class="nm">Pinnacle Company Call</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://pinnaclelivetraining.com/" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="1" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
+<li class="tc c-tue"><div class="rw"><span class="dy">Tuesday</span><span class="nm">Sales Training</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/88595753684?pwd=hogp1ITfKBQpLCXrxz7gIOTKbLW6zX.1" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="2" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
+<li class="tc c-wed"><div class="rw"><span class="dy">Wednesday</span><span class="nm">New Agent First 45 Days</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/88916304254" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="3" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
+<li class="tc c-thu"><div class="rw"><span class="dy">Thursday</span><span class="nm">National Call</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/87610061202" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="4" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
 </ul>
 </section>
 <section class="lwt pdt" id="pdt" aria-labelledby="pdt-t">
 <div class="lwt-h"><h2 id="pdt-t">Additional Pinnacle Daily Training</h2><div class="lwt-tz">Every day · two sessions (West Coast and East Coast)</div></div>
 <ul>
-<li class=""><div class="rw"><span class="dy coast">West Coast</span><span class="nm">Pinnacle Daily Training</span></div><div class="tm">Daily · 8:30AM PST · 9:30AM MST · 10:30AM CST · 11:30AM EST</div><div class="bt"><a class="join" href="https://pinnaclelivetraining.com" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="5" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
-<li class=""><div class="rw"><span class="dy coast">East Coast</span><span class="nm">Pinnacle Daily Training</span></div><div class="tm">Daily · 5:30AM PST · 6:30AM MST · 7:30AM CST · 8:30AM EST</div><div class="bt"><a class="join" href="https://pinnaclelivetraining.com" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="6" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
+<li class="tc c-west"><div class="rw"><span class="dy coast">West Coast</span><span class="nm">Pinnacle Daily Training</span></div><div class="tm">Daily · 8:30AM PST · 9:30AM MST · 10:30AM CST · 11:30AM EST</div><div class="bt"><a class="join" href="https://pinnaclelivetraining.com" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="5" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
+<li class="tc c-east"><div class="rw"><span class="dy coast">East Coast</span><span class="nm">Pinnacle Daily Training</span></div><div class="tm">Daily · 5:30AM PST · 6:30AM MST · 7:30AM CST · 8:30AM EST</div><div class="bt"><a class="join" href="https://pinnaclelivetraining.com" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="6" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
 </ul>
 </section>
 <a class="skoolbtn" href="https://www.skool.com/pinnacle-life-group/about?ref=c3c4a7bd816c4dcc8c6d0fb319e15842" target="_blank" rel="noopener noreferrer"><img src="../assets/logos/pinnacle-skool.jpg" alt="Pinnacle Life Group logo" width="44" height="44"/><span class="tx"><b>Pinnacle Skool</b><span>Pinnacle Life Group community on Skool</span></span><span class="arr" aria-hidden="true">↗</span></a>
