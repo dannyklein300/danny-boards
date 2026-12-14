@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-14T10:32:26-07:00",
+"generated": "2026-12-14T13:12:50-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -18,6 +18,13 @@
 },
 {
 "rank": 2,
+"name": "Steve Shatkin",
+"team": "SML",
+"ap": 2007.0,
+"deals": 1
+},
+{
+"rank": 3,
 "name": "Jaiden Javier",
 "team": "SML",
 "ap": 1611.0,
