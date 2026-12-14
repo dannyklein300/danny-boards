@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-14T10:30:45-07:00",
+"generated": "2026-12-14T10:32:26-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -11,6 +11,13 @@
 "top3": [
 {
 "rank": 1,
+"name": "Justin McKnight",
+"team": "SML",
+"ap": 2162.4,
+"deals": 1
+},
+{
+"rank": 2,
 "name": "Jaiden Javier",
 "team": "SML",
 "ap": 1611.0,
