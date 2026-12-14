@@ -122,6 +122,21 @@ h1 .grad-text{padding-right:2px}
 #confetti{position:fixed; inset:0; pointer-events:none; z-index:40}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important; transition:none!important}}
 
+
+/* M: Collective card + monthly tracking */
+.agencies .team-card.all{grid-column:1 / -1}
+.team-card.all::before{background:var(--ul,linear-gradient(90deg,#e1197a,#ff7a1a))}
+.team-card.all{background:linear-gradient(180deg,rgba(225,25,122,.13),rgba(122,58,255,.08) 30%,rgba(33,101,255,.14) 55%,rgba(255,255,255,.045) 80%)}
+.team-card.all .tap{background:linear-gradient(90deg,#ff4fa3,#ff9a3c 40%,#8f7bff 70%,#4fb4ff); -webkit-background-clip:text; background-clip:text; color:transparent}
+.team-card.all .mvp .av{background:linear-gradient(135deg,#e1197a,#7a3cff,#2165ff)}
+.team-card .tlogo-txt{height:56px; display:grid; place-items:center; margin:10px auto 6px}
+.team-card .tlogo-txt img{height:22px; width:auto; max-width:230px; display:block}
+.mtrack{width:100%; margin-top:12px; padding:12px 12px 10px; border-radius:16px; background:rgba(0,0,0,.28); border:var(--glass-border); text-align:left}
+.mtrack .mh{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:11px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; color:#D8D9DC}
+.mtrack .mh b{font-size:13px; letter-spacing:0; text-transform:none; color:#F4F3F0}
+.mtrack svg{display:block; width:100%; height:auto; margin-top:6px}
+.mtrack .mf{display:flex; justify-content:space-between; gap:8px; margin-top:4px; font-size:12px; font-weight:700; color:#D8D9DC}
+.mtrack .mf b{color:#F4F3F0}
 .agencies{display:grid; grid-template-columns:1fr 1fr; gap:16px; max-width:860px; margin:0 auto}
 .team-card{position:relative; border-radius:26px; padding:22px 18px 18px; background:var(--glass); border:var(--glass-border); overflow:hidden;
   box-shadow:var(--shadow-lg); animation:rise .6s both; display:flex; flex-direction:column; align-items:center}
@@ -176,8 +191,16 @@ h1 .grad-text{padding-right:2px}
   .cr{grid-template-columns:110px 1fr 92px; gap:8px; font-size:12px}
 }
 
+
+/* board-switcher-bold (2026-12-13): 4 big, high-contrast buttons, 2x2 on phones */
+nav.tabs.bsw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:calc(100% - 28px);max-width:760px;margin:16px auto 18px;padding:6px;border-radius:20px;background:#121418;border:1px solid rgba(255,255,255,.16);box-shadow:none;box-sizing:border-box}
+nav.tabs.bsw a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 6px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#F4F3F0;font-size:15px;font-weight:900;line-height:1.15;text-align:center;text-decoration:none;white-space:normal}
+nav.tabs.bsw a::before{display:none}
+nav.tabs.bsw a:hover{background:rgba(255,255,255,.12);color:#fff}
+nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb020 100%);border-color:transparent;color:#0b0c0e;box-shadow:0 6px 18px rgba(255,122,26,.35)}
+@media (max-width:560px){nav.tabs.bsw{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<!--collective-insets--><script>if(window!==window.top)document.documentElement.classList.add("in-app")</script><style>html:not(.in-app) body{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:max(16px, env(safe-area-inset-bottom,0px))}</style><!--collective-app--><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Collective"></head>
+<!--collective-insets--><script>if(window!==window.top)document.documentElement.classList.add("in-app")</script><style>html:not(.in-app) body{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:max(16px, env(safe-area-inset-bottom,0px))}</style><!--collective-app--><link rel="manifest" href="../manifest.webmanifest?v=trophy1"><link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png?v=trophy1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Collective"></head>
 <body>
 <div class="bg-grid"></div>
 <canvas id="confetti"></canvas>
@@ -190,11 +213,11 @@ h1 .grad-text{padding-right:2px}
     <div class="updated" id="updated"></div>
   </header>
 
-  <nav class="tabs" aria-label="Views">
-    <a href="index.html">Leaderboard</a>
-    <a href="totals.html" class="on" aria-current="page">Team Totals</a>
-    <a href="daily.html">Daily Revenue</a>
-    <a href="https://dannyklein300.github.io/danny-boards/kpis/">KPIs <span class="ext">↗</span></a>
+  <nav class="tabs bsw" aria-label="Board views">
+    <a href="index.html" data-sub="leaderboard">Leaderboard</a>
+    <a href="totals.html" data-sub="teams" class="on" aria-current="page">Team Totals</a>
+    <a href="daily.html" data-sub="daily">Daily Revenue</a>
+    <a href="../kpis/" data-sub="kpis">KPIs</a>
   </nav>
 <!-- TEAM TOTALS STRIP (month AP + deals per agency; every counted deal, incl. Danny's real deals) -->
 <style>
@@ -256,6 +279,7 @@ h1 .grad-text{padding-right:2px}
 
   <div class="section-title">Breakdown by agency</div>
   <section class="agencies">
+    <div class="team-card all" id="cardALL"></div>
     <div class="team-card ul" id="cardUL"></div>
     <div class="team-card sml" id="cardSML"></div>
   </section>
@@ -459,10 +483,65 @@ function heroTotals(){
   renderGrowthChart(document.getElementById('growth'));
   renderMilestone('m');
 }
+
+function teamDaily(key){
+  const days=Array(32).fill(0);
+  for(const a of DATA.agents){ if(key!=='ALL' && a.team!==key) continue; for(const p of a.posts){ days[Number(p.date.slice(8,10))]+=p.ap; } }
+  const cum=[]; let s=0; for(let d=1; d<=PDIM; d++){ s+=days[d]; cum[d]=s; }
+  return {days,cum};
+}
+function trackHTML(key, color){
+  const {cum}=teamDaily(key), dd=Math.min(dataDay(),PDIM);
+  const W=320,H=92,P={l:4,r:6,t:10,b:16};
+  const mtd=cum[dd]||0, pace=dd? mtd/dd*PDIM : 0;
+  const maxY=Math.max(pace, mtd, 1)*1.08;
+  const x=d=>P.l+(d-1)/(PDIM-1)*(W-P.l-P.r), y=v=>H-P.b-(v/maxY)*(H-P.t-P.b);
+  const pts=[[x(1),y(0)]]; for(let d=1; d<=dd; d++) pts.push([x(d),y(cum[d])]);
+  const path='M'+pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');
+  const area=path+' L'+x(dd).toFixed(1)+','+y(0).toFixed(1)+' Z';
+  const gid='mt'+key;
+  return '<div class="mtrack" data-track="'+key+'">'+
+    '<div class="mh"><span>'+MONL+' tracking</span><b>Day '+dd+' of '+PDIM+'</b></div>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Cumulative '+MONL+' AP by day through '+MON+' '+dd+'">'+
+    '<defs><linearGradient id="'+gid+'" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="'+color+'" stop-opacity=".35"/><stop offset="1" stop-color="'+color+'" stop-opacity="0"/></linearGradient></defs>'+
+    '<line x1="'+P.l+'" x2="'+(W-P.r)+'" y1="'+y(0)+'" y2="'+y(0)+'" stroke="rgba(255,255,255,.14)"/>'+
+    '<line x1="'+x(dd)+'" x2="'+x(PDIM)+'" y1="'+y(mtd)+'" y2="'+y(pace)+'" stroke="rgba(255,255,255,.45)" stroke-dasharray="3 4"/>'+
+    '<path d="'+area+'" fill="url(#'+gid+')"/>'+
+    '<path d="'+path+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+    '<circle cx="'+x(dd)+'" cy="'+y(mtd)+'" r="4" fill="'+color+'" stroke="#060709" stroke-width="1.5"/>'+
+    '<text x="'+P.l+'" y="'+(H-3)+'" fill="#C9CCD1" font-size="10" font-weight="700">'+MON+' 1</text>'+
+    '<text x="'+(W-P.r)+'" y="'+(H-3)+'" fill="#C9CCD1" font-size="10" font-weight="700" text-anchor="end">'+MON+' '+PDIM+'</text>'+
+    '</svg>'+
+    '<div class="mf"><span>Month to date <b>'+money(mtd,true)+'</b></span><span>'+MONL+' pace <b>'+money(Math.round(pace/100)*100)+'</b></span></div>'+
+    '</div>';
+}
+function collectiveCard(){
+  const el=document.getElementById('cardALL'); if(!el) return;
+  const ul=T.UL, sm=T.SML;
+  const ap=ul.ap+sm.ap, deals=ul.deals+sm.deals, prod=ul.producers+sm.producers;
+  const top=(sm.top && (!ul.top || sm.top.ap>=ul.top.ap)) ? sm.top : ul.top;
+  const st=growthStats();
+  el.innerHTML='<div class="tlogo-txt"><img src="assets/logo_collective.png" alt="The Collective" /></div><div class="tname">The Collective · Both teams</div>'+
+    '<div class="tap num" data-ap="'+ap+'">$0</div>'+
+    '<div class="tap-l">'+MONL+' AP</div>'+
+    '<div class="tstats">'+
+      '<div><b class="num" data-int="'+deals+'">0</b><span>Deals</span></div>'+
+      '<div><b class="num">'+prod+'</b><span>Agents producing</span></div>'+
+      '<div><b class="num" data-avg="'+(deals? ap/deals:0)+'">$0</b><span>Avg deal</span></div>'+
+    '</div>'+
+    '<div class="tstats" style="grid-template-columns:1fr; margin-top:8px"><div><b class="num" data-pace="'+Math.round(st.pace/100)*100+'">$0</b><span>'+MONL+' pace</span></div></div>'+
+    '<div class="mvp"><div class="av">'+esc(initials(top.name))+'</div><div><div class="k">Top producer · both teams</div><div class="nm">'+esc(top.name)+'</div></div><div class="amt num" data-ap="'+top.ap+'">$0</div></div>'+
+    trackHTML('ALL','#b58cff');
+  el.querySelectorAll('[data-ap]').forEach(n=>countUp(n,Number(n.dataset.ap),true));
+  el.querySelectorAll('[data-int]').forEach(n=>countInt(n,Number(n.dataset.int)));
+  el.querySelectorAll('[data-avg]').forEach(n=>countUp(n,Number(n.dataset.avg)));
+  el.querySelectorAll('[data-pace]').forEach(n=>countUp(n,Number(n.dataset.pace)));
+}
+
 function teamCard(key){
   const t=TEAMS[key], s=T[key];
   const el=document.getElementById('card'+key);
-  const prod = key==='UL' ? `${s.producers}<small>/${s.roster}</small>` : `${s.producers}`;
+  const prod = `${s.producers}`;
   el.innerHTML=`<img class="tlogo" src="${t.badge}" alt="${t.name}" title="${t.name}" /><div class="tname">${t.name}</div>
     <div class="tap num" data-ap="${s.ap}">$0</div>
     <div class="tap-l">${MONL} AP</div>
@@ -472,6 +551,7 @@ function teamCard(key){
       <div><b class="num" data-avg="${s.deals? s.ap/s.deals:0}">$0</b><span>Avg deal</span></div>
     </div>
     <div class="mvp"><div class="av">${esc(initials(s.top.name))}</div><div><div class="k">Top producer</div><div class="nm">${esc(s.top.name)}</div></div><div class="amt num" data-ap="${s.top.ap}">$0</div></div>`;
+  el.insertAdjacentHTML('beforeend', trackHTML(key, key==='UL' ? '#ff5aa5' : '#4f9dff'));
   el.querySelectorAll('[data-ap]').forEach(n=>countUp(n,Number(n.dataset.ap),true));
   el.querySelectorAll('[data-int]').forEach(n=>countInt(n,Number(n.dataset.int)));
   el.querySelectorAll('[data-avg]').forEach(n=>countUp(n,Number(n.dataset.avg)));
@@ -492,7 +572,9 @@ function carriers(){
   document.querySelectorAll('#carriers [data-ap]').forEach(n=>countUp(n,Number(n.dataset.ap)));
   setTimeout(()=>document.querySelectorAll('.cr .bar i').forEach(i=>i.style.width=i.dataset.w+'%'),150);
 }
-initHeader(); heroTotals(); teamCard('UL'); teamCard('SML'); tops(); carriers(); setTimeout(confetti,500);
+initHeader(); heroTotals(); collectiveCard(); teamCard('UL'); teamCard('SML'); tops(); carriers(); setTimeout(confetti,500);
+/* tell the app shell which Board sub-screen is open, so #teams/#daily/#kpis deep links and the bottom Board tab stay in sync */
+(function(){try{if(window.parent!==window){var k=document.querySelector('nav.bsw a.on');parent.postMessage({collectiveBoardSub:k?k.dataset.sub:'leaderboard'},'*')}}catch(e){}})();
 
 </script>
 </body>

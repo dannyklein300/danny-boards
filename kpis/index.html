@@ -476,8 +476,90 @@ input::placeholder,textarea::placeholder{color:#9AA0A6;opacity:1}
 .newagent .seg label{background:#16181C;color:#F4F3F0}
 .newagent .addbtn{background:#F4F3F0;color:#060709}
 
+
+/* milestone-badges-readable (preview 2026-12-12): uniform badge cards, grouped by category */
+.legend.mbg{display:block;max-width:960px;margin:12px auto 0;text-align:left}
+.mbg .mb-grp{margin:0 0 16px}
+.mbg .mb-h{font-size:12px;font-weight:900;letter-spacing:.16em;color:#C8CCD2;text-transform:uppercase;margin:0 2px 8px;display:flex;align-items:center;gap:8px}
+.mbg .mb-h::after{content:"";flex:1;height:1px;background:rgba(255,255,255,.12)}
+.mbg .mb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:700px){.mbg .mb-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1040px){.mbg .mb-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mbg .mb{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:118px;padding:12px 12px 11px;border-radius:16px;background:#16181C;border:1px solid rgba(255,255,255,.14);color:#D8D9DC}
+.mbg .mb .mb-e{font-size:26px;line-height:1.1;margin-bottom:4px}
+.mbg .mb .mb-n{font-size:15px;font-weight:900;line-height:1.2;color:#E4E6EA}
+.mbg .mb .mb-r{font-size:13px;font-weight:700;line-height:1.25;color:#B9BDC4}
+.mbg .mb .mb-c{margin-top:auto;padding-top:6px;font-size:12px;font-weight:800;color:#AEB3BA}
+.mbg .mb.got{background:linear-gradient(160deg,rgba(225,25,122,.16),rgba(255,122,26,.08) 60%,#16181C);border-color:rgba(255,122,26,.75);box-shadow:0 0 0 1px rgba(255,122,26,.25),0 0 22px rgba(225,25,122,.22)}
+.mbg .mb.got .mb-n{color:#FFFFFF}
+.mbg .mb.got .mb-r{color:#E4E6EA}
+.mbg .mb.got .mb-c{color:#ffb020}
+.mbg .mb .mb-lk{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.mbg .mb .mb-lk svg{width:12px;height:12px;stroke:#D8D9DC;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.mbg .mb.got .mb-ok{position:absolute;top:10px;right:10px;font-size:11px;font-weight:900;letter-spacing:.08em;color:#0b0c0e;background:linear-gradient(110deg,#ff7a1a,#ffb020);border-radius:999px;padding:3px 8px}
+
+/* reset the old pill styling that .legend span applies to every inner span */
+.legend.mbg span{font-size:inherit;font-weight:inherit;padding:0;border-radius:0;background:none;border:0;color:inherit;box-shadow:none}
+.legend.mbg .mb .mb-e{font-size:26px;line-height:1.1;margin-bottom:4px;display:block}
+.legend.mbg .mb .mb-n{font-size:15px;font-weight:900;line-height:1.2;color:#E4E6EA;display:block}
+.legend.mbg .mb .mb-r{font-size:13px;font-weight:700;line-height:1.25;color:#B9BDC4;display:block}
+.legend.mbg .mb .mb-c{margin-top:auto;padding-top:6px;font-size:12px;font-weight:800;color:#AEB3BA;display:block}
+.legend.mbg .mb.got .mb-n{color:#FFFFFF}
+.legend.mbg .mb.got .mb-r{color:#E4E6EA}
+.legend.mbg .mb.got .mb-c{color:#ffb020}
+.legend.mbg .mb .mb-lk{position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18)}
+.legend.mbg .mb.got .mb-ok{position:absolute;top:10px;right:10px;font-size:11px;font-weight:900;letter-spacing:.08em;color:#0b0c0e;background:linear-gradient(110deg,#ff7a1a,#ffb020);border-radius:999px;padding:3px 8px}
+
+/* board-switcher-bold (2026-12-13): 4 big, high-contrast buttons, 2x2 on phones */
+nav.tabs.bsw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:calc(100% - 28px);max-width:760px;margin:16px auto 18px;padding:6px;border-radius:20px;background:#121418;border:1px solid rgba(255,255,255,.16);box-shadow:none;box-sizing:border-box}
+nav.tabs.bsw a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 6px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#F4F3F0;font-size:15px;font-weight:900;line-height:1.15;text-align:center;text-decoration:none;white-space:normal}
+nav.tabs.bsw a::before{display:none}
+nav.tabs.bsw a:hover{background:rgba(255,255,255,.12);color:#fff}
+nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb020 100%);border-color:transparent;color:#0b0c0e;box-shadow:0 6px 18px rgba(255,122,26,.35)}
+@media (max-width:560px){nav.tabs.bsw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* kpi-readable-2026 (2026-12-13): dark backgrounds + legible text for empty states, open podium spots and subtitles */
+.empty-state{background:#16181C;border:1.5px dashed rgba(255,255,255,.24);color:#D8D9DC}
+.empty-state b{color:#FFFFFF}
+.pod.empty .card{opacity:1;background:#16181C;border:1.5px dashed rgba(255,255,255,.26);border-bottom:0}
+.pod.empty .card .name{color:#FFFFFF}
+.pod.empty .card .ap{color:#F4F3F0}
+.pod.empty .card .goal{color:#D8D9DC}
+.pod.empty .avatar{background:#2A2D33;color:#F4F3F0}
+.pod.empty .crown{opacity:.85}
+.formula{color:#C8CCD2}
+.formula code{background:rgba(255,255,255,.10);color:#F4F3F0}
+.king .kn.open{color:#C8CCD2}
+/* kings-readable: Category Kings cards were light grey with near-white text */
+.king{background:#16181C;border-color:rgba(255,255,255,.16);color:#F4F3F0}
+.king .kl{color:#C8CCD2}
+.king .kn,.king .kv{color:#F4F3F0}
+.king .kn.open{color:#D8D9DC}
+.king.on{background:linear-gradient(#1d2026,#1d2026) padding-box, var(--grad) border-box;border:2px solid transparent}
+
+/* kpi-light-card-contrast (2026-12-13): podium cards, leader rows and agent total cards kept light backgrounds after the dark theme, so near-white text was unreadable. Dark text on light cards only. */
+.pod:not(.empty) .card{color:#1a1a1a}
+.pod:not(.empty) .card .name{color:#1a1a1a}
+.pod:not(.empty) .card .ap{color:#7a4a00}
+.pod:not(.empty) .card .goal{color:#4a4f57}
+.agent,.agent.top1,.agent.top2,.agent.top3,.agent.zero{color:#1a1a1a}
+.agent .who .n,.agent .rnum,.agent .xp .p,.agent .hints b,.agent .right .apv{color:#1a1a1a}
+.agent .right .apv{color:#7a4a00}
+.agent .xp .lv,.agent .hints,.agent .right .g{color:#4a4f57}
+.agent.zero .apv{color:#4a4f57}
+.acard,.acard.top1,.acard.top2,.acard.top3{color:#1a1a1a}
+.acard .ac-name,.acard .stat .sv,.acard .mtd .mv,.acard .ac-next b,.acard .day .dk b,.acard .day .dd{color:#1a1a1a}
+.acard .ac-pts .v{background:none; -webkit-background-clip:border-box; background-clip:border-box; color:#7a4a00}
+.acard .ac-meta,.acard .ac-pts .l,.acard .stat .sl,.acard .ac-next,.acard .mtd .ml,.acard .mtd .ms,.acard .mtd .tap span:last-child,.acard .day .dk,.acard .day .run{color:#4a4f57}
+.acard .days summary,.acard .mtd .tap{color:#a3124f}
+.acard .ac-av .rk:not(.m){color:#1a1a1a}
+.pod.r2 .step,.pod.r3 .step{color:#1a1a1a}
+.cal{color:#1a1a1a}
+.cal .cal-x,.cal .cal-nav button,.cal .cd.has,.cal .cd.has .dn,.cal .cal-detail .dk b{color:#1a1a1a}
+.acard .day .dp,.cal .cd .kl.apl b,.cal .cal-detail .dh span:last-child{color:#0b6b45}
+.cal .cal-sub,.cal .cal-dow,.cal .cal-foot,.cal .cal-tot .stat:not(.pts) .sl,.cal .cal-detail .dk,.cal .cal-detail .run,.cal .cd .dn,.cal .cd .nil{color:#4a4f57}
 </style>
-<!--collective-insets--><script>if(window!==window.top)document.documentElement.classList.add("in-app")</script><style>html:not(.in-app) body{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:max(16px, env(safe-area-inset-bottom,0px))}</style><!--collective-app--><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Collective"></head>
+<!--collective-insets--><script>if(window!==window.top)document.documentElement.classList.add("in-app")</script><style>html:not(.in-app) body{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:max(16px, env(safe-area-inset-bottom,0px))}</style><!--collective-app--><link rel="manifest" href="../manifest.webmanifest?v=trophy1"><link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png?v=trophy1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Collective"></head>
 <body>
 <div class="bg-grid"></div>
 <canvas id="confetti"></canvas>
@@ -490,10 +572,11 @@ input::placeholder,textarea::placeholder{color:#9AA0A6;opacity:1}
     <p class="sub" id="subtitle">This month · stack your numbers</p>
   </header>
 
-  <nav class="tabs" aria-label="Views">
-    <a href="https://dannyklein300.github.io/danny-boards/board/">Leaderboard</a>
-    <a href="https://dannyklein300.github.io/danny-boards/board/totals.html">Team Totals</a>
-    <a href="./" class="on" aria-current="page">KPIs</a>
+  <nav class="tabs bsw" aria-label="Board views">
+    <a href="../board/" data-sub="leaderboard">Leaderboard</a>
+    <a href="../board/totals.html" data-sub="teams">Team Totals</a>
+    <a href="../board/daily.html" data-sub="daily">Daily Revenue</a>
+    <a href="./" data-sub="kpis" class="on" aria-current="page">KPIs</a>
   </nav>
 
   <!-- Check out today -->
@@ -1157,9 +1240,15 @@ function render(){
 
   // badges legend (all-time, everyone who has submitted)
   const ltWithSt=S.lt.map(r=>({r,b:new Set(badgesFor(r,S.st[r.id]).map(b=>b.id))}));
-  $('legend').innerHTML=BADGES.map(b=>{
-    const n=ltWithSt.filter(x=>x.b.has(b.id)).length;
-    return `<span class="${n?'got':''}" title="${b.n} · ${badgeReq(b)}">${b.e} ${b.n} · ${badgeReq(b)}${n?` · ${n} unlocked`:''}</span>`;
+  $('legend').classList.add('mbg');
+  const MBG=[['d','📞 Dials'],['a','📅 Appointments'],['p','🎤 Presentations'],['c','🤝 Closes'],['ap','💰 AP'],['st','🔥 Streaks']];
+  const LOCK='<span class="mb-lk" aria-label="Locked"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>';
+  $('legend').innerHTML=MBG.map(([k,label])=>{
+    const bs=BADGES.filter(b=>b.k===k); if(!bs.length) return '';
+    return '<div class="mb-grp"><div class="mb-h">'+label+'</div><div class="mb-grid">'+bs.map(b=>{
+      const n=ltWithSt.filter(x=>x.b.has(b.id)).length;
+      return '<div class="mb '+(n?'got':'locked')+'" title="'+esc(b.n)+' · '+esc(badgeReq(b))+'">'+(n?'<span class="mb-ok">✓ UNLOCKED</span>':LOCK)+'<span class="mb-e">'+b.e+'</span><span class="mb-n">'+esc(b.n)+'</span><span class="mb-r">'+esc(badgeReq(b))+'</span><span class="mb-c">'+(n?n+' unlocked':'Not unlocked yet')+'</span></div>';
+    }).join('')+'</div></div>';
   }).join('');
 
   // agent KPI totals (cumulative per agent)
@@ -1321,6 +1410,8 @@ document.addEventListener('click',e=>{
   requestAnimationFrame(()=>requestAnimationFrame(()=>sp.forEach(b=>{ b.style.transition=''; b.style.height=b.dataset.h+'%'; })));
 });
 refreshShared(); setInterval(refreshShared,5*60*1000);
+/* tell the app shell which Board sub-screen is open, so #teams/#daily/#kpis deep links and the bottom Board tab stay in sync */
+(function(){try{if(window.parent!==window){var k=document.querySelector('nav.bsw a.on');parent.postMessage({collectiveBoardSub:k?k.dataset.sub:'leaderboard'},'*')}}catch(e){}})();
 </script>
 </body>
 </html>

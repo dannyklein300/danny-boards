@@ -34,7 +34,7 @@ nav.chips button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;pa
 nav.chips button i{font-style:normal;font-size:12px;opacity:.7}
 nav.chips button.on{background:var(--cream);color:#0b0c0e;border-color:var(--cream)}
 section{padding:0 14px;margin:8px 0 30px}
-h2{font-size:21px;font-weight:900;margin:0 0 4px;display:flex;align-items:center;gap:8px}
+h2{font-size:22px;font-weight:900;margin:0 0 4px;display:flex;align-items:center;gap:8px;color:#FFFFFF;letter-spacing:-.005em}
 .hint{font-size:13px;color:var(--muted);font-weight:700;margin:0 0 14px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 .vc{display:block;width:100%;text-align:left;padding:0;border:1px solid var(--line);background:var(--glass);border-radius:18px;overflow:hidden;color:inherit;font:inherit;cursor:pointer}
@@ -103,6 +103,26 @@ h2{font-size:21px;font-weight:900;margin:0 0 4px;display:flex;align-items:center
 .lwt .bt a{flex:1;min-height:42px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;font-size:14px;font-weight:900;text-decoration:none;padding:8px 10px;text-align:center}
 .lwt .bt .join{background:var(--grad);color:#0b0c0e}
 .lwt .bt .gcal{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:var(--cream);font-size:12.5px;white-space:nowrap;padding:8px 4px}
+
+/* category-accordion (2026-12-14): training videos collapsed by category, tap to open */
+section.catsec{margin:0 0 10px}
+details.catacc>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:56px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));cursor:pointer;user-select:none;-webkit-user-select:none}
+details.catacc>summary::-webkit-details-marker{display:none}
+details.catacc>summary::marker{content:""}
+details.catacc>summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+details.catacc>summary h2{flex:1;min-width:0;margin:0}
+details.catacc>summary .cnt{flex:0 0 auto;font-size:12px;font-weight:800;color:#C8CCD2;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:3px 9px;font-variant-numeric:tabular-nums}
+details.catacc>summary .chev{flex:0 0 30px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
+details.catacc>summary .chev svg{width:16px;height:16px;stroke:#FFFFFF;fill:none;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .18s}
+details.catacc[open]>summary{border-color:rgba(255,176,32,.45)}
+details.catacc[open]>summary .chev{background:var(--grad);border-color:transparent}
+details.catacc[open]>summary .chev svg{stroke:#0b0c0e;transform:rotate(180deg)}
+details.catacc>.hint{margin:12px 2px 12px}
+details.catacc:not([open])>.hint,details.catacc:not([open])>.grid{display:none}
+/* pinnacle-youtube button (2026-12-14): directly under Pinnacle Skool, same style */
+.skoolbtn + .skoolbtn.ytbtn{margin-top:-2px}
+.skoolbtn.ytbtn .yti{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:#0b0c0e;display:grid;place-items:center}
+.skoolbtn.ytbtn .yti svg{width:30px;height:21px}
 </style><script src="../assets/training/hls.min.js" defer></script>
 </head><body>
 <div class="wrap">
@@ -118,6 +138,7 @@ h2{font-size:21px;font-weight:900;margin:0 0 4px;display:flex;align-items:center
 </ul>
 </section>
 <a class="skoolbtn" href="https://www.skool.com/pinnacle-life-group/about?ref=c3c4a7bd816c4dcc8c6d0fb319e15842" target="_blank" rel="noopener noreferrer"><img src="../assets/logos/pinnacle-skool.jpg" alt="Pinnacle Life Group logo" width="44" height="44"/><span class="tx"><b>Pinnacle Skool</b><span>Pinnacle Life Group community on Skool</span></span><span class="arr" aria-hidden="true">↗</span></a>
+<a class="skoolbtn ytbtn" href="https://www.youtube.com/@thepinnaclelifegroup" target="_blank" rel="noopener noreferrer"><span class="yti" aria-hidden="true"><svg viewBox="0 0 30 21"><rect width="30" height="21" rx="6" fill="#FF0000"/><path d="M12 6.2v8.6l7.4-4.3z" fill="#FFFFFF"/></svg></span><span class="tx"><b>Pinnacle YouTube</b><span>Pinnacle Life Group videos on YouTube</span></span><span class="arr" aria-hidden="true">↗</span></a>
 <div class="bar">
  <div class="search" id="sw"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search videos and resources" autocomplete="off" enterkeyhint="search" aria-label="Search training"/><button id="qx" aria-label="Clear search">✕</button></div>
  <nav class="chips" id="chips"></nav>
@@ -170,6 +191,7 @@ const thumb=v=>{const src=thumbSrc(v);if(!src)return '';const eager=(THUMB_I++)<
 }
 const ARR='<svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg>';
 let LAST_H=null;
+const OPEN=new Set(); /* category-accordion: open categories survive re-renders */
 let THUMB_I=0;
 function render(){
   THUMB_I=0;
@@ -181,7 +203,8 @@ function render(){
       if(cat!=='all'&&cat!==c)continue;
       const vs=D.videos.filter(v=>v.c===c&&match(v.t,v.c));
       if(!vs.length)continue;
-      h+='<section><h2>'+esc(c)+'</h2><p class="hint">'+esc(CHint[c]||'')+'</p><div class="grid">'+vs.map(vcard).join('')+'</div></section>';
+      const open=OPEN.has(c)||!!q;
+      h+='<section class="catsec"><details class="catacc" data-cat="'+esc(c)+'"'+(open?' open':'')+'><summary aria-expanded="'+(open?'true':'false')+'"><h2>'+esc(c)+'</h2><span class="cnt">'+vs.length+'</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>'+(CHint[c]?'<p class="hint">'+esc(CHint[c])+'</p>':'<p class="hint" hidden></p>')+'<div class="grid">'+vs.map(vcard).join('')+'</div></details></section>';
     }
   }
   /* Community links come from ONE config file: assets/community-links.json */
@@ -208,6 +231,16 @@ const showRes=cat==='resources'||(cat==='all'&&q);
   else if(cat==='resources'||cat==='all'&&!q) ;
   if(h!==LAST_H){LAST_H=h;$('#main').innerHTML=h;}
 }
+let USER_TAP=null; /* category the user just tapped; only that one may adjust scroll */
+$('#main').addEventListener('click',e=>{const sm=e.target.closest&&e.target.closest('details.catacc > summary');if(sm)USER_TAP=sm.parentElement.dataset.cat},true);
+$('#main').addEventListener('toggle',e=>{
+  const d=e.target; if(!d||!d.matches||!d.matches('details.catacc'))return;
+  const c=d.dataset.cat;
+  if(d.open)OPEN.add(c); else if(!q)OPEN.delete(c);
+  const sm=d.querySelector('summary'); if(sm)sm.setAttribute('aria-expanded',d.open?'true':'false');
+  const byUser=USER_TAP===c; if(byUser)USER_TAP=null;
+  if(byUser&&d.open&&sm){const r=sm.getBoundingClientRect();const vh=window.innerHeight;if(r.top<0||r.top>vh-r.height-12)window.scrollBy(0,r.top-12);}
+},true);
 $('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;render();window.scrollTo({top:0})});
 $('#q').addEventListener('input',e=>{q=norm(e.target.value.trim());$('#sw').classList.toggle('has',!!e.target.value);render()});
 $('#qx').addEventListener('click',()=>{$('#q').value='';q='';$('#sw').classList.remove('has');render();$('#q').focus()});

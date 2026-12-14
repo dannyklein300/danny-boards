@@ -232,8 +232,16 @@ h1 .grad-text{padding-right:2px}
 .full{display:inline} .cmp{display:none}
 @media (max-width:640px){ .day .full{display:none} .day .cmp{display:inline} }
 
+
+/* board-switcher-bold (2026-12-13): 4 big, high-contrast buttons, 2x2 on phones */
+nav.tabs.bsw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:calc(100% - 28px);max-width:760px;margin:16px auto 18px;padding:6px;border-radius:20px;background:#121418;border:1px solid rgba(255,255,255,.16);box-shadow:none;box-sizing:border-box}
+nav.tabs.bsw a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:8px 6px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);color:#F4F3F0;font-size:15px;font-weight:900;line-height:1.15;text-align:center;text-decoration:none;white-space:normal}
+nav.tabs.bsw a::before{display:none}
+nav.tabs.bsw a:hover{background:rgba(255,255,255,.12);color:#fff}
+nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb020 100%);border-color:transparent;color:#0b0c0e;box-shadow:0 6px 18px rgba(255,122,26,.35)}
+@media (max-width:560px){nav.tabs.bsw{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<!--collective-insets--><script>if(window!==window.top)document.documentElement.classList.add("in-app")</script><style>html:not(.in-app) body{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:max(16px, env(safe-area-inset-bottom,0px))}</style><!--collective-app--><link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Collective"></head>
+<!--collective-insets--><script>if(window!==window.top)document.documentElement.classList.add("in-app")</script><style>html:not(.in-app) body{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:max(16px, env(safe-area-inset-bottom,0px))}</style><!--collective-app--><link rel="manifest" href="../manifest.webmanifest?v=trophy1"><link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png?v=trophy1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Collective"></head>
 <body>
 <div class="bg-grid"></div>
 <canvas id="confetti"></canvas>
@@ -246,11 +254,11 @@ h1 .grad-text{padding-right:2px}
     <div class="updated" id="updated"></div>
   </header>
 
-  <nav class="tabs" aria-label="Views">
-    <a href="index.html">Leaderboard</a>
-    <a href="totals.html">Team Totals</a>
-    <a href="daily.html" class="on" aria-current="page">Daily Revenue</a>
-    <a href="https://dannyklein300.github.io/danny-boards/kpis/">KPIs <span class="ext">↗</span></a>
+  <nav class="tabs bsw" aria-label="Board views">
+    <a href="index.html" data-sub="leaderboard">Leaderboard</a>
+    <a href="totals.html" data-sub="teams">Team Totals</a>
+    <a href="daily.html" data-sub="daily" class="on" aria-current="page">Daily Revenue</a>
+    <a href="../kpis/" data-sub="kpis">KPIs</a>
   </nav>
 
   <section class="panel hero">
@@ -562,6 +570,8 @@ const start = (TODAY && DAYS[TODAY].n>0) ? TODAY : (active.length ? Math.max(...
 const hashD = Number((location.hash.match(/^#day-(\d{1,2})$/)||[])[1]||0);
 if(hashD && DAYS[hashD] && DAYS[hashD].n>0) openDay(hashD, true); else if(start) openDay(start, false);
 setTimeout(confetti,500);
+/* tell the app shell which Board sub-screen is open, so #teams/#daily/#kpis deep links and the bottom Board tab stay in sync */
+(function(){try{if(window.parent!==window){var k=document.querySelector('nav.bsw a.on');parent.postMessage({collectiveBoardSub:k?k.dataset.sub:'leaderboard'},'*')}}catch(e){}})();
 
 </script>
 </body>
