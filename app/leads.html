@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<script>if(window!==window.top)document.documentElement.classList.add("in-app")</script>
+<title>The Collective · Resources</title>
+<meta name="theme-color" content="#060709"/><meta name="color-scheme" content="dark"/>
+<link rel="icon" type="image/png" href="../icons/favicon-32.png?v=trophy1"/>
+<style>
+:root{--bg:#060709;--bg2:#16181C;--cream:#F4F3F0;--muted:#8E9298;--gold:#ffb020;--glass:rgba(255,255,255,.05);--line:rgba(255,255,255,.09);
+--grad:linear-gradient(110deg,#e1197a 0%,#ff7a1a 35%,#ffb020 100%);--font:"Inter","Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg);overscroll-behavior:none;overflow-x:hidden;scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(600px 300px at 50% -4%,#14161b 0%,transparent 70%),var(--bg);color:var(--cream);font-family:var(--font);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%;padding-bottom:calc(28px + var(--sab))}
+.wrap{max-width:1040px;margin:0 auto}
+.top{padding:calc(14px + var(--sat)) 16px 10px;text-align:center}
+html.in-app .top{padding-top:14px}
+.wm{font-weight:900;letter-spacing:.26em;font-size:17px;padding-left:.26em}
+.sub{margin-top:6px;font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--muted)}
+nav.chips{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;padding:6px 12px 12px;background:linear-gradient(#060709 78%,rgba(6,7,9,0));scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.chips::-webkit-scrollbar{display:none}
+nav.chips a{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--glass);color:var(--muted);font-size:14px;font-weight:800;text-decoration:none;white-space:nowrap}
+nav.chips a.on{background:var(--cream);color:#0b0c0e;border-color:var(--cream)}
+section{padding:0 14px;margin:8px 0 30px;scroll-margin-top:62px}
+h2{font-size:21px;font-weight:900;margin:0 0 4px}
+.hint{font-size:13px;color:var(--muted);font-weight:700;margin:0 0 14px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;font-size:14px;font-weight:800;text-decoration:none;border:1px solid var(--line);background:var(--glass);color:var(--cream)}
+.btn.pri{background:var(--cream);color:#0b0c0e;border-color:var(--cream)}
+h3.gh{margin:20px 0 10px;font-size:13px;font-weight:900;letter-spacing:.14em;color:#C8CCD2;text-transform:uppercase;display:flex;gap:8px;align-items:center}
+h3.gh i{font-style:normal;font-size:12px;color:var(--muted)}
+.vgrid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.vgrid{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.vgrid{grid-template-columns:1fr 1fr 1fr}}
+.vd{display:flex;flex-direction:column;padding:14px 15px;border-radius:16px;background:var(--glass);border:1px solid var(--line)}
+.vh{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.vh b{font-size:16px;font-weight:900}
+.rec{font-size:11px;font-weight:900;letter-spacing:.04em;color:#0b0c0e;background:linear-gradient(110deg,#ff7a1a,#ffb020);border-radius:999px;padding:3px 8px}
+.tag{margin-top:4px;font-size:12px;font-weight:800;color:var(--gold)}
+.vd ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:3px}
+.vd li{font-size:14px;font-weight:600;color:#D8D9DC;overflow-wrap:anywhere}
+.vd a{color:#7cc4ff}
+.vl{margin-top:auto;padding-top:10px}
+.dimg{display:block;width:100%;max-width:640px;border-radius:14px;margin:0 0 14px}
+.doc{padding:16px 16px 8px;border-radius:18px;background:var(--glass);border:1px solid var(--line)}
+.doc h4{margin:16px 0 6px;font-size:14px;font-weight:900;letter-spacing:.06em;color:var(--gold);text-transform:uppercase}
+.doc h4:first-child{margin-top:0}
+.doc p{margin:0 0 9px;font-size:15px;font-weight:500;color:#E4E6EA;line-height:1.5}
+.doc ul{margin:0 0 10px;padding-left:20px}
+.doc li{font-size:15px;color:#E4E6EA;margin:0 0 5px}
+.doc a{color:#7cc4ff;font-weight:700}
+.scripts{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:900px){.scripts{grid-template-columns:1fr 1fr}}
+.sc h3{margin:0 0 8px;font-size:16px;font-weight:900}
+.stages{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:820px){.stages{grid-template-columns:repeat(3,1fr)}}
+.st{display:block;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--glass);color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%}
+.st img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.st span{display:block;padding:10px 14px 12px;font-size:14px;font-weight:900}
+.vc{display:block;width:100%;max-width:520px;text-align:left;padding:0;border:1px solid var(--line);background:var(--glass);border-radius:18px;overflow:hidden;color:inherit;font:inherit;cursor:pointer;margin-top:14px}
+.th{position:relative;aspect-ratio:16/9;background:#0d0f12;overflow:hidden}
+.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.play{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(244,243,240,.94);display:grid;place-items:center}
+.play svg{width:22px;height:22px;fill:#0b0c0e;margin-left:3px}
+.dur{position:absolute;right:10px;bottom:10px;padding:4px 8px;border-radius:8px;background:rgba(6,7,9,.82);font-size:12px;font-weight:800}
+.inf{padding:12px 14px 14px;font-size:16px;font-weight:900}
+.rows{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:700px){.rows{grid-template-columns:1fr 1fr}}
+.rr{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--glass);border:1px solid var(--line);color:var(--cream);text-decoration:none}
+.rr .ti{flex:1;min-width:0}.rr .ti b{display:block;font-size:15px;font-weight:900}.rr .ti span{display:block;margin-top:3px;font-size:12px;font-weight:700;color:var(--muted)}
+.rr svg{width:18px;height:18px;stroke:var(--muted);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+#m{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:#000}
+#m.on{display:flex}
+#m .pl{position:relative;width:min(100%,calc(100dvh * 16 / 9));aspect-ratio:16/9;background:#000}
+#m iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#m .x{position:absolute;top:calc(10px + var(--sat));right:10px;z-index:5;width:42px;height:42px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:19px;font-weight:800;cursor:pointer}
+#lb{position:fixed;inset:0;z-index:70;display:none;align-items:center;justify-content:center;padding:14px;background:rgba(0,0,0,.9)}
+#lb.on{display:flex}#lb img{max-width:100%;max-height:100%;border-radius:12px}
+#lb .x{position:absolute;top:calc(10px + var(--sat));right:10px;width:40px;height:40px;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:18px;font-weight:800}
+.scriptsbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:420px;min-height:56px;border:0;border-radius:16px;background:var(--cream);color:#0b0c0e;font:900 18px var(--font);cursor:pointer}
+#sheet{display:none;position:fixed;inset:0;z-index:80;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.7);padding:14px;padding-bottom:calc(14px + var(--sab))}
+#sheet.on{display:flex}
+.sheetcard{position:relative;width:min(460px,100%);background:#16181C;border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px 16px 16px}
+.sheetcard .x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#C8CCD2;font-size:18px;font-weight:800}
+.sheetcard .kicker{font-size:11px;font-weight:900;letter-spacing:.16em;color:var(--gold)}
+.sheetcard h2{margin:4px 0 14px;font-size:22px}
+@media(min-width:700px){#sheet{align-items:center}}
+.rr .tlogo{width:30px;height:30px;flex:0 0 auto;object-fit:contain}
+
+nav.rsw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:560px;margin:4px auto 10px;padding:6px;border-radius:20px;background:#121418;border:1px solid rgba(255,255,255,.16)}
+nav.rsw button{min-height:48px;border-radius:14px;border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.06);color:#F4F3F0;font:900 16px var(--font);cursor:pointer}
+nav.rsw button.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb020 100%);border-color:transparent;color:#0b0c0e;box-shadow:0 6px 18px rgba(255,122,26,.35)}
+body.tech section:not(#tools){display:none}
+body:not(.tech) #tools{display:none}
+body.tech #leadchips{display:none}
+#tools .rr{padding:16px 16px;border-color:rgba(255,176,32,.32);background:linear-gradient(160deg,rgba(255,176,32,.08),rgba(255,255,255,.04));box-shadow:0 0 0 1px rgba(255,122,26,.08),0 8px 22px rgba(0,0,0,.25)}
+#tools .rr .ti b{font-size:16.5px;font-weight:900;color:#fff}
+#tools .tlogo{width:40px;height:40px;border-radius:10px;object-fit:contain;flex:0 0 auto;background:rgba(255,255,255,.06)}
+
+.uwblock{margin:4px 0 18px}
+.uwblock .uwimg{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#f6efe4;cursor:zoom-in}
+.uwblock .uwimg img{display:block;width:100%;height:auto}
+.uwblock .uwcap{margin:6px 2px 10px;font-size:12px;font-weight:700;color:#C8CCD2;text-align:center}
+.uwbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;padding:14px 18px;border-radius:16px;background:var(--grad);color:#0b0c0e;font:900 19px var(--font);text-decoration:none;box-shadow:0 8px 24px rgba(255,122,26,.35);letter-spacing:.01em}
+.uwbtn .arr{font-size:20px;font-weight:900}
+#tools .uwblock{margin:0 0 22px}
+#leaduw{margin-bottom:0}
+#lb.zoom{display:none;overflow:auto;align-items:flex-start;justify-content:flex-start;padding:0;-webkit-overflow-scrolling:touch}
+#lb.zoom.on{display:block}
+#lb.zoom img{display:block;width:200%;max-width:none;max-height:none;border-radius:0;margin:0}
+#lb.zoom .x{position:fixed;z-index:2}
+
+nav.rsw{grid-template-columns:repeat(3,minmax(0,1fr))}
+nav.rsw button{padding:0 4px;white-space:nowrap}
+@media(max-width:400px){nav.rsw button{font-size:15px}}
+body.uw section:not(#underwriting){display:none}
+body:not(.uw) #underwriting{display:none}
+body.uw #leadchips{display:none}
+#underwriting .uwblock{margin:0 0 18px}
+.ulysses{display:block;max-width:420px;margin:0 auto;border-radius:22px;overflow:hidden;background:#0b0c0e;border:1px solid rgba(255,255,255,.10);box-shadow:0 12px 32px rgba(0,0,0,.45);text-align:center}
+.ulysses .ubanner{position:relative;height:118px;background:
+  radial-gradient(120px 60px at 18% 30%,rgba(255,255,255,.06),transparent 70%),
+  radial-gradient(140px 70px at 82% 70%,rgba(0,0,0,.18),transparent 70%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px),
+  linear-gradient(135deg,#0f3d24 0%,#155c33 45%,#0c3320 100%)}
+.ulysses .uav{position:absolute;left:50%;bottom:-40px;transform:translateX(-50%);width:96px;height:auto;display:block;filter:drop-shadow(0 8px 18px rgba(0,0,0,.45))}
+.ulysses .ubody{padding:54px 20px 22px}
+.ulysses h3{margin:0;font-size:23px;font-weight:900;line-height:1.2;color:#fff;letter-spacing:-.01em}
+.ulysses .ulabel{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:999px;border:1px solid rgba(34,197,110,.45);background:rgba(34,197,110,.12);color:#5fe39a;font-size:11px;font-weight:900;letter-spacing:.1em;text-transform:uppercase}
+.ulysses .udesc{margin:14px auto 18px;max-width:320px;font-size:14.5px;font-weight:600;line-height:1.45;color:#D8D9DC}
+.ulysses .uadd{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;border-radius:999px;background:#fff;color:#0b0c0e;font-size:16px;font-weight:900;text-decoration:none;box-shadow:0 6px 18px rgba(255,255,255,.12)}
+</style></head><body>
+<div class="wrap">
+<div class="top"><div class="wm">THE COLLECTIVE</div><div class="sub">RESOURCES</div></div>
+<nav class="rsw" aria-label="Resources views">
+ <button type="button" data-v="leads" class="on">Leads</button><button type="button" data-v="tech">Tech</button><button type="button" data-v="underwriting">Underwriting</button>
+</nav>
+<nav class="chips" id="leadchips">
+ <a href="#vendors" class="on">📄 Lead vendors</a><a href="#strategy">📈 Lead strategy</a><a href="#setters">🎧 Appointment setters</a><a href="#scripts">📝 Scripts</a>
+</nav>
+
+<section id="vendors">
+ <h2>All Leads</h2>
+ <p class="hint">Every lead vendor from the Self Made Life “All Leads” doc.</p>
+ <img class="dimg" src="../assets/training/all-leads-strategy.png" alt="New Agent Lead Strategy" loading="lazy"/>
+ <h3 class="gh">Mortgage Protection <i>17</i></h3><div class="vgrid"><div class="vd"><div class="vh"><b>Proven Lead Solutions</b><span class="rec">★ Recommended for new agents</span></div><div class="tag">Recommended Aged Mail</div><ul><li>AGED MORTGAGE MAILERS</li><li>Price varies</li><li>Pinnacle Discount</li><li>3 Month – ($10/EA)</li><li>6 Month – ($8/EA)</li><li>7-12 Month – ($6/EA)</li><li>13-24 Month - ($4.75/EA) - (These first 4 categories are standard-priced inventory, which has a $300 order minimum.)</li><li>25-36 Month - $2/EA</li><li>37-48 Month - $1.25/EA</li><li>49-59 Month - $.85/EA</li><li>60+ Month  - $.40/EA</li><li><a href="mailto:anne@provenleadsolutions.net">anne@provenleadsolutions.net</a></li><li>Ann Phone (text or call): <a href="tel:3122090580">312-209-0580</a></li></ul></div><div class="vd"><div class="vh"><b>Lead Co</b><span class="rec">★ Recommended for new agents</span></div><div class="tag">Recommended Aged Mail</div><ul><li>AGED MORTGAGE MAILERS</li><li>TIER 1 (90 days to 9 months old)</li><li>30 at $11 each</li><li>50 at $11 each plus 10 free</li><li>100 at $8 each plus 15 free</li><li>TIER 2 (9 months to 24 months old)</li><li>50 at $5.50 each</li><li>100 at $4.50 each plus 15 free</li><li>200 at $4.50 each plus 25 free</li><li>300 at $4.50 each plus 50 free</li><li>TIER 3 (2 years to 5 years old)</li><li>50-99 at $3.50 each</li><li>100 at $2.50 each plus 15 free</li><li>200 at $2.50 each plus 30 free</li><li>Tom Wescott</li><li><a href="tel:9189558274">918-955-8274</a></li><li><a href="mailto:tom@leadcoleads.com">tom@leadcoleads.com</a></li></ul></div><div class="vd"><div class="vh"><b>Aria Leads</b><span class="rec">★ Recommended for new agents</span></div><div class="tag">Recommended Aged Mail</div><ul><li>Aged mortgage mailers</li></ul><div class="vl"><a class="btn" href="https://new.arialeads.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Just Rates</b></div><div class="tag">Recommended Digital</div><ul><li>FRESH DIGITAL</li><li>100% done for you. Facebook leads at the price it costs to generate them, sent directly to you.</li><li>Mortgage protection, IUL &amp; FEX</li><li>$250 purchase fee &amp; leads at cost</li></ul><div class="vl"><a class="btn" href="http://Justrates.co" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>FOMO Leads</b></div><div class="tag">Recommended Digital</div><div class="vl"><a class="btn" href="https://fomoleads.io/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Lead Gate</b></div><div class="tag">Recommended Digital</div><div class="vl"><a class="btn" href="https://leadgate.io/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>At Cost Leads</b></div><div class="tag">Recommended Digital</div><ul><li>FRESH DIGITAL</li><li>Mortgage protection leads run out of your FB ads account</li><li>$697 monthly retainer (included: training videos, ad creative, support team, live chat &amp; more)</li></ul><div class="vl"><a class="btn" href="https://app.atcostleads.com/subscriptions/add/56c494c1-2a13-4331-a77b-6c65478f6599/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Agent Lead Lab</b><span class="rec">★ Recommended for new agents</span></div><div class="tag">Recommended Digital / Aged Mail</div><ul><li>FRESH DIGITAL &amp; AGED DIGITAL</li><li>Mortgage protection, IUL, Trucker</li></ul><div class="vl"><a class="btn" href="https://agentleadlab.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>G.O.A.T. LEADS</b><span class="rec">★ Recommended for new agents</span></div><div class="tag">Recommended Digital / Aged Mail</div><ul><li>Aged &amp; fresh options</li><li>Mortgage protection, IUL, Trucker</li></ul><div class="vl"><a class="btn" href="https://goatleads.com" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>HOF Leads</b></div><div class="tag">Recommended Aged Mail</div><ul><li>Aged mortgage protection mailers</li></ul><div class="vl"><a class="btn" href="https://www.hofleads.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Virtual Closer</b></div><div class="tag">Recommended Digital</div><ul><li>FRESH DIGITAL</li><li>Mortgage, FEX, IUL, Life</li><li>$250 purchase fee &amp; leads at cost</li></ul><div class="vl"><a class="btn" href="https://virtualcloser.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Aria Leads</b></div><ul><li>Fresh &amp; aged mortgage &amp; IUL digital leads. Fresh &amp; aged mailers leads as well.</li><li>Mortgage protection mailers</li><li><a href="mailto:leads@arialeads.com">leads@arialeads.com</a></li></ul><div class="vl"><a class="btn" href="https://www.arialeads.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Leads For Life</b></div><ul><li>Monthly retainer &amp; ad spend for your own ads account</li><li>Fresh internet mortgage lead, IUL &amp; trucker leads</li></ul><div class="vl"><a class="btn" href="https://leadsforlife.com/#section-EAOtGMwFKwj" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Social Insurance Leads</b></div><ul><li>Fresh mortgage digital leads</li><li>Aged leads 30, 60, 90+ days old</li></ul><div class="vl"><a class="btn" href="https://socialinsuranceleads.com" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Titan Lead Solutions</b><span class="rec">★ Recommended for new agents</span></div><ul><li>Aged mortgage call in mailers</li><li>3-5 month $9</li><li>6-8 month $7</li><li>9-11 month $6</li><li>12-23 month $4</li><li>24-35 month $2</li><li>36 month+ $1</li></ul><div class="vl"><a class="btn" href="https://www.titanleadsolutions.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Cracked leads</b></div><ul><li>$15 mortgage protection leads</li></ul><div class="vl"><a class="btn" href="https://crackedleads.com/#product" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Razor Ridge Leads</b></div><ul><li>Exclusive mortgage protection leads</li></ul><div class="vl"><a class="btn" href="https://razorridge.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div></div><h3 class="gh">VETERAN Final Expense <i>3</i></h3><div class="vgrid"><div class="vd"><div class="vh"><b>Agent Lead Lab</b></div><ul><li>FRESH DIGITAL</li><li>Vet FEX</li></ul><div class="vl"><a class="btn" href="https://agentleadlab.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Lead lab</b></div><ul><li>Veteran final expense</li></ul><div class="vl"><a class="btn" href="https://leadlabcrm.com/lead-lab-crm-new-vet-page/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>CABOOM Leads</b></div><ul><li>Exclusive leads</li><li>All lead types: IUL, term, mortgage protection, Vet FEX &amp; FEX</li></ul><div class="vl"><a class="btn" href="https://caboomleads.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div></div><h3 class="gh">Final Expense <i>16</i></h3><div class="vgrid"><div class="vd"><div class="vh"><b>Social Insurance Leads</b><span class="rec">★ Recommended for new agents</span></div><ul><li>Aged/Fresh final expense</li><li>Make sure you filter to LIFE LEADS &amp; the AGE RANGE YOU WANT</li><li>Fresh: $9</li><li>1 Month old: $5</li><li>3 Month old: $3</li></ul><div class="vl"><a class="btn" href="https://socialinsuranceleads.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Inbound Lead Lab</b></div><ul><li>Inbound calls</li></ul><div class="vl"><a class="btn" href="https://www.score.insure/marketplace/inbound-lab" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Wingman</b></div><ul><li>Inbound calls</li></ul><div class="vl"><a class="btn" href="https://www.dashboard.wingmanofficial.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>All Calls</b></div><ul><li>Inbound calls</li></ul><div class="vl"><a class="btn" href="https://allcalls.io/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>CABOOM Leads</b></div><ul><li>Exclusive leads</li><li>All lead types: IUL, term, mortgage protection, FEX</li><li>$23 - $37</li></ul><div class="vl"><a class="btn" href="https://caboomleads.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>MAB Media</b></div><ul><li>Exclusive final expense leads</li></ul><div class="vl"><a class="btn" href="https://mabmedia.info/leads/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Just Rates</b></div><ul><li>FRESH DIGITAL</li><li>100% done for you. Facebook leads at the price it costs to generate them, sent directly to you.</li><li>Mortgage protection &amp; FEX</li><li>$250 purchase fee &amp; leads at cost</li></ul><div class="vl"><a class="btn" href="http://Justrates.co" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Penguin</b></div><ul><li>Dialer / inbound final expense</li></ul><div class="vl"><a class="btn" href="https://penguinlead.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>TTC Leads</b></div><ul><li>Inbound &amp; outbound final expense</li></ul><div class="vl"><a class="btn" href="https://ttcleads.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Agent Leads Lab</b></div><ul><li>Fresh mortgage &amp; FEX leads</li></ul><div class="vl"><a class="btn" href="https://agentleadlab.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>G.O.A.T. LEADS</b></div><ul><li>Aged &amp; fresh options</li><li>FEX, IUL, mortgage leads</li></ul><div class="vl"><a class="btn" href="https://goatleads.com" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Strong Points Digital</b></div><ul><li>fresh leads</li><li>Mortgage, general life &amp; FEX leads</li></ul><div class="vl"><a class="btn" href="https://strongpointdigital.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Never Broke Leads</b></div><ul><li>Fresh FEX, mortgage digital leads &amp; trucker leads</li><li>$30 - $38 per lead</li></ul><div class="vl"><a class="btn" href="https://www.neverbrokeleads.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Level Up Leads</b></div><ul><li>Fresh mortgage digital leads &amp; IUL</li></ul><div class="vl"><a class="btn" href="https://www.levelup-mortgageprotection.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Lead Concepts</b></div><ul><li>Recommended for experienced reps</li><li>Aged mortgage mailer &amp; fresh mortgage mailers</li><li><a href="mailto:colten@leadconcepts.com">colten@leadconcepts.com</a></li><li>Colton: <a href="tel:2148336385">214-833-6385</a></li><li>Company call in number: 800-283-018</li></ul><div class="vl"><a class="btn" href="https://leadconcepts.com/mortgage-protection-leads/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>ARM Leads</b><span class="rec">★ Recommended for new agents</span></div><ul><li>Fresh mortgage mailer</li><li>$650 - $675 per 1000 leads</li><li>3-4 week return time</li><li>Response rate: .5 -.6%</li></ul><div class="vl"><a class="btn" href="https://armleads.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div></div><h3 class="gh">IUL <i>4</i></h3><div class="vgrid"><div class="vd"><div class="vh"><b>Just Rates</b></div><ul><li>FRESH DIGITAL</li><li>100% done for you. Facebook leads at the price it costs to generate them, sent directly to you.</li><li>Mortgage protection, IUL &amp; FEX</li><li>$250 purchase fee &amp; leads at cost</li></ul><div class="vl"><a class="btn" href="http://Justrates.co" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>G.O.A.T. LEADS</b></div><ul><li>Aged &amp; fresh options</li><li>Mortgage protection, IUL, Trucker</li></ul><div class="vl"><a class="btn" href="https://goatleads.com" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>NITRO LEADS</b></div><ul><li>Goal of Lead Listed</li><li>$35 per lead</li><li>Exclusive IUL Leads</li></ul><div class="vl"><a class="btn" href="https://nitroleadsco.com/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div><div class="vd"><div class="vh"><b>Infinity Box</b></div><ul><li>CRM Included</li><li>Fresh exclusive IUL leads</li></ul><div class="vl"><a class="btn" href="https://www.infinity-box.net/" target="_blank" rel="noopener noreferrer">Visit site ↗</a></div></div></div>
+ <div class="acts"><a class="btn pri" href="https://docs.google.com/document/d/1fCP8g1tE7ghrODpFpmBACkFlzFetpV7waRqoDsP4-iQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Open full doc ↗</a></div>
+</section>
+
+<section id="strategy">
+ <h2>Lead Strategy by Stage</h2>
+ <p class="hint">How your lead strategy evolves as you grow. Tap a stage to view it full size.</p>
+ <div class="stages">
+  <button class="st" data-i="../assets/training/lead-stage-1.jpg"><img loading="lazy" src="../assets/training/lead-stage-1.jpg" alt="Stage 1 · Lead Strategy: Aged Mailers"/><span>Stage 1 · Aged Mailers</span></button>
+  <button class="st" data-i="../assets/training/lead-stage-2.jpg"><img loading="lazy" src="../assets/training/lead-stage-2.jpg" alt="Stage 2 · Appointment setter and/or fresh leads"/><span>Stage 2 · Appointment Setter / Fresh Leads</span></button>
+  <button class="st" data-i="../assets/training/lead-stage-3.jpg"><img loading="lazy" src="../assets/training/lead-stage-3.jpg" alt="Stage 3 · Build and triple down"/><span>Stage 3 · Build &amp; Triple Down</span></button>
+ </div>
+ <button class="vc" id="lv" aria-label="Play Lead Strategy for New Agents"><div class="th"><img loading="lazy" src="https://i.ytimg.com/vi/OyX5uFiUkkA/hqdefault.jpg" alt=""/><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="dur">7:00</span></div><div class="inf">New Agent Lead Strategy Overview</div></button>
+</section>
+
+<section id="setters">
+ <h2>Virtual Appointment Setters</h2>
+ <p class="hint">Add an appointment setter as you move into Stage 2.</p>
+ <div class="rows">
+  <a class="rr" href="https://www.revupsolutions.ai/service/virtual-assistant" target="_blank" rel="noopener noreferrer"><div class="ti"><b>RevUp Solutions</b><span>Virtual appointment setters</span></div><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  <a class="rr" href="https://www.getprecisioncallers.com/" target="_blank" rel="noopener noreferrer"><div class="ti"><b>Precision Callers</b><span>Virtual appointment setters</span></div><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+ </div>
+</section>
+
+<section id="scripts">
+ <h2>Call Scripts</h2>
+ <p class="hint">Mortgage Protection and Final Expense scripts.</p>
+ <button class="scriptsbtn" id="scriptsBtn" type="button" aria-haspopup="dialog">📝 Scripts</button>
+</section>
+
+<section id="underwriting">
+ <div class="uwblock uwt"><button type="button" class="uwimg" data-zoom="../assets/resources/main-carriers-products.webp" aria-label="Main Carriers / Products, tap to zoom"><img src="../assets/resources/main-carriers-products.webp" alt="Main Carriers / Products: Term and Whole Life" width="1672" height="941" loading="eager" decoding="async"/></button><div class="uwcap">Main Carriers / Products · tap to zoom</div><a class="uwbtn" href="https://docs.google.com/spreadsheets/d/1DOYSD-Qj0FOPALZeK5Z165HqpAu1BogCNzTQHlrKa-8/edit?gid=1599052257#gid=1599052257" target="_blank" rel="noopener noreferrer"><span>📋 Underwriting Guide</span><span class="arr">↗</span></a></div>
+ <div class="ulysses">
+  <div class="ubanner"><img class="uav" src="../assets/logos/ulysses-avatar.png" alt="Ulysses The Underwriter avatar" width="284" height="316"/></div>
+  <div class="ubody">
+   <h3>Ulysses The Underwriter</h3>
+   <span class="ulabel">Underwriting AI Agent</span>
+   <p class="udesc">Paste a client snapshot to get the best-fit carrier and product, expected tier, and a backup option.</p>
+   <a class="uadd" href="https://x.ai/bot/fYCko7Pi8ttJnisV_dfsn" target="_blank" rel="noopener noreferrer">Add to Grok Bot</a>
+  </div>
+ </div>
+</section>
+
+<section id="tools">
+ <h2>CRM &amp; Dialer</h2>
+ <p class="hint">Opens in a new tab.</p>
+ <div class="rows">
+  <a class="rr" href="https://www.onyx-crm.com/" target="_blank" rel="noopener noreferrer"><img class="tlogo" src="../assets/logos/onyx.png" alt="Onyx logo" width="40" height="40"/><div class="ti"><b>Onyx</b><span>AI CRM</span></div><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  <a class="rr" href="https://nohl.ai" target="_blank" rel="noopener noreferrer"><img class="tlogo" src="../assets/logos/nohl.svg" alt="Nohl CRM (Agency Partner CRM) logo" width="40" height="40"/><div class="ti"><b>Nohl CRM (Agency Partner CRM)</b><span>CRM</span></div><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  <a class="rr" href="https://www.score.insure/login" target="_blank" rel="noopener noreferrer"><img class="tlogo" src="../assets/pinnacle-score-mark.svg" alt="Pinnacle Score logo" width="40" height="40"/><div class="ti"><b>Pinnacle Score</b><span>Pinnacle Life Group agent CRM &amp; leaderboard</span></div><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  <a class="rr" href="https://www.pinnaclegenesis.cc/" target="_blank" rel="noopener noreferrer"><img class="tlogo" src="../assets/logos/pinnacle-genesis.svg" alt="Pinnacle Genesis logo" width="40" height="40"/><div class="ti"><b>SURE LC (Pinnacle Genesis)</b><span>Contracting &amp; licensing</span></div><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  <a class="rr" href="https://www.phoneburner.com/cm/index#params/dmlld19pZD0yMzI2ODQwJnBhZ2U9MQ==" target="_blank" rel="noopener noreferrer"><img class="tlogo" src="../assets/logos/phoneburner.png" alt="PhoneBurner logo" width="40" height="40"/><div class="ti"><b>PhoneBurner</b><span>Dialer</span></div><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+ </div>
+</section>
+</div>
+<div id="m" role="dialog" aria-modal="true" aria-label="Video player"><button class="x" id="mx" aria-label="Close video">✕</button><div class="pl" id="pl"></div></div>
+<div id="lb"><button class="x" id="lbx" aria-label="Close">✕</button><img id="lbi" alt=""/></div>
+<script>
+const $=s=>document.querySelector(s);
+$('#lv').addEventListener('click',()=>{
+  $('#pl').innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/OyX5uFiUkkA?autoplay=1&rel=0&modestbranding=1&playsinline=1&fs=1" title="Lead Strategy for New Agents" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>';
+  const m=$('#m');m.classList.add('on');try{const rq=m.requestFullscreen||m.webkitRequestFullscreen;if(rq){const pr=rq.call(m);if(pr&&pr.catch)pr.catch(()=>{})}}catch(e){}
+});
+function closeV(){$('#m').classList.remove('on');$('#pl').innerHTML='';try{if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}}catch(e){}}
+$('#mx').addEventListener('click',closeV);
+document.querySelectorAll('.st').forEach(s=>s.addEventListener('click',()=>{$('#lbi').src=s.dataset.i;$('#lb').classList.add('on')}));
+$('#lbx').addEventListener('click',()=>$('#lb').classList.remove('on'));
+$('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').classList.remove('on')});
+addEventListener('keydown',e=>{if(e.key==='Escape'){closeV();$('#lb').classList.remove('on')}});
+const chips=[...document.querySelectorAll('nav.chips a')];
+chips.forEach(a=>a.addEventListener('click',()=>{chips.forEach(x=>x.classList.toggle('on',x===a))}));
+</script>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-t">
+ <div class="sheetcard">
+  <button class="x" id="sheetx" aria-label="Close">✕</button>
+  <div class="kicker">CALL SCRIPTS</div>
+  <h2 id="sheet-t">Scripts</h2>
+  <div class="rows">
+   <a class="rr" href="https://docs.google.com/document/d/1KKun3SfTpzBhgbj7gZtAbTEm_J2ub6DNIAzCLt5No0I/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><div class="ti"><b>Mortgage Protection Script</b><span>Google Doc</span></div><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+   <a class="rr" href="https://docs.google.com/document/d/1RnMbRjkqre6_TpJp2XDxjAyAc5JWX_F_qk0-FANhZpI/edit?usp=sharing" target="_blank" rel="noopener noreferrer"><div class="ti"><b>Final Expense Script</b><span>Google Doc</span></div><svg viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+  </div>
+ </div>
+</div>
+<script>
+(function(){const sh=document.getElementById('sheet'),b=document.getElementById('scriptsBtn'),x=document.getElementById('sheetx');
+function open(){sh.classList.add('on')}function close(){sh.classList.remove('on')}
+b.addEventListener('click',open);x.addEventListener('click',close);
+sh.addEventListener('click',e=>{if(e.target===sh)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+})();
+</script>
+<script>
+(function(){const btns=[...document.querySelectorAll('nav.rsw button')];
+function view(v){document.body.classList.toggle('tech',v==='tech');document.body.classList.toggle('uw',v==='underwriting');btns.forEach(b=>b.classList.toggle('on',b.dataset.v===v));window.scrollTo(0,0)}
+function fromHash(){const h=(location.hash||'').toLowerCase();if(h==='#tools'||h==='#tech')view('tech');else if(h==='#underwriting'||h==='#uw')view('underwriting');else if(h==='#leads')view('leads')}
+btns.forEach(b=>b.addEventListener('click',()=>{view(b.dataset.v);try{if(history.replaceState)history.replaceState(null,'',location.pathname+location.search+'#'+b.dataset.v)}catch(e){}}));
+fromHash();
+addEventListener('hashchange',fromHash);
+window.__resourcesView=view;})();
+</script>
+
+<script>
+(function(){const lb=document.getElementById('lb'),im=document.getElementById('lbi');
+document.querySelectorAll('.uwimg').forEach(b=>b.addEventListener('click',()=>{im.src=b.dataset.zoom;lb.classList.add('zoom','on');lb.scrollLeft=(im.scrollWidth-lb.clientWidth)/2;}));
+function unzoom(){lb.classList.remove('zoom')}
+document.getElementById('lbx').addEventListener('click',unzoom);
+lb.addEventListener('click',e=>{if(e.target.id==='lb')unzoom()});
+document.querySelectorAll('.st').forEach(s=>s.addEventListener('click',unzoom));
+})();
+</script>
+</body></html>

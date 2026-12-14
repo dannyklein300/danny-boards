@@ -1,0 +1,410 @@
+[
+ {
+  "section": "Welcome To The Team",
+  "title": "Introduction",
+  "order": 1,
+  "hls": "https://collective-training-media-5.surge.sh/hls/01-introduction/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/01-introduction.jpg",
+  "duration": 401
+ },
+ {
+  "section": "Welcome To The Team",
+  "title": "The 6 Steps To Your First Sale",
+  "order": 2,
+  "hls": "https://collective-training-media.surge.sh/hls/02-the-6-steps-to-your-first-sale/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/02-the-6-steps-to-your-first-sale.jpg",
+  "duration": 95
+ },
+ {
+  "section": "Welcome To The Team",
+  "title": "Pinnacle Setup",
+  "order": 3,
+  "hls": "https://collective-training-media.surge.sh/hls/03-pinnacle-setup/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/03-pinnacle-setup.jpg",
+  "duration": 170
+ },
+ {
+  "section": "Welcome To The Team",
+  "title": "Expectations",
+  "order": 4,
+  "hls": "https://collective-training-media-5.surge.sh/hls/04-expectations/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/04-expectations.jpg",
+  "duration": 534
+ },
+ {
+  "section": "Welcome To The Team",
+  "title": "Your First 30 Days In SML Agencies",
+  "order": 5,
+  "hls": "https://collective-training-media-5.surge.sh/hls/05-your-first-30-days-in-sml-agencies/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/05-your-first-30-days-in-sml-agencies.jpg",
+  "duration": 676
+ },
+ {
+  "section": "Systems & Processes",
+  "title": "Dialing",
+  "order": 6,
+  "hls": "https://collective-training-media.surge.sh/hls/06-dialing/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/06-dialing.jpg",
+  "duration": 221
+ },
+ {
+  "section": "Systems & Processes",
+  "title": "Circle of Life",
+  "order": 7,
+  "hls": "https://collective-training-media.surge.sh/hls/07-circle-of-life/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/07-circle-of-life.jpg",
+  "duration": 320
+ },
+ {
+  "section": "Systems & Processes",
+  "title": "Objections",
+  "order": 8,
+  "hls": "https://collective-training-media-5.surge.sh/hls/08-objections/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/08-objections.jpg",
+  "duration": 340
+ },
+ {
+  "section": "Systems & Processes",
+  "title": "Leads",
+  "order": 9,
+  "hls": "https://collective-training-media-5.surge.sh/hls/09-leads/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/09-leads.jpg",
+  "duration": 420
+ },
+ {
+  "section": "Systems & Processes",
+  "title": "Compensation Plan Breakdown",
+  "order": 10,
+  "hls": "https://collective-training-media.surge.sh/hls/10-compensation-plan-breakdown/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/10-compensation-plan-breakdown.jpg",
+  "duration": 382
+ },
+ {
+  "section": "Systems & Processes",
+  "title": "Referrals",
+  "order": 12,
+  "hls": "https://collective-training-media-2.surge.sh/hls/12-referrals/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/12-referrals.jpg",
+  "duration": 187
+ },
+ {
+  "section": "Systems & Processes",
+  "title": "Extra Pinnacle Training",
+  "order": 13,
+  "hls": "https://collective-training-media.surge.sh/hls/13-extra-pinnacle-training/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/13-extra-pinnacle-training.jpg",
+  "duration": 82
+ },
+ {
+  "section": "Systems & Processes",
+  "title": "Live Dials",
+  "order": 14,
+  "hls": "https://collective-training-media-4.surge.sh/hls/14-live-dials/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/14-live-dials.jpg",
+  "duration": 105
+ },
+ {
+  "section": "Systems & Processes",
+  "title": "Weekly Training Schedule",
+  "order": 15,
+  "hls": "https://collective-training-media.surge.sh/hls/15-weekly-training-schedule/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/15-weekly-training-schedule.jpg",
+  "duration": 125
+ },
+ {
+  "section": "Systems & Processes",
+  "title": "Money Management As An Entrepreneur",
+  "order": 16,
+  "hls": "https://collective-training-media-5.surge.sh/hls/16-money-management-as-an-entrepreneur/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/16-money-management-as-an-entrepreneur.jpg",
+  "duration": 439
+ },
+ {
+  "section": "Systems & Processes",
+  "title": "Virtual Business Card",
+  "order": 17,
+  "hls": "https://collective-training-media-4.surge.sh/hls/17-virtual-business-card/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/17-virtual-business-card.jpg",
+  "duration": 509
+ },
+ {
+  "section": "Systems & Processes",
+  "title": "Being Compliant",
+  "order": 18,
+  "hls": "https://collective-training-media.surge.sh/hls/18-being-compliant/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/18-being-compliant.jpg",
+  "duration": 248
+ },
+ {
+  "section": "Carriers Products & Portals",
+  "title": "CrankWheel Screen Sharing",
+  "order": 19,
+  "hls": "https://collective-training-media.surge.sh/hls/19-crankwheel-screen-sharing/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/19-crankwheel-screen-sharing.jpg",
+  "duration": 158
+ },
+ {
+  "section": "Carriers Products & Portals",
+  "title": "Properly Collect EApp Information",
+  "order": 20,
+  "hls": "https://collective-training-media-4.surge.sh/hls/20-properly-collect-eapp-information/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/20-properly-collect-eapp-information.jpg",
+  "duration": 422
+ },
+ {
+  "section": "Carriers Products & Portals",
+  "title": "Transamerica",
+  "order": 21,
+  "hls": "https://collective-training-media-5.surge.sh/hls/21-transamerica/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/21-transamerica.jpg",
+  "duration": 348
+ },
+ {
+  "section": "Carriers Products & Portals",
+  "title": "Foresters",
+  "order": 22,
+  "hls": "https://collective-training-media.surge.sh/hls/22-foresters/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/22-foresters.jpg",
+  "duration": 238
+ },
+ {
+  "section": "Carriers Products & Portals",
+  "title": "UHL",
+  "order": 23,
+  "hls": "https://collective-training-media-5.surge.sh/hls/23-uhl/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/23-uhl.jpg",
+  "duration": 302
+ },
+ {
+  "section": "Carriers Products & Portals",
+  "title": "Mutual of Omaha",
+  "order": 24,
+  "hls": "https://collective-training-media-5.surge.sh/hls/24-mutual-of-omaha/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/24-mutual-of-omaha.jpg",
+  "duration": 394
+ },
+ {
+  "section": "Carriers Products & Portals",
+  "title": "Mutual of Omaha Signing/EApp",
+  "order": 25,
+  "hls": "https://collective-training-media-4.surge.sh/hls/25-mutual-of-omaha-signing-eapp/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/25-mutual-of-omaha-signing-eapp.jpg",
+  "duration": 655
+ },
+ {
+  "section": "Carriers Products & Portals",
+  "title": "Kansas City Life",
+  "order": 26,
+  "hls": "https://collective-training-media-3.surge.sh/hls/26-kansas-city-life/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/26-kansas-city-life.jpg",
+  "duration": 821
+ },
+ {
+  "section": "Carriers Products & Portals",
+  "title": "American Home Life",
+  "order": 27,
+  "hls": "https://collective-training-media-4.surge.sh/hls/27-american-home-life/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/27-american-home-life.jpg",
+  "duration": 801
+ },
+ {
+  "section": "Carriers Products & Portals",
+  "title": "Royal Neighbors",
+  "order": 28,
+  "hls": "https://collective-training-media-5.surge.sh/hls/28-royal-neighbors/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/28-royal-neighbors.jpg",
+  "duration": 455
+ },
+ {
+  "section": "Carriers Products & Portals",
+  "title": "CICA GIWL",
+  "order": 29,
+  "hls": "https://collective-training-media-5.surge.sh/hls/29-cica-giwl/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/29-cica-giwl.jpg",
+  "duration": 425
+ },
+ {
+  "section": "CRM & Dialer",
+  "title": "Onyx CRM AI",
+  "order": 30,
+  "hls": "https://collective-training-media-4.surge.sh/hls/30-onyx-crm-ai/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/30-onyx-crm-ai.jpg",
+  "duration": 448
+ },
+ {
+  "section": "CRM & Dialer",
+  "title": "Uploading, Tagging & Calling Leads",
+  "order": 31,
+  "hls": "https://collective-training-media-3.surge.sh/hls/31-uploading-tagging-calling-leads/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/31-uploading-tagging-calling-leads.jpg",
+  "duration": 964
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Mortgage Protection Closes, Concepts & Products",
+  "order": 32,
+  "hls": "https://collective-training-media.surge.sh/hls/32-mortgage-protection-closes-concepts-products/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/32-mortgage-protection-closes-concepts-products.jpg",
+  "duration": 210
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Mortgage Protection Company / Product Waterfall",
+  "order": 33,
+  "hls": "https://collective-training-media.surge.sh/hls/33-mortgage-protection-company-product-waterfall/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/33-mortgage-protection-company-product-waterfall.jpg",
+  "duration": 209
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Script",
+  "order": 34,
+  "hls": "https://collective-training-media-1.surge.sh/hls/34-script/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/34-script.jpg",
+  "duration": 3712
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Aged Mortgage Protection",
+  "order": 35,
+  "hls": "https://collective-training-media-2.surge.sh/hls/35-aged-mortgage-protection/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/35-aged-mortgage-protection.jpg",
+  "duration": 766
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Close #1: Full Payoff",
+  "order": 36,
+  "hls": "https://collective-training-media.surge.sh/hls/36-close-1-full-payoff/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/36-close-1-full-payoff.jpg",
+  "duration": 380
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Close #2: Partial Payoff",
+  "order": 37,
+  "hls": "https://collective-training-media.surge.sh/hls/37-close-2-partial-payoff/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/37-close-2-partial-payoff.jpg",
+  "duration": 244
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Close #3: Equity Protection",
+  "order": 38,
+  "hls": "https://collective-training-media-4.surge.sh/hls/38-close-3-equity-protection/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/38-close-3-equity-protection.jpg",
+  "duration": 601
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Close #4: Transfer of Assets Plan",
+  "order": 39,
+  "hls": "https://collective-training-media-5.surge.sh/hls/39-close-4-transfer-of-assets-plan/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/39-close-4-transfer-of-assets-plan.jpg",
+  "duration": 576
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Close #5: Reverse Mortgage",
+  "order": 40,
+  "hls": "https://collective-training-media.surge.sh/hls/40-close-5-reverse-mortgage/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/40-close-5-reverse-mortgage.jpg",
+  "duration": 399
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Recorded sale (overcoming objections)",
+  "order": 41,
+  "youtube": "n39Sl1HoIOk",
+  "poster": "https://collective-training-media.surge.sh/posters/41-recorded-sale-overcoming-objections.jpg",
+  "duration": null
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Recorded sale (full aplication & overcoming objections)",
+  "order": 42,
+  "youtube": "Ge8J08fdA6o",
+  "poster": "https://collective-training-media.surge.sh/posters/42-recorded-sale-full-aplication-overcoming-objection.jpg",
+  "duration": null
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Recorded sale (transfer of assets)",
+  "order": 43,
+  "youtube": "biLj1VinTqQ",
+  "poster": "https://collective-training-media.surge.sh/posters/43-recorded-sale-transfer-of-assets.jpg",
+  "duration": null
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Recorded Sale (transfer of assets)",
+  "order": 44,
+  "hls": "https://collective-training-media-2.surge.sh/hls/44-recorded-sale-transfer-of-assets/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/44-recorded-sale-transfer-of-assets.jpg",
+  "duration": 3285
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Recorded Sale #1: Full Payoff",
+  "order": 45,
+  "youtube": "hhesWgZEUE8",
+  "poster": "https://collective-training-media.surge.sh/posters/45-recorded-sale-1-full-payoff.jpg",
+  "duration": null
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Recorded Sale #2: Partial Payoff",
+  "order": 46,
+  "youtube": "XDVAH2mY3sc",
+  "poster": "https://collective-training-media.surge.sh/posters/46-recorded-sale-2-partial-payoff.jpg",
+  "duration": null
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Recorded Sale #3: Equity Protection",
+  "order": 47,
+  "youtube": "OrC4diAHv-c",
+  "poster": "https://collective-training-media.surge.sh/posters/47-recorded-sale-3-equity-protection.jpg",
+  "duration": null
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Recorded Sale #4: Transfer of Assets",
+  "order": 48,
+  "youtube": "boSBz37RtTE",
+  "poster": "https://collective-training-media.surge.sh/posters/48-recorded-sale-4-transfer-of-assets.jpg",
+  "duration": null
+ },
+ {
+  "section": "Mortgage Protection",
+  "title": "Recorded Sale #5 Full Payoff",
+  "order": 49,
+  "youtube": "In91cFahNH8",
+  "poster": "https://collective-training-media.surge.sh/posters/49-recorded-sale-5-full-payoff.jpg",
+  "duration": null
+ },
+ {
+  "section": "Final Expense",
+  "title": "Products & Concepts",
+  "order": 50,
+  "hls": "https://collective-training-media.surge.sh/hls/50-products-concepts/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/50-products-concepts.jpg",
+  "duration": 216
+ },
+ {
+  "section": "Final Expense",
+  "title": "Veteran FEX Training",
+  "order": 51,
+  "hls": "https://collective-training-media-3.surge.sh/hls/51-veteran-fex-training/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/51-veteran-fex-training.jpg",
+  "duration": 2055
+ },
+ {
+  "section": "Final Expense",
+  "title": "Script & Sales Process",
+  "order": 52,
+  "hls": "https://collective-training-media-4.surge.sh/hls/52-script-sales-process/index.m3u8",
+  "poster": "https://collective-training-media.surge.sh/posters/52-script-sales-process.jpg",
+  "duration": 1028
+ }
+]

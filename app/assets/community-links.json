@@ -1,0 +1,34 @@
+{
+  "_note": "Community invite links. These invites expire about every 30 days. Edit this one file, then redeploy. Read by app/community.html (Community tab) and app/training.html (Resources > Community).",
+  "updated": "2026-12-12",
+  "links": [
+    {
+      "id": "whatsapp",
+      "brand": "whatsapp",
+      "title": "Undeniable Life WhatsApp",
+      "desc": "Join the Undeniable Life WhatsApp group.",
+      "url": "https://chat.whatsapp.com/FT1MDkbklLtAuo5y4NiPlJ"
+    },
+    {
+      "id": "team-discord",
+      "brand": "discord",
+      "title": "Team Discord",
+      "desc": "Join the team Discord.",
+      "url": "https://discord.gg/7xCWQDVpp"
+    },
+    {
+      "id": "licensing-discord",
+      "brand": "discord",
+      "title": "Licensing Discord",
+      "desc": "Join the licensing Discord.",
+      "url": "https://discord.gg/94QaHVaGe"
+    },
+    {
+      "id": "pinnacle-discord",
+      "brand": "discord",
+      "title": "Pinnacle Discord",
+      "desc": "Join the Pinnacle Discord.",
+      "url": "https://discord.gg/pinnaclelifegroup"
+    }
+  ]
+}

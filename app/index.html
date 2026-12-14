@@ -1,13 +1,12 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
-<title>The Collective</title>
-<meta name="theme-color" content="#060709"/><meta name="color-scheme" content="dark"/>
-<link rel="manifest" href="../manifest.webmanifest"/>
+<title>The Collective</title><meta name="theme-color" content="#060709"/><meta name="color-scheme" content="dark"/>
+<link rel="manifest" href="../manifest.webmanifest?v=trophy1"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/><meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/><meta name="apple-mobile-web-app-title" content="Collective"/>
-<link rel="icon" type="image/png" href="../icons/favicon-32.png"/>
-<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png"/>
+<link rel="icon" type="image/png" href="../icons/favicon-32.png?v=trophy1"/>
+<link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png?v=trophy1"/>
 <meta property="og:title" content="The Collective"><meta property="og:description" content="Live leaderboards for The Collective. Add to your Home Screen.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://the-collective-leaderboard.surge.sh/app/">
 <meta property="og:image" content="https://the-collective-leaderboard.surge.sh/assets/og-leaderboard.png"><meta name="twitter:card" content="summary_large_image">
@@ -15,26 +14,37 @@
 :root{--bar:58px;--bg:#060709;--sat:0px;--sab:0px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;background:var(--bg);color:#F4F3F0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;overscroll-behavior:none;
-  height:100%;height:100vh;height:100lvh;min-height:-webkit-fill-available;height:calc(100% + env(safe-area-inset-top, 0px))}
+  height:100%;height:100vh;height:100dvh}
 /* Don't use inset:0 / bottom:0 — iOS standalone + black-translucent shortens that box. Size from the top with a real pixel height. */
 #app{position:fixed;top:0;left:0;right:0;bottom:auto;width:100%;display:flex;flex-direction:column;background:var(--bg);box-sizing:border-box;
-  height:100vh;height:100lvh;min-height:-webkit-fill-available;height:var(--app-h, 100vh);
+  height:100vh;height:100dvh;height:var(--app-h, 100dvh);
   padding-top:calc(8px + env(safe-area-inset-top, 0px));padding-bottom:0}
 html.sim-insets #app{padding-top:calc(8px + var(--sat))}
 #hint{position:fixed;left:10px;right:10px;top:calc(8px + env(safe-area-inset-top, 0px));z-index:30;display:none;align-items:center;gap:10px;padding:11px 12px;border-radius:14px;background:#16181C;border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px rgba(0,0,0,.6);font-size:13px;font-weight:700;line-height:1.3}
 html.sim-insets #hint{top:calc(8px + var(--sat))}
 #hint.on{display:flex}#hint img{width:34px;height:34px;border-radius:8px}#hint .tx{flex:1}#hint b{color:#fff}
 #hint button{border:0;border-radius:99px;padding:8px 14px;font-weight:800;font-size:13px;background:#F4F3F0;color:#0b0c0e}#hint button.x{background:transparent;color:#8E9298;padding:6px 8px;font-size:18px}
-#frames{flex:1;min-height:0;position:relative;width:100%;background:var(--bg)}
+#frames{flex:1;min-height:0;overflow:hidden;position:relative;width:100%;background:var(--bg)}
 iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg);display:none}
 iframe.on{display:block}
-#tabs{position:relative;flex:0 0 auto;display:flex;align-items:stretch;width:100%;min-height:var(--bar);background:var(--bg);border-top:1px solid rgba(255,255,255,.1);z-index:10;
+#tabs{position:relative;flex:0 0 auto;display:flex;align-items:stretch;width:100%;min-height:var(--bar);background:var(--bg);border-top:1px solid rgba(255,255,255,.1);z-index:20;
   padding-bottom:env(safe-area-inset-bottom, 0px)}
 html.sim-insets #tabs{padding-bottom:var(--sab)}
 /* Same-color extension below the bar so any leftover sliver still looks like the tab bar, not a dead band. */
 #tabs::after{content:"";position:absolute;left:0;right:0;top:100%;height:50vh;background:var(--bg);pointer-events:none}
-#tabs button{flex:1;height:var(--bar);border:0;background:transparent;color:#8E9298;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:800 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;padding:0;margin:0}
-#tabs button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#tabs button{flex:1 1 0;min-width:0;height:var(--bar);border:0;background:transparent;color:#8E9298;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:800 10.5px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;padding:0;margin:0}
+#tabs button svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:430px){#tabs button{font-size:11.5px;letter-spacing:0}}
+/* Standalone (home-screen) app: bar pinned flush to the physical bottom; its background fills the home-indicator area,
+   icons/labels padded above it. Height comes from the standalone branch of __collectiveFit. */
+@media (display-mode: standalone), (display-mode: fullscreen){
+  html,body{height:100vh;height:100lvh}
+  #app{height:100vh;height:100lvh;height:var(--app-h, 100lvh)}
+  #tabs{padding-bottom:env(safe-area-inset-bottom, 0px)}
+  html.sim-insets #tabs{padding-bottom:var(--sab)}
+}
+html.standalone #tabs{padding-bottom:env(safe-area-inset-bottom, 0px)}
+html.standalone.sim-insets #tabs{padding-bottom:var(--sab)}
 #tabs button.on{color:#F4F3F0}#tabs button.on svg{stroke:#ffb020}
 /* weekly popup */
 #weekly{display:none;position:fixed;inset:0;z-index:80;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top, 0px)) 18px calc(20px + env(safe-area-inset-bottom, 0px));background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -51,17 +61,51 @@ html.sim-insets #weekly{padding:calc(20px + var(--sat)) 18px calc(20px + var(--s
 #weekly li.r1{border-color:rgba(255,176,32,.45);box-shadow:0 0 22px rgba(255,176,32,.18)}#weekly li.r1 .ap{color:#ffb020}
 #weekly li.r2 .ap{color:#cfd5dd}#weekly li.r3 .ap{color:#c27a3e}
 #weekly .ok{margin-top:16px;width:100%;border:0;border-radius:999px;padding:13px 16px;font:800 16px Inter,system-ui,sans-serif;background:#F4F3F0;color:#060709}
+
+/* a2hs modal (2026-12-13) replaces the old #hint install banner */
+#hint{display:none!important}
+#a2hs{display:none;position:fixed;inset:0;z-index:90;align-items:center;justify-content:center;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(18px + env(safe-area-inset-bottom,0px));background:rgba(0,0,0,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#a2hs.on{display:flex}
+#a2hs .card{position:relative;width:min(380px,100%);max-height:100%;overflow:auto;background:#121418;border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:26px 20px 18px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.6);color:#F4F3F0}
+#a2hs .card::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 35%,#ffb020 100%)}
+#a2hs .ico{width:76px;height:76px;border-radius:18px;display:block;margin:0 auto 14px;box-shadow:0 10px 26px rgba(255,122,26,.28)}
+#a2hs h2{margin:0 0 6px;font-size:22px;font-weight:900;line-height:1.2;letter-spacing:-.02em}
+#a2hs .why{margin:0 0 16px;font-size:15px;font-weight:700;color:#C8CCD2}
+#a2hs ol{list-style:none;margin:0 0 16px;padding:0;display:flex;flex-direction:column;gap:8px;text-align:left}
+#a2hs li{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:center;padding:11px 12px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);font-size:15.5px;font-weight:700;line-height:1.3}
+#a2hs li .n{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;color:#0b0c0e;background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 35%,#ffb020 100%)}
+#a2hs li b{font-weight:900;color:#fff}
+#a2hs .gl{display:inline-block;vertical-align:-4px;width:20px;height:20px;margin:0 2px;color:#4da3ff}
+#a2hs .note{margin:0 0 16px;padding:14px;border-radius:14px;background:rgba(255,176,32,.1);border:1px solid rgba(255,176,32,.35);font-size:16px;font-weight:800;line-height:1.35}
+#a2hs .btn{display:block;width:100%;border:0;border-radius:999px;padding:14px 16px;font:900 16px Inter,system-ui,sans-serif;cursor:pointer}
+#a2hs .primary{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 35%,#ffb020 100%);color:#0b0c0e;margin-bottom:10px}
+#a2hs .ok{background:#F4F3F0;color:#060709}
+#a2hs .later{display:block;margin:12px auto 0;border:0;background:none;color:#9aa0a8;font:700 14px Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer;padding:4px 8px}
+#a2hs .x{position:absolute;top:12px;right:12px;width:34px;height:34px;border:0;border-radius:50%;background:rgba(255,255,255,.08);color:#C8CCD2;font-size:17px;font-weight:800;cursor:pointer}
 </style></head>
 <body>
-<div id="hint"><img src="../icons/icon-192.png" alt=""/><div class="tx" id="hinttx"></div><button id="hintbtn" style="display:none">Install</button><button class="x" id="hintx" aria-label="Dismiss">✕</button></div>
+<div id="hint"><img src="../icons/icon-192.png?v=trophy1" alt=""/><div class="tx" id="hinttx"></div><button id="hintbtn" style="display:none">Install</button><button class="x" id="hintx" aria-label="Dismiss">✕</button></div>
+<div id="a2hs" role="dialog" aria-modal="true" aria-labelledby="a2hs-t">
+  <div class="card">
+    <button class="x" id="a2hsx" aria-label="Close">✕</button>
+    <img class="ico" src="../icons/icon-192.png?v=trophy1" alt="The Collective trophy icon" width="76" height="76"/>
+    <h2 id="a2hs-t">Add The Collective to your Home Screen</h2>
+    <p class="why">Opens full-screen like an app.</p>
+    <div id="a2hsbody"></div>
+    <button class="btn primary" id="a2hsinstall" style="display:none">Install app</button>
+    <button class="btn primary" id="a2hscopy" style="display:none">Copy link</button>
+    <button class="btn ok" id="a2hsok">Got it</button>
+    <button class="later" id="a2hslater">Show me later</button>
+  </div>
+</div>
 <div id="app">
 <div id="frames"></div>
 <nav id="tabs">
 <button data-t="live"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Live</button>
 <button data-t="board"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Board</button>
-<button data-t="teams"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.5 6 5.5"/></svg>Teams</button>
-<button data-t="daily"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>Daily</button>
-<button data-t="kpis"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>KPIs</button>
+<button data-t="training"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Training</button>
+<button data-t="leads"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Resources</button>
+<button data-t="community"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg>Community</button>
 </nav>
 </div>
 <div id="weekly" role="dialog" aria-modal="true" aria-labelledby="wk-title">
@@ -79,6 +123,7 @@ html.sim-insets #weekly{padding:calc(20px + var(--sat)) 18px calc(20px + var(--s
 window.__collectiveInsets=function(t,b){const r=document.documentElement;if(t==null&&b==null){r.classList.remove('sim-insets');return}r.style.setProperty('--sat',(+t||0)+'px');r.style.setProperty('--sab',(+b||0)+'px');r.classList.add('sim-insets')};
 const Q=new URLSearchParams(location.search);
 function isStandalone(){return !!(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||navigator.standalone)}
+if(isStandalone())document.documentElement.classList.add('standalone');
 function probeInset(side,cssVar){
   if(document.documentElement.classList.contains('sim-insets'))return parseFloat(getComputedStyle(document.documentElement).getPropertyValue(cssVar))||0;
   const d=document.createElement('div');
@@ -86,6 +131,13 @@ function probeInset(side,cssVar){
   (document.body||document.documentElement).appendChild(d);
   const key='padding'+side.charAt(0).toUpperCase()+side.slice(1);
   const n=parseFloat(getComputedStyle(d)[key])||0;d.remove();return n
+}
+function cssViewport(unit){
+  const p=document.createElement('div');
+  p.style.cssText='position:fixed;left:0;top:0;visibility:hidden;pointer-events:none;width:0;height:100vh';
+  document.documentElement.appendChild(p);
+  try{p.style.height=unit}catch(e){}
+  const n=p.getBoundingClientRect().height;p.remove();return n
 }
 function cssViewportH(){
   const p=document.createElement('div');
@@ -99,9 +151,35 @@ function cssViewportH(){
 }
 window.__collectiveFit=function(){
   const vv=window.visualViewport;
-  const cand=[window.innerHeight,document.documentElement.clientHeight,vv?(vv.height+(vv.offsetTop||0)):0,cssViewportH()];
-  if(isStandalone())cand.push(window.outerHeight,screen.height,screen.availHeight);
-  const h=Math.max(0,...cand.filter(n=>n&&isFinite(n)));
+  let h;
+  if(isStandalone()){
+    /* Installed home-screen app (standalone). iOS standalone + viewport-fit=cover can report innerHeight,
+       clientHeight, visualViewport, 100dvh/100svh about one bottom safe-area inset short, while 100vh,
+       100lvh and screen.height describe the full screen. Take the full-screen value from the viewport
+       itself (innerHeight / clientHeight / 100vh / 100lvh). screen.* is only a fallback when none of
+       those exist, and is never allowed to exceed the viewport by more than the top + bottom safe areas,
+       so the bar cannot be pushed below the screen and clipped. */
+    const sab=probeInset('bottom','--sab'), sat=probeInset('top','--sat');
+    const vp=[window.innerHeight,document.documentElement.clientHeight,vv?(vv.height+(vv.offsetTop||0)):0,cssViewportH(),cssViewport('100dvh')].filter(n=>n&&isFinite(n)&&n>0);
+    const scr=[window.outerHeight,screen.height,screen.availHeight].filter(n=>n&&isFinite(n)&&n>0);
+    if(vp.length){
+      h=Math.max(...vp);
+      const base=Math.min(...[window.innerHeight,document.documentElement.clientHeight].filter(n=>n&&isFinite(n)&&n>0).concat([h]));
+      const cap=base+sat+sab+1;
+      if(scr.length){ const s=Math.max(...scr); if(s>h && s<=cap) h=s; }
+      if(h>cap) h=cap;
+    }else{
+      h=scr.length?Math.max(...scr):0;
+    }
+    const cand=[window.innerHeight,document.documentElement.clientHeight,vv?(vv.height+(vv.offsetTop||0)):0,cssViewportH(),window.outerHeight,screen.height,screen.availHeight];
+    h=Math.max(0,...cand.filter(n=>n&&isFinite(n)));
+  }else{
+    /* Regular browser tab: fit the VISIBLE viewport only, so the tab bar never ends up under the browser toolbars.
+       Never use 100lvh / screen height here (those are the tall, toolbars-hidden sizes). */
+    const vis=vv?(vv.height+(vv.offsetTop||0)):0;
+    const cand=[window.innerHeight,document.documentElement.clientHeight,vis].filter(n=>n&&isFinite(n)&&n>0);
+    h=cand.length?Math.min(...cand):0;
+  }
   document.documentElement.style.setProperty('--app-h',Math.round(h)+'px');
   if(window.__collectiveDebug)window.__collectiveDebug();
   return h
@@ -111,15 +189,23 @@ if(window.visualViewport){visualViewport.addEventListener('resize',()=>window.__
 window.__collectiveFit();
 setTimeout(window.__collectiveFit,0);
 setTimeout(window.__collectiveFit,300);
-const TABS={live:'../kpis/mobile.html',board:'../board/',teams:'../board/totals.html',daily:'../board/daily.html',kpis:'../kpis/'};
+const TABS={live:'../kpis/mobile.html',board:'../board/',teams:'../board/totals.html',daily:'../board/daily.html',kpis:'../kpis/',training:'training.html',leads:'leads.html',community:'community.html'};
 const $=s=>document.querySelector(s),F=$('#frames');let cur='live';
 function tabSrc(t){const u=new URL(TABS[t],location.href);if(t==='live'){if(Q.get('banner'))u.searchParams.set('banner',Q.get('banner'));if(Q.get('nontfy'))u.searchParams.set('nontfy','1');if(Q.get('nosw'))u.searchParams.set('nosw','1')}return u.pathname+u.search}
-function show(t,fromTap){if(!TABS[t])t='live';let f=document.getElementById('f-'+t);
- if(!f){f=document.createElement('iframe');f.id='f-'+t;f.title=t;f.src=tabSrc(t);f.setAttribute('allow','');F.appendChild(f)}
+/* Board groups Leaderboard, Team Totals, Daily Revenue and KPIs. Old deep links #teams/#daily/#kpis open Board on that sub-screen. */
+const BOARD_SUB={board:'../board/',leaderboard:'../board/',teams:'../board/totals.html',daily:'../board/daily.html',kpis:'../kpis/'};
+let boardSub='board';
+const ALIAS={resources:'leads',underwriting:'leads',uw:'leads',tech:'leads'};
+const RES_SUB={underwriting:'underwriting',uw:'underwriting',tech:'tech'};
+function show(t,fromTap){t=ALIAS[t]||t;if(BOARD_SUB[t]){boardSub=t;t='board'}if(!TABS[t])t='live';let f=document.getElementById('f-'+t);
+ if(t==='board'){const want=new URL(BOARD_SUB[boardSub],location.href).pathname; if(f&&new URL(f.src,location.href).pathname!==want){f.src=want} if(!f){f=document.createElement('iframe');f.id='f-board';f.title='board';f.src=want;f.setAttribute('allow','autoplay; fullscreen; picture-in-picture');F.appendChild(f)}}
+ if(!f){f=document.createElement('iframe');f.id='f-'+t;f.title=t;f.src=tabSrc(t)+(t==='leads'&&RES_SUB[start]?'#'+RES_SUB[start]:'');f.setAttribute('allow','autoplay; fullscreen; picture-in-picture');F.appendChild(f)}
+ else if(fromTap&&t==='board'&&cur==='board'&&boardSub!=='board'){boardSub='board';f.src=new URL(BOARD_SUB.board,location.href).pathname}
  else if(fromTap&&t===cur){try{f.contentWindow.scrollTo({top:0,behavior:'smooth'})}catch(e){}}
  document.querySelectorAll('iframe').forEach(x=>x.classList.toggle('on',x===f));
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
- cur=t;try{localStorage.setItem('collective_tab',t)}catch(e){}if(history.replaceState){const q=location.search;history.replaceState(null,'',q+'#'+t)}}
+ cur=t;try{localStorage.setItem('collective_tab',t)}catch(e){}if(history.replaceState){const q=location.search;history.replaceState(null,'',q+'#'+(t==='board'?(boardSub==='leaderboard'?'board':boardSub):(t==='leads'&&RES_SUB[start]&&!fromTap?RES_SUB[start]:t)))}}
+addEventListener('message',e=>{const k=e.data&&e.data.collectiveBoardSub;if(k&&BOARD_SUB[k]&&cur==='board'){boardSub=(k==='leaderboard'?'board':k);if(history.replaceState)history.replaceState(null,'',location.search+'#'+boardSub)}});
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t,true)));
 let start='live';try{start=(location.hash||'').replace(/^#/,'').split('?')[0]||Q.get('tab')||'live'}catch(e){}
 if(start==='weekly')start='live';
@@ -151,12 +237,12 @@ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.sta
 const ua=navigator.userAgent,iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let dp=null,dismissed=false;try{dismissed=localStorage.getItem('collective_hint_x')==='1'}catch(e){}
 function hint(html,btn){if(standalone||dismissed)return;$('#hinttx').innerHTML=html;$('#hintbtn').style.display=btn?'':'none';$('#hint').classList.add('on')}
-if(iOS)hint('<b>Install the app:</b> tap <b>Share</b> <span style="font-size:15px">⎙</span> then <b>Add to Home Screen</b>.');
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;hint('<b>Install The Collective</b> for one-tap access to the live boards.',true)});
+if(false)hint('<b>Install the app:</b> tap <b>Share</b> <span style="font-size:15px">⎙</span> then <b>Add to Home Screen</b>.');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(false)hint('<b>Install The Collective</b> for one-tap access to the live boards.',true)});
 $('#hintbtn').addEventListener('click',async()=>{if(!dp)return;dp.prompt();try{await dp.userChoice}catch(e){}dp=null;$('#hint').classList.remove('on')});
 $('#hintx').addEventListener('click',()=>{$('#hint').classList.remove('on');try{localStorage.setItem('collective_hint_x','1')}catch(e){}});
 addEventListener('appinstalled',()=>$('#hint').classList.remove('on'));
-if(!iOS&&!standalone)setTimeout(()=>{if(!dp&&!dismissed&&/Android/.test(ua))hint('<b>Install the app:</b> open the browser menu <b>⋮</b> then <b>Install app</b> / <b>Add to Home screen</b>.')},4000);
+if(false)setTimeout(()=>{if(!dp&&!dismissed&&/Android/.test(ua))hint('<b>Install the app:</b> open the browser menu <b>⋮</b> then <b>Install app</b> / <b>Add to Home screen</b>.')},4000);
 if('serviceWorker' in navigator&&window.isSecureContext)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));
 /* Monday 8:00 AM America/Phoenix weekly top-3 popup */
 const money=n=>'$'+Math.round(n).toLocaleString('en-US');
@@ -182,5 +268,59 @@ $('#weekly').addEventListener('click',e=>{if(e.target.id==='weekly')closeWeekly(
     [...$('#wklist').querySelectorAll('.nm')].forEach((el,i)=>{el.textContent=w.top3[i].name});
     $('#weekly').classList.add('on');
   }catch(e){}
+})();
+
+/* Add to Home Screen modal (2026-12-13): browser only, never standalone. Auto-shows on first visit, again after ~3 days, max 3 times. */
+(function(){
+const KEY='collective_a2hs_v1', DAY=864e5, GAP=3*DAY, MAX=3;
+const M=$('#a2hs'); if(!M) return;
+let dp=null, pending=false, manual=false;
+const standaloneNow=()=>isStandalone()||matchMedia('(display-mode: minimal-ui)').matches;
+const iPadOS=navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+const isIOS=/iPad|iPhone|iPod/.test(ua)||iPadOS;
+const isAndroid=/Android/.test(ua);
+const iosOther=isIOS&&(/CriOS|FxiOS|EdgiOS|OPiOS|FBAN|FBAV|Instagram|Line\/|Twitter|Snapchat|GSA\/|MicroMessenger|TikTok|musical_ly/i.test(ua)||!/Safari\//.test(ua));
+function load(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return {}}}
+function save(s){try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}}
+const SHARE='<svg class="gl" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg>';
+const PLUS='<svg class="gl" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v7M8.5 12h7"/></svg>';
+const DOTS='<svg class="gl" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>';
+function li(n,html){return '<li><span class="n">'+n+'</span><span>'+html+'</span></li>'}
+function render(){
+  const body=$('#a2hsbody'), ins=$('#a2hsinstall'), cp=$('#a2hscopy');
+  ins.style.display='none'; cp.style.display='none';
+  if(isIOS&&!iosOther){body.innerHTML='<ol>'+li(1,'Tap the <b>Share</b> button '+SHARE+'at the bottom of Safari')+li(2,'Scroll down and tap <b>Add to Home Screen</b> '+PLUS)+li(3,'Tap <b>Add</b> in the top-right corner')+'</ol>'}
+  else if(isIOS){body.innerHTML='<p class="note">Open this link in <b>Safari</b> first.<br>Then tap Share '+SHARE+' and <b>Add to Home Screen</b>.</p>'; cp.style.display='block'}
+  else if(isAndroid&&dp){body.innerHTML='<p class="note">Tap <b>Install app</b> below, then confirm.</p>'; ins.style.display='block'}
+  else if(isAndroid){body.innerHTML='<ol>'+li(1,'Tap the <b>menu</b> '+DOTS+'in the top-right corner of Chrome')+li(2,'Tap <b>Add to Home screen</b> or <b>Install app</b>')+li(3,'Tap <b>Add</b> / <b>Install</b> to confirm')+'</ol>'}
+  else {body.innerHTML='<p class="note">Open this link on your phone to add The Collective to your Home Screen.<br>On a computer, use your browser\'s install icon or menu &rsaquo; <b>Install</b>.</p>'; cp.style.display='block'}
+}
+function weeklyOpen(){const w=$('#weekly');return !!(w&&w.classList.contains('on'))}
+function open(isManual){if(standaloneNow())return; manual=!!isManual; render(); M.classList.add('on'); try{$('#a2hsok').focus({preventScroll:true})}catch(e){}}
+function close(){M.classList.remove('on')}
+window.__collectiveInstallOpen=function(){open(true)};
+function maybeAuto(){
+  if(standaloneNow())return;
+  if(!isIOS&&!isAndroid)return; /* desktop: skip auto modal */
+  const s=load(), n=+s.n||0, last=+s.last||0;
+  if(n>=MAX)return;
+  if(n>0&&Date.now()-last<GAP)return;
+  if(weeklyOpen()){pending=true;return}
+  save({n:n+1,last:Date.now()});
+  open(false);
+}
+['#a2hsok','#a2hslater','#a2hsx'].forEach(sel=>$(sel).addEventListener('click',close));
+M.addEventListener('click',e=>{if(e.target===M)close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('on'))close()});
+$('#a2hsinstall').addEventListener('click',async()=>{if(!dp)return;const p=dp;dp=null;try{p.prompt();await p.userChoice}catch(e){}close()});
+$('#a2hscopy').addEventListener('click',async()=>{const url=location.origin+location.pathname;let ok=false;try{await navigator.clipboard.writeText(url);ok=true}catch(e){}
+  if(!ok){try{const t=document.createElement('textarea');t.value=url;t.style.position='fixed';t.style.opacity='0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch(e){}}
+  $('#a2hscopy').textContent=ok?'Link copied ✓':'Copy: '+url});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;if(M.classList.contains('on'))render()});
+addEventListener('appinstalled',()=>{close();save({n:MAX,last:Date.now()})});
+addEventListener('message',e=>{if(e.data&&e.data.collectiveInstall)open(true)});
+const wk=$('#weekly');
+if(wk)new MutationObserver(()=>{if(pending&&!weeklyOpen()){pending=false;setTimeout(maybeAuto,300)}}).observe(wk,{attributes:true,attributeFilter:['class']});
+addEventListener('load',()=>{if(Q.has('install')){setTimeout(()=>open(true),400);return}setTimeout(maybeAuto, isAndroid?1500:700)});
 })();
 </script></body></html>
