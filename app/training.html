@@ -119,6 +119,9 @@ details.catacc[open]>summary .chev{background:var(--grad);border-color:transpare
 details.catacc[open]>summary .chev svg{stroke:#0b0c0e;transform:rotate(180deg)}
 details.catacc>.hint{margin:12px 2px 12px}
 details.catacc:not([open])>.hint,details.catacc:not([open])>.grid{display:none}
+/* additional-pinnacle-daily-training (2026-12-14): same style as Live Weekly Trainings */
+.lwt.pdt{margin-top:-2px}
+.lwt .dy.coast{color:#0b0c0e;background:var(--gold);border-radius:999px;padding:3px 9px;letter-spacing:.14em;min-width:0}
 /* pinnacle-youtube button (2026-12-14): directly under Pinnacle Skool, same style */
 .skoolbtn + .skoolbtn.ytbtn{margin-top:-2px}
 .skoolbtn.ytbtn .yti{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:#0b0c0e;display:grid;place-items:center}
@@ -135,6 +138,13 @@ details.catacc:not([open])>.hint,details.catacc:not([open])>.grid{display:none}
 <li class=""><div class="rw"><span class="dy">Tuesday</span><span class="nm">Sales Training</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/88595753684?pwd=hogp1ITfKBQpLCXrxz7gIOTKbLW6zX.1" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="2" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
 <li class=""><div class="rw"><span class="dy">Wednesday</span><span class="nm">New Agent First 45 Days</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/88916304254" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="3" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
 <li class=""><div class="rw"><span class="dy">Thursday</span><span class="nm">National Call</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/87610061202" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="4" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
+</ul>
+</section>
+<section class="lwt pdt" id="pdt" aria-labelledby="pdt-t">
+<div class="lwt-h"><h2 id="pdt-t">Additional Pinnacle Daily Training</h2><div class="lwt-tz">Every day · two sessions (West Coast and East Coast)</div></div>
+<ul>
+<li class=""><div class="rw"><span class="dy coast">West Coast</span><span class="nm">Pinnacle Daily Training</span></div><div class="tm">Daily · 8:30AM PST · 9:30AM MST · 10:30AM CST · 11:30AM EST</div><div class="bt"><a class="join" href="https://pinnaclelivetraining.com" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="5" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
+<li class=""><div class="rw"><span class="dy coast">East Coast</span><span class="nm">Pinnacle Daily Training</span></div><div class="tm">Daily · 5:30AM PST · 6:30AM MST · 7:30AM CST · 8:30AM EST</div><div class="bt"><a class="join" href="https://pinnaclelivetraining.com" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="6" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
 </ul>
 </section>
 <a class="skoolbtn" href="https://www.skool.com/pinnacle-life-group/about?ref=c3c4a7bd816c4dcc8c6d0fb319e15842" target="_blank" rel="noopener noreferrer"><img src="../assets/logos/pinnacle-skool.jpg" alt="Pinnacle Life Group logo" width="44" height="44"/><span class="tx"><b>Pinnacle Skool</b><span>Pinnacle Life Group community on Skool</span></span><span class="arr" aria-hidden="true">↗</span></a>
@@ -241,7 +251,13 @@ $('#main').addEventListener('toggle',e=>{
   const byUser=USER_TAP===c; if(byUser)USER_TAP=null;
   if(byUser&&d.open&&sm){const r=sm.getBoundingClientRect();const vh=window.innerHeight;if(r.top<0||r.top>vh-r.height-12)window.scrollBy(0,r.top-12);}
 },true);
-$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cat=b.dataset.c;render();window.scrollTo({top:0})});
+$('#chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  const y0=window.scrollY, bar=document.querySelector('.bar');
+  cat=b.dataset.c;render();
+  if(window.scrollY!==y0)window.scrollTo(0,y0); /* browser clamped because the page got shorter: restore, then keep chips in view if needed */
+  const r=bar.getBoundingClientRect(), vh=window.innerHeight;
+  if(r.bottom<=0||r.top>=vh){window.scrollTo(0,Math.max(0,window.scrollY+r.top-12));}
+});
 $('#q').addEventListener('input',e=>{q=norm(e.target.value.trim());$('#sw').classList.toggle('has',!!e.target.value);render()});
 $('#qx').addEventListener('click',()=>{$('#q').value='';q='';$('#sw').classList.remove('has');render();$('#q').focus()});
 /* player */
@@ -282,7 +298,9 @@ var EV=[
  {t:'Pinnacle Company Call',u:'https://pinnaclelivetraining.com/',tz:'America/Los_Angeles',h:12,m:0,d:60,days:[1],by:'MO'},
  {t:'Sales Training',u:'https://us06web.zoom.us/j/88595753684?pwd=hogp1ITfKBQpLCXrxz7gIOTKbLW6zX.1',tz:'America/Los_Angeles',h:12,m:0,d:60,days:[2],by:'TU'},
  {t:'New Agent First 45 Days',u:'https://us06web.zoom.us/j/88916304254',tz:'America/Los_Angeles',h:12,m:0,d:60,days:[3],by:'WE'},
- {t:'National Call',u:'https://us06web.zoom.us/j/87610061202',tz:'America/Los_Angeles',h:12,m:0,d:60,days:[4],by:'TH'}
+ {t:'National Call',u:'https://us06web.zoom.us/j/87610061202',tz:'America/Los_Angeles',h:12,m:0,d:60,days:[4],by:'TH'},
+ {t:'Pinnacle Daily Training (West Coast)',u:'https://pinnaclelivetraining.com',tz:'America/Los_Angeles',h:8,m:30,d:60,days:[0,1,2,3,4,5,6],by:'SU,MO,TU,WE,TH,FR,SA',daily:true},
+ {t:'Pinnacle Daily Training (East Coast)',u:'https://pinnaclelivetraining.com',tz:'America/New_York',h:8,m:30,d:60,days:[0,1,2,3,4,5,6],by:'SU,MO,TU,WE,TH,FR,SA',daily:true}
 ];
 function nowIn(tz){var p={};new Intl.DateTimeFormat('en-US',{timeZone:tz,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return {y:+p.year,mo:+p.month,d:+p.day,mins:(+p.hour)*60+(+p.minute)}}
 function p2(n){return (n<10?'0':'')+n}
@@ -291,10 +309,10 @@ function link(e){var n=nowIn(e.tz),base=Date.UTC(n.y,n.mo-1,n.d),wd=new Date(bas
  for(var k=0;k<8;k++){var w=(wd+k)%7;if(e.days.indexOf(w)>=0&&(k>0||n.mins<start)){off=k;break}}
  var s=new Date(base+off*864e5+start*60000),en=new Date(s.getTime()+e.d*60000);
  var q=function(x){return encodeURIComponent(x)};
- return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+q(e.t)+'&dates='+fmt(s)+'/'+fmt(en)+'&ctz='+q(e.tz)+'&recur='+q('RRULE:FREQ=WEEKLY;BYDAY='+e.by)+'&details='+q('Join: '+e.u)+'&location='+q(e.u)}
-function set(){document.querySelectorAll('#lwt .gcal').forEach(function(a){a.href=link(EV[+a.dataset.i])})}
+ return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+q(e.t)+'&dates='+fmt(s)+'/'+fmt(en)+'&ctz='+q(e.tz)+'&recur='+q(e.daily?'RRULE:FREQ=DAILY':'RRULE:FREQ=WEEKLY;BYDAY='+e.by)+'&details='+q('Join: '+e.u)+'&location='+q(e.u)}
+function set(){document.querySelectorAll('#lwt .gcal,#pdt .gcal').forEach(function(a){a.href=link(EV[+a.dataset.i])})}
 set();document.addEventListener('visibilitychange',function(){if(!document.hidden)set()});
-document.querySelectorAll('#lwt .gcal').forEach(function(a){a.addEventListener('click',set)});
+document.querySelectorAll('#lwt .gcal,#pdt .gcal').forEach(function(a){a.addEventListener('click',set)});
 })();
 </script>
 </body></html>
