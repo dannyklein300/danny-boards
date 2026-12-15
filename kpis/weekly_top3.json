@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-15T07:58:57-07:00",
+"generated": "2026-12-15T11:03:18-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -11,16 +11,16 @@
 "top3": [
 {
 "rank": 1,
-"name": "Steve Shatkin",
+"name": "Salote Tupoumalohi",
 "team": "SML",
-"ap": 3939.0,
-"deals": 2
+"ap": 4096.8,
+"deals": 3
 },
 {
 "rank": 2,
-"name": "Salote Tupoumalohi",
+"name": "Steve Shatkin",
 "team": "SML",
-"ap": 2919.12,
+"ap": 3939.0,
 "deals": 2
 },
 {
