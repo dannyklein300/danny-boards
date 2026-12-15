@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-14T20:21:58-07:00",
+"generated": "2026-12-14T20:42:26-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -18,17 +18,17 @@
 },
 {
 "rank": 2,
-"name": "Brandon Hall",
-"team": "UL",
-"ap": 2853.96,
+"name": "Salote Tupoumalohi",
+"team": "SML",
+"ap": 2919.12,
 "deals": 2
 },
 {
 "rank": 3,
-"name": "Sukhraj Sandhu",
+"name": "Brandon Hall",
 "team": "UL",
-"ap": 2451.84,
-"deals": 1
+"ap": 2853.96,
+"deals": 2
 }
 ]
 },
