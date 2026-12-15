@@ -138,6 +138,11 @@ details.catacc:not([open])>.hint,details.catacc:not([open])>.grid{display:none}
 .lwt li.c-thu{--ac:255,122,89}
 .lwt li.c-west{--ac:56,189,248}
 .lwt li.c-east{--ac:74,222,128}
+/* monday-power-hour (2026-12-14): Monday Pinnacle Power Hour = flagship main weekly meeting: bigger heavier title, blue "Main Weekly Meeting" pill, stronger blue tint + glow */
+.lwt li.main{border-color:rgba(var(--ac),.8);background:linear-gradient(90deg,rgba(var(--ac),.36),rgba(var(--ac),.13) 80%);box-shadow:inset 6px 0 0 rgb(var(--ac)),0 0 26px rgba(var(--ac),.30),0 4px 14px rgba(0,0,0,.25)}
+.lwt li.main .rw{align-items:center;gap:8px}
+.lwt li.main .mwm{display:inline-block;font-size:10px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#0b1220;background:rgb(var(--ac));border-radius:999px;padding:3px 8px;line-height:1.2;white-space:nowrap}
+.lwt li.main .nm{display:block;margin-top:4px;font-size:23px;font-weight:900;letter-spacing:-.01em;line-height:1.15;color:#fff}
 /* pinnacle-youtube button (2026-12-14): directly under Pinnacle Skool, same style */
 .skoolbtn + .skoolbtn.ytbtn{margin-top:-2px}
 .skoolbtn.ytbtn .yti{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:#0b0c0e;display:grid;place-items:center}
@@ -150,7 +155,7 @@ details.catacc:not([open])>.hint,details.catacc:not([open])>.grid{display:none}
 <div class="lwt-h"><h2 id="lwt-t"><span class="dot" aria-hidden="true"></span>Live Weekly Trainings</h2><div class="lwt-tz">All Training is at 12PM PST | 1PM MST | 2PM CST | 3PM EST</div></div>
 <ul>
 <li class="daily"><div class="rw"><span class="dy">Daily</span><span class="nm">Daily Team Huddle</span></div><div class="tm">Mon–Fri · 10:30 AM MST · 30 min</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/82180047277?pwd=rVCC39WVcawdEksmrhJ4WkziXQgcaY.1" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="0" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
-<li class="tc c-mon"><div class="rw"><span class="dy">Monday</span><span class="nm">Pinnacle Company Call</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://pinnaclelivetraining.com/" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="1" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
+<li class="tc c-mon main"><div class="rw"><span class="dy">Monday</span><span class="mwm">Main Weekly Meeting</span></div><div class="nm">Pinnacle Power Hour</div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://pinnaclelivetraining.com/" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="1" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
 <li class="tc c-tue"><div class="rw"><span class="dy">Tuesday</span><span class="nm">Sales Training</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/88595753684?pwd=hogp1ITfKBQpLCXrxz7gIOTKbLW6zX.1" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="2" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
 <li class="tc c-wed"><div class="rw"><span class="dy">Wednesday</span><span class="nm">New Agent First 45 Days</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/88916304254" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="3" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
 <li class="tc c-thu"><div class="rw"><span class="dy">Thursday</span><span class="nm">SML National Call</span></div><div class="tm">12PM PST · 1PM MST · 2PM CST · 3PM EST</div><div class="bt"><a class="join" href="https://us06web.zoom.us/j/87610061202" target="_blank" rel="noopener noreferrer">Join ↗</a><a class="gcal" data-i="4" href="#" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a></div></li>
@@ -311,7 +316,7 @@ render();
 (function(){
 var EV=[
  {t:'Daily Team Huddle',u:'https://us06web.zoom.us/j/82180047277?pwd=rVCC39WVcawdEksmrhJ4WkziXQgcaY.1',tz:'America/Phoenix',h:10,m:30,d:30,days:[1,2,3,4,5],by:'MO,TU,WE,TH,FR'},
- {t:'Pinnacle Company Call',u:'https://pinnaclelivetraining.com/',tz:'America/Los_Angeles',h:12,m:0,d:60,days:[1],by:'MO'},
+ {t:'Pinnacle Power Hour',u:'https://pinnaclelivetraining.com/',tz:'America/Los_Angeles',h:12,m:0,d:60,days:[1],by:'MO'},
  {t:'Sales Training',u:'https://us06web.zoom.us/j/88595753684?pwd=hogp1ITfKBQpLCXrxz7gIOTKbLW6zX.1',tz:'America/Los_Angeles',h:12,m:0,d:60,days:[2],by:'TU'},
  {t:'New Agent First 45 Days',u:'https://us06web.zoom.us/j/88916304254',tz:'America/Los_Angeles',h:12,m:0,d:60,days:[3],by:'WE'},
  {t:'SML National Call',u:'https://us06web.zoom.us/j/87610061202',tz:'America/Los_Angeles',h:12,m:0,d:60,days:[4],by:'TH'},
