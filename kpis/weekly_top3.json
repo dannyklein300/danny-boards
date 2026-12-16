@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-16T14:41:16-07:00",
+"generated": "2026-12-16T14:46:30-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -11,24 +11,24 @@
 "top3": [
 {
 "rank": 1,
-"name": "Salote Tupoumalohi",
+"name": "Spencer",
 "team": "SML",
-"ap": 4096.8,
+"ap": 4606.0,
 "deals": 3
 },
 {
 "rank": 2,
-"name": "Steve Shatkin",
+"name": "Logan Knecht",
 "team": "SML",
-"ap": 3939.0,
-"deals": 2
+"ap": 4171.92,
+"deals": 3
 },
 {
 "rank": 3,
-"name": "Spencer",
+"name": "Salote Tupoumalohi",
 "team": "SML",
-"ap": 3585.0,
-"deals": 2
+"ap": 4096.8,
+"deals": 3
 }
 ]
 },
