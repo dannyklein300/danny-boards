@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-16T15:06:10-07:00",
+"generated": "2026-12-16T15:24:15-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -11,16 +11,16 @@
 "top3": [
 {
 "rank": 1,
-"name": "Taj Singh",
-"team": "UL",
-"ap": 5214.72,
-"deals": 3
+"name": "Spencer",
+"team": "SML",
+"ap": 5547.0,
+"deals": 4
 },
 {
 "rank": 2,
-"name": "Spencer",
-"team": "SML",
-"ap": 4606.0,
+"name": "Taj Singh",
+"team": "UL",
+"ap": 5214.72,
 "deals": 3
 },
 {
