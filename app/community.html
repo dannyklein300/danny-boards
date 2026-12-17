@@ -111,6 +111,11 @@ html.a2hs-standalone .a2hs-link{display:none}
 .lock-banner{margin-bottom:12px!important}
 .ev.lock .lock-logo{margin-bottom:12px;padding:7px 12px;border-radius:12px}
 .ev.lock .lock-logo img{max-width:150px}
+
+/* event-button-overflow fix (2026-12-16): branded cards add 20px/16px side margins to children; width:100% buttons then ran past the card edge and were clipped */
+.ev.branded>.ev-btn{width:calc(100% - 36px);max-width:none;box-sizing:border-box;padding:10px 14px;white-space:normal;text-align:center;line-height:1.25;overflow-wrap:anywhere}
+.ev.branded .lk-form .ev-btn{width:100%;box-sizing:border-box;white-space:normal}
+.ev .ev-cal{white-space:normal;overflow-wrap:anywhere}
 </style></head><body>
 <div class="wrap">
 <div class="top"><div class="wm">THE COLLECTIVE</div><div class="sub">COMMUNITY · <b>JOIN THE TEAM</b></div></div>
