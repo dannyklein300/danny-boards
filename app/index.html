@@ -25,7 +25,7 @@ html.sim-insets #hint{top:calc(8px + var(--sat))}
 #hint.on{display:flex}#hint img{width:34px;height:34px;border-radius:8px}#hint .tx{flex:1}#hint b{color:#fff}
 #hint button{border:0;border-radius:99px;padding:8px 14px;font-weight:800;font-size:13px;background:#F4F3F0;color:#0b0c0e}#hint button.x{background:transparent;color:#8E9298;padding:6px 8px;font-size:18px}
 #frames{flex:1;min-height:0;overflow:hidden;position:relative;width:100%;background:var(--bg)}
-iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg);display:none}
+iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg);color-scheme:dark;display:none}
 iframe.on{display:block}
 #tabs{position:relative;flex:0 0 auto;display:flex;align-items:stretch;width:100%;min-height:var(--bar);background:var(--bg);border-top:1px solid rgba(255,255,255,.1);z-index:20;
   padding-bottom:env(safe-area-inset-bottom, 0px)}
@@ -47,10 +47,11 @@ html.standalone #tabs{padding-bottom:env(safe-area-inset-bottom, 0px)}
 html.standalone.sim-insets #tabs{padding-bottom:var(--sab)}
 #tabs button.on{color:#F4F3F0}#tabs button.on svg{stroke:#ffb020}
 /* Road to 150K: big gold bar at the top of the Board view (2026-12-17) */
-#r150bar{display:none;flex:0 0 auto;align-items:center;gap:12px;width:calc(100% - 20px);margin:0 10px 8px;padding:11px 14px;border-radius:16px;border:1px solid rgba(255,196,77,.75);
+#r150bar{display:none;position:absolute;left:10px;right:10px;top:0;z-index:6;align-items:center;gap:12px;padding:11px 14px;border-radius:16px;border:1px solid rgba(255,196,77,.75);
   background:linear-gradient(110deg,#3a2606 0%,#7a4e08 35%,#b8790c 60%,#7a4e08 80%,#3a2606 100%);color:#fff6dc;text-align:left;cursor:pointer;
   box-shadow:0 0 18px rgba(255,176,32,.45),0 0 40px rgba(255,140,20,.18),inset 0 1px 0 rgba(255,240,200,.35);font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden}
 #r150bar.on{display:flex}
+#frames.withbar iframe{top:var(--r150h,76px);height:calc(100% - var(--r150h,76px))}
 #r150bar .ic{font-size:28px;line-height:1;filter:drop-shadow(0 0 8px rgba(255,200,80,.8))}
 #r150bar .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 #r150bar .t{font-size:19px;font-weight:900;letter-spacing:.01em;color:#fff3cf;text-shadow:0 0 12px rgba(255,190,70,.6)}
@@ -110,8 +111,9 @@ html.sim-insets #weekly{padding:calc(20px + var(--sat)) 18px calc(20px + var(--s
   </div>
 </div>
 <div id="app">
+<div id="frames">
 <button type="button" id="r150bar" aria-label="Open Road to 150K"><span class="ic">🏁</span><span class="tx"><span class="t">Road to 150K</span><span class="s">Level up. Every agent gets there. 🚀</span></span><span class="go">›</span></button>
-<div id="frames"></div>
+</div>
 <nav id="tabs">
 <button data-t="live"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Live</button>
 <button data-t="board"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Board</button>
@@ -217,10 +219,13 @@ function show(t,fromTap){t=ALIAS[t]||t;if(BOARD_SUB[t]){boardSub=t;t='board'}if(
  document.querySelectorAll('iframe').forEach(x=>x.classList.toggle('on',x===f));
  document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===(t==='road150k'?'board':t)));
  const rb=$('#r150bar');if(rb)rb.classList.toggle('on',t==='board');
+ if(rb){F.classList.toggle('withbar',t==='board');if(t==='board')requestAnimationFrame(fitR150)}
  cur=t;try{localStorage.setItem('collective_tab',t)}catch(e){}if(history.replaceState){const q=location.search;history.replaceState(null,'',q+'#'+(t==='board'?(boardSub==='leaderboard'?'board':boardSub):(t==='leads'&&RES_SUB[start]&&!fromTap?RES_SUB[start]:t)))}}
 addEventListener('message',e=>{const k=e.data&&e.data.collectiveBoardSub;if(k&&BOARD_SUB[k]&&cur==='board'){boardSub=(k==='leaderboard'?'board':k);if(history.replaceState)history.replaceState(null,'',location.search+'#'+boardSub)}});
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t,true)));
 $('#r150bar').addEventListener('click',()=>show('road150k',true));
+function fitR150(){const rb=$('#r150bar');if(!rb||!rb.classList.contains('on'))return;const h=Math.ceil(rb.getBoundingClientRect().height);if(h>0)F.style.setProperty('--r150h',(h+8)+'px')}
+['resize','orientationchange','pageshow'].forEach(ev=>addEventListener(ev,()=>fitR150(),{passive:true}));
 /* Road to 150K page asks to go back to Board */
 addEventListener('message',e=>{if(e.data&&e.data.collectiveRoad150kBack)show('board',true)});
 /* Board tab while Road to 150K is open returns to Board */
