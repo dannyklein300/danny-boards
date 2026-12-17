@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-16T16:33:35-07:00",
+"generated": "2026-12-16T17:27:52-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -11,23 +11,23 @@
 "top3": [
 {
 "rank": 1,
+"name": "Justin McKnight",
+"team": "SML",
+"ap": 6476.88,
+"deals": 3
+},
+{
+"rank": 2,
 "name": "Spencer",
 "team": "SML",
 "ap": 5547.0,
 "deals": 4
 },
 {
-"rank": 2,
+"rank": 3,
 "name": "Taj Singh",
 "team": "UL",
 "ap": 5214.72,
-"deals": 3
-},
-{
-"rank": 3,
-"name": "Logan Knecht",
-"team": "SML",
-"ap": 4171.92,
 "deals": 3
 }
 ]
