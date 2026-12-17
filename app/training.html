@@ -238,13 +238,6 @@ function render(){
       h+='<section class="catsec"><details class="catacc" data-cat="'+esc(c)+'"'+(open?' open':'')+'><summary aria-expanded="'+(open?'true':'false')+'"><h2>'+esc(c)+'</h2><span class="cnt">'+vs.length+'</span><span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></summary>'+(CHint[c]?'<p class="hint">'+esc(CHint[c])+'</p>':'<p class="hint" hidden></p>')+'<div class="grid">'+vs.map(vcard).join('')+'</div></details></section>';
     }
   }
-  /* Community links come from ONE config file: assets/community-links.json */
-fetch('assets/community-links.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(cfg=>{
-  if(!cfg||!Array.isArray(cfg.links))return;
-  D.res=D.res.filter(r=>r.g!=='Community'&&!/discord\.gg|chat\.whatsapp/i.test(r.u||''));
-  cfg.links.forEach(l=>{ if(l&&l.url) D.res.push({g:'Community',t:l.title,ty:l.brand==='whatsapp'?'WhatsApp group':'Discord invite',u:l.url}); });
-  render();
-}).catch(()=>{});
 const showRes=cat==='resources'||(cat==='all'&&q);
   if(showRes){
     const groups=[...new Set(D.res.map(r=>r.g))];
@@ -310,6 +303,15 @@ $('#m').addEventListener('click',e=>{if(e.target.id==='m')closeV()});
 $('#lbx').addEventListener('click',()=>$('#lb').classList.remove('on'));
 $('#lb').addEventListener('click',e=>{if(e.target.id==='lb')$('#lb').classList.remove('on')});
 addEventListener('keydown',e=>{if(e.key==='Escape'){closeV();$('#lb').classList.remove('on')}});
+/* Community links come from ONE config file: assets/community-links.json */
+/* Loaded once (2026-12-17): this fetch used to sit inside render(), and its render() callback re-fetched it forever, */
+/* rebuilding the list hundreds of times a second so taps on iPhone were lost and the page glitched. */
+fetch('assets/community-links.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(cfg=>{
+  if(!cfg||!Array.isArray(cfg.links))return;
+  D.res=D.res.filter(r=>r.g!=='Community'&&!/discord\.gg|chat\.whatsapp/i.test(r.u||''));
+  cfg.links.forEach(l=>{ if(l&&l.url) D.res.push({g:'Community',t:l.title,ty:l.brand==='whatsapp'?'WhatsApp group':'Discord invite',u:l.url}); });
+  render();
+}).catch(()=>{});
 render();
 </script><script>
 /* live-weekly-trainings calendar links */
