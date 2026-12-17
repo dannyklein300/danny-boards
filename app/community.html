@@ -89,6 +89,22 @@ html.a2hs-standalone .a2hs-link{display:none}
 .lk-ok{margin-top:14px;padding:14px;border-radius:14px;background:rgba(37,211,102,.10);border:1px solid rgba(37,211,102,.4);text-align:center;font-size:15px;font-weight:900;color:#7CF0A6}
 .lk-ok[hidden]{display:none}
 .lk-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+
+/* community-events-branding (2026-12-16): real event artwork from the Pinnacle event pages */
+.ev.branded{padding:0 0 14px;overflow:hidden}
+.ev.branded>*:not(.ev-banner){margin-left:20px;margin-right:16px}
+.ev-banner{position:relative;margin:0 0 14px!important;background:#07090c;overflow:hidden}
+.kick-banner{display:flex;justify-content:center;background:#0b0b0b}
+.kick-banner img{display:block;width:100%;max-width:380px;height:auto}
+.ev.kick{--c:#d9621a}
+.sum-banner{aspect-ratio:16/9}
+.sum-banner .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.sum-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,9,12,.55),rgba(7,9,12,.05) 60%),linear-gradient(0deg,rgba(7,9,12,.6),transparent 45%)}
+.sum-banner .badge{position:absolute;left:14px;top:50%;transform:translateY(-56%);width:34%;max-width:150px;height:auto;z-index:1;filter:drop-shadow(0 6px 16px rgba(0,0,0,.6))}
+.sum-banner .legend{position:absolute;right:14px;bottom:12px;width:42%;max-width:190px;height:auto;z-index:1;mix-blend-mode:screen}
+.ev.sum{--c:#3fa9ff}
+.lock-logo{margin:0 0 12px;padding:10px 14px;border-radius:14px;background:#f4f3f0;display:flex;justify-content:center}
+.lock-logo img{display:block;width:100%;max-width:230px;height:auto}
 </style></head><body>
 <div class="wrap">
 <div class="top"><div class="wm">THE COLLECTIVE</div><div class="sub">COMMUNITY · <b>JOIN THE TEAM</b></div></div>
@@ -99,13 +115,15 @@ html.a2hs-standalone .a2hs-link{display:none}
 <div class="cals" id="cals"><h2>Calendars</h2><p class="hint">Tap a calendar to book. Opens in a new tab.</p><div class="cards" id="calcards"></div></div>
 <div class="events" id="events"><h2>Events</h2><p class="hint">Upcoming 2027 events · all times MST</p>
 <div class="evs">
-<article class="ev kick">
+<article class="ev kick branded">
+ <div class="ev-banner kick-banner"><img src="assets/events/kickoff-flyer.webp" alt="The Pinnacle Arizona Scottsdale Summit Series flyer, Jan 18, 2027" width="900" height="1125" loading="lazy" decoding="async"></div>
  <div class="ev-top"><div class="ev-date" aria-hidden="true"><span class="mo">JAN</span><span class="dd">18</span></div><div class="ev-hd"><div class="ev-k">Mon · Jan 18, 2027</div><h3>AZ 2027 Kickoff</h3></div></div>
  <ul class="ev-meta"><li>In partnership with the Pinnacle Summit Series</li><li><b>9:30 AM–5 PM MST</b> · Annuity Training 9:30–11:30 AM · Summit Series 12–5 PM</li><li>Hilton Scottsdale Resort &amp; Villas, 6333 N. Scottsdale Rd, Scottsdale AZ</li><li>Free General Admission</li></ul>
  <a class="ev-btn" href="https://www.thepinnaclelifegroup.com/agents/events/scottsdale-2027-summit-series" target="_blank" rel="noopener noreferrer">Register ↗</a>
  <a class="ev-cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=AZ%202027%20Kickoff%20%28Pinnacle%20Summit%20Series%29&amp;dates=20270118T093000/20270118T170000&amp;ctz=America/Phoenix&amp;details=In%20partnership%20with%20the%20Pinnacle%20Summit%20Series.%209%3A30%20AM%E2%80%935%20PM%20MST%3A%20Annuity%20Training%209%3A30%E2%80%9311%3A30%20AM%2C%20Summit%20Series%2012%E2%80%935%20PM.%20Free%20General%20Admission.%0ARegister%3A%20https%3A%2F%2Fwww.thepinnaclelifegroup.com%2Fagents%2Fevents%2Fscottsdale-2027-summit-series&amp;location=Hilton%20Scottsdale%20Resort%20%26%20Villas%2C%206333%20N.%20Scottsdale%20Rd%2C%20Scottsdale%2C%20AZ" target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a>
 </article>
 <article class="ev lock" id="lockin">
+ <div class="lock-logo"><img src="assets/events/ul-logo-light.webp" alt="Undeniable Life" width="600" height="124" loading="lazy" decoding="async"></div>
  <div class="ev-top"><div class="ev-date" aria-hidden="true"><span class="mo">JAN</span><span class="dd">19–22</span></div><div class="ev-hd"><div class="ev-k">Jan 19–22, 2027 · Depart Jan 23</div><h3>AZ Lock-In</h3></div></div>
  <ul class="ev-meta"><li>Venue and times: details coming soon</li></ul>
  <button type="button" class="ev-btn" id="lkOpen" aria-expanded="false" aria-controls="lkForm">Register</button>
@@ -114,15 +132,15 @@ html.a2hs-standalone .a2hs-link{display:none}
   <div><label for="lkPhone">Phone</label><input id="lkPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30"></div>
   <div><label for="lkEmail">Email</label><input id="lkEmail" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"></div>
   <input class="lk-hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <button type="submit" class="ev-btn" id="lkSubmit" disabled>Submit</button>
-  <p class="lk-msg" style="color:var(--muted)">Online registration opens soon.</p>
+  <button type="submit" class="ev-btn" id="lkSubmit">Submit</button>
   <p class="lk-msg" id="lkMsg" role="alert" hidden></p>
  </form>
  <div class="lk-ok" id="lkOk" role="status" hidden>You're registered for the AZ Lock-In! 🎉</div>
 
  <a class="ev-cal" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=AZ%20Lock-In&amp;dates=20270119/20270123&amp;ctz=America/Phoenix&amp;details=AZ%20Lock-In%2C%20Jan%2019%E2%80%9322%2C%202027.%20Depart%20Jan%2023.%20Venue%20and%20times%3A%20details%20coming%20soon." target="_blank" rel="noopener noreferrer">📅 Add to Google Calendar</a>
 </article>
-<article class="ev sum">
+<article class="ev sum branded">
+ <div class="ev-banner sum-banner"><img class="bg" src="assets/events/summit-stadium.webp" alt="Pinnacle Annual Summit stadium" width="1100" height="732" loading="lazy" decoding="async"><img class="badge" src="assets/events/summit-badge.webp" alt="Pinnacle Summit 2027" width="420" height="308" loading="lazy" decoding="async"><img class="legend" src="assets/events/summit-legendary.webp" alt="Legendary" width="800" height="325" loading="lazy" decoding="async"></div>
  <div class="ev-top"><div class="ev-date" aria-hidden="true"><span class="mo">MAR</span><span class="dd">1–3</span></div><div class="ev-hd"><div class="ev-k">Mar 1–3, 2027 · Orlando, FL</div><h3>Pinnacle Annual Summit</h3></div></div>
  <ul class="ev-meta"><li>Orange County Convention Center, 9800 International Dr, Orlando FL</li></ul>
  <a class="ev-btn" href="https://www.thepinnaclelifegroup.com/agents/events/annual-summit" target="_blank" rel="noopener noreferrer">Get Tickets ↗</a>
@@ -172,8 +190,26 @@ fetch('assets/community-links.json',{cache:'no-store'}).then(r=>r.ok?r.json():Pr
 (function(){
  var o=document.getElementById('lkOpen'),f=document.getElementById('lkForm');if(!o||!f)return;
  o.addEventListener('click',function(){var open=f.hidden;f.hidden=!open;o.setAttribute('aria-expanded',open?'true':'false');if(open){var n=document.getElementById('lkName');if(n)n.focus()}});
- /* LOCKIN-SUBMIT: submission endpoint not connected yet */
- f.addEventListener('submit',function(e){e.preventDefault()});
+ /* LOCKIN-SUBMIT (2026-12-16): posts to the "AZ Lock-In 2027 Registration" Google Form (no keys needed) */
+ var GF='https://docs.google.com/forms/d/e/1FAIpQLSdxUUDZsW8bogDrpAiyzHnNelXl9W34T_djjOqbtTj2I3w4Ww/';
+ var msg=document.getElementById('lkMsg'),ok=document.getElementById('lkOk'),btn=document.getElementById('lkSubmit');
+ function showMsg(t,link){if(!msg)return;msg.textContent=t;if(link){msg.appendChild(document.createTextNode(' '));var a=document.createElement('a');a.href=GF+'viewform';a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open the registration form';a.style.color='#ffcf6b';msg.appendChild(a)}msg.hidden=false}
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var nm=document.getElementById('lkName'),ph=document.getElementById('lkPhone'),em=document.getElementById('lkEmail');
+  var v={name:(nm.value||'').trim(),phone:(ph.value||'').trim(),email:(em.value||'').trim()};
+  if(!v.name||!v.phone||!v.email){showMsg('Please fill in your name, phone and email.');return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)){showMsg('Please enter a valid email address.');em.focus();return}
+  if(v.phone.replace(/\D/g,'').length<7){showMsg('Please enter a valid phone number.');ph.focus();return}
+  var hp=f.querySelector('.lk-hp');
+  function done(){f.hidden=true;o.hidden=true;if(msg)msg.hidden=true;if(ok)ok.hidden=false}
+  if(hp&&hp.value){done();return}
+  var fd=new FormData();fd.append('entry.799431740',v.name);fd.append('entry.1061095562',v.phone);fd.append('entry.1099636067',v.email);
+  if(btn){btn.disabled=true;btn.textContent='Submitting…'}
+  fetch(GF+'formResponse',{method:'POST',mode:'no-cors',body:fd}).then(function(){done()}).catch(function(){
+   showMsg('Something went wrong.',true);try{window.open(GF+'viewform','_blank','noopener')}catch(x){}
+  }).then(function(){if(btn){btn.disabled=false;btn.textContent='Submit'}});
+ });
 })();
 </script>
 </body></html>
