@@ -46,12 +46,17 @@ html.sim-insets #tabs{padding-bottom:var(--sab)}
 html.standalone #tabs{padding-bottom:env(safe-area-inset-bottom, 0px)}
 html.standalone.sim-insets #tabs{padding-bottom:var(--sab)}
 #tabs button.on{color:#F4F3F0}#tabs button.on svg{stroke:#ffb020}
-/* Road to 150K tab: gold glow, between Board and Training (2026-12-17) */
-#tabs button.r150k{position:relative;color:#ffd27a}
-#tabs button.r150k svg{stroke:#ffb020;filter:drop-shadow(0 0 6px rgba(255,176,32,.95)) drop-shadow(0 0 12px rgba(255,122,26,.6))}
-#tabs button.r150k::before{content:"";position:absolute;top:5px;width:40px;height:34px;border-radius:14px;background:radial-gradient(closest-side,rgba(255,176,32,.32),transparent)}
-#tabs button.r150k.on{color:#fff3cf}#tabs button.r150k.on svg{stroke:#ffc94d}
-@media(max-width:430px){#tabs button{font-size:10.5px}}
+/* Road to 150K: big gold bar at the top of the Board view (2026-12-17) */
+#r150bar{display:none;flex:0 0 auto;align-items:center;gap:12px;width:calc(100% - 20px);margin:0 10px 8px;padding:11px 14px;border-radius:16px;border:1px solid rgba(255,196,77,.75);
+  background:linear-gradient(110deg,#3a2606 0%,#7a4e08 35%,#b8790c 60%,#7a4e08 80%,#3a2606 100%);color:#fff6dc;text-align:left;cursor:pointer;
+  box-shadow:0 0 18px rgba(255,176,32,.45),0 0 40px rgba(255,140,20,.18),inset 0 1px 0 rgba(255,240,200,.35);font-family:Inter,system-ui,sans-serif;position:relative;overflow:hidden}
+#r150bar.on{display:flex}
+#r150bar .ic{font-size:28px;line-height:1;filter:drop-shadow(0 0 8px rgba(255,200,80,.8))}
+#r150bar .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#r150bar .t{font-size:19px;font-weight:900;letter-spacing:.01em;color:#fff3cf;text-shadow:0 0 12px rgba(255,190,70,.6)}
+#r150bar .s{font-size:12px;font-weight:700;color:#ffe2a3}
+#r150bar .go{font-size:26px;font-weight:900;color:#ffe08a;line-height:1}
+#r150bar:active{transform:scale(.99)}
 /* weekly popup */
 #weekly{display:none;position:fixed;inset:0;z-index:80;align-items:center;justify-content:center;padding:calc(20px + env(safe-area-inset-top, 0px)) 18px calc(20px + env(safe-area-inset-bottom, 0px));background:rgba(0,0,0,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 html.sim-insets #weekly{padding:calc(20px + var(--sat)) 18px calc(20px + var(--sab))}
@@ -105,11 +110,11 @@ html.sim-insets #weekly{padding:calc(20px + var(--sat)) 18px calc(20px + var(--s
   </div>
 </div>
 <div id="app">
+<button type="button" id="r150bar" aria-label="Open Road to 150K"><span class="ic">🏁</span><span class="tx"><span class="t">Road to 150K</span><span class="s">Level up. Every agent gets there. 🚀</span></span><span class="go">›</span></button>
 <div id="frames"></div>
 <nav id="tabs">
 <button data-t="live"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Live</button>
 <button data-t="board"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg>Board</button>
-<button data-t="road150k" class="r150k" aria-label="Road to 150K"><svg viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.8 7-6.6 0-3.2-2-5.3-3.4-7.2-.6 1.6-1.5 2.4-2.3 2.8.3-3.3-.8-6.3-3.6-8.9.2 3.1-1 5-2.6 6.8C5.6 10.6 5 12.6 5 15.4 5 19.2 8 22 12 22z"/><path d="M12 18.5c1.6 0 2.8-1.1 2.8-2.7 0-1.4-1-2.2-1.6-3-.3.7-.7 1-1.1 1.2.1-1.3-.3-2.4-1.3-3.4 0 1.3-.5 2-1.1 2.8-.5.7-.6 1.5-.6 2.4 0 1.6 1.3 2.7 2.9 2.7z"/></svg>150K</button>
 <button data-t="training"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>Training</button>
 <button data-t="leads"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Resources</button>
 <button data-t="community"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h4"/></svg>Community</button>
@@ -210,10 +215,15 @@ function show(t,fromTap){t=ALIAS[t]||t;if(BOARD_SUB[t]){boardSub=t;t='board'}if(
  else if(fromTap&&t==='board'&&cur==='board'&&boardSub!=='board'){boardSub='board';f.src=new URL(BOARD_SUB.board,location.href).pathname}
  else if(fromTap&&t===cur){try{f.contentWindow.scrollTo({top:0,behavior:'smooth'})}catch(e){}}
  document.querySelectorAll('iframe').forEach(x=>x.classList.toggle('on',x===f));
- document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===(t==='road150k'?'board':t)));
+ const rb=$('#r150bar');if(rb)rb.classList.toggle('on',t==='board');
  cur=t;try{localStorage.setItem('collective_tab',t)}catch(e){}if(history.replaceState){const q=location.search;history.replaceState(null,'',q+'#'+(t==='board'?(boardSub==='leaderboard'?'board':boardSub):(t==='leads'&&RES_SUB[start]&&!fromTap?RES_SUB[start]:t)))}}
 addEventListener('message',e=>{const k=e.data&&e.data.collectiveBoardSub;if(k&&BOARD_SUB[k]&&cur==='board'){boardSub=(k==='leaderboard'?'board':k);if(history.replaceState)history.replaceState(null,'',location.search+'#'+boardSub)}});
 document.querySelectorAll('#tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t,true)));
+$('#r150bar').addEventListener('click',()=>show('road150k',true));
+/* Road to 150K page asks to go back to Board */
+addEventListener('message',e=>{if(e.data&&e.data.collectiveRoad150kBack)show('board',true)});
+/* Board tab while Road to 150K is open returns to Board */
 let R150K_AGENT='';try{const hh=(location.hash||'').replace(/^#/,'');const mm=/^(?:road150k|150k)\/(?:agent\/)?([^\/?]+)/i.exec(hh);if(mm)R150K_AGENT=decodeURIComponent(mm[1])}catch(e){}
 let start='live';try{start=(location.hash||'').replace(/^#/,'').split('?')[0].split('/')[0]||Q.get('tab')||'live'}catch(e){}
 if(start==='weekly')start='live';
