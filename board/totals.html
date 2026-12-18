@@ -122,6 +122,12 @@ h1 .grad-text{padding-right:2px}
 #confetti{position:fixed; inset:0; pointer-events:none; z-index:40}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important; transition:none!important}}
 
+/* Collective unified (2026-12-18, Danny approved): one team, no agency colors/badges */
+.avatar.ul,.avatar.sml{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important;color:#1a1408}
+.agent.ul::before,.agent.sml::before{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important}
+.agent.ul .fill,.agent.sml .fill{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important}
+.tbw,.tb{display:none!important}
+
 
 /* M: Collective card + monthly tracking */
 .agencies .team-card.all{grid-column:1 / -1}
@@ -199,6 +205,9 @@ nav.tabs.bsw a::before{display:none}
 nav.tabs.bsw a:hover{background:rgba(255,255,255,.12);color:#fff}
 nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb020 100%);border-color:transparent;color:#0b0c0e;box-shadow:0 6px 18px rgba(255,122,26,.35)}
 @media (max-width:560px){nav.tabs.bsw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Collective unified */
+.top-col.all li .rk.g{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8);color:#1a1408}
+
 </style>
 <!--collective-insets--><script>if(window!==window.top)document.documentElement.classList.add("in-app")</script><style>html:not(.in-app) body{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:max(16px, env(safe-area-inset-bottom,0px))}</style><!--collective-app--><link rel="manifest" href="../manifest.webmanifest?v=trophy1"><link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png?v=trophy1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Collective"></head>
 <body>
@@ -208,54 +217,17 @@ nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb0
   <header>
     <div class="brandbar"><img class="logo" src="assets/logo_collective.png" alt="THE COLLECTIVE" /></div>
     <div class="eyebrow"><span class="dot"></span><span>December 2026</span><span class="sep">•</span><span id="daysLeft"></span></div>
-    <h1>Team <span class="grad-text">Totals</span></h1>
-    <p class="sub">Combined December growth with a breakdown by agency.</p>
+    <h1><span class="grad-text">Totals</span></h1>
+    <p class="sub">Combined December growth for The Collective.</p>
     <div class="updated" id="updated"></div>
   </header>
 
   <nav class="tabs bsw" aria-label="Board views">
     <a href="index.html" data-sub="leaderboard">Leaderboard</a>
-    <a href="totals.html" data-sub="teams" class="on" aria-current="page">Team Totals</a>
+    <a href="totals.html" data-sub="teams" class="on" aria-current="page">Totals</a>
     <a href="daily.html" data-sub="daily">Daily Revenue</a>
     <a href="../kpis/" data-sub="kpis">KPIs</a>
   </nav>
-<!-- TEAM TOTALS STRIP (month AP + deals per agency; every counted deal, incl. Danny's real deals) -->
-<style>
-.tt-strip{display:flex;gap:16px;flex-wrap:wrap;margin:18px auto;max-width:1200px;padding:0 12px;font-family:inherit}
-.tt-box{flex:1 1 300px;border-radius:18px;padding:18px 22px;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.25);text-align:center}
-.tt-box.ul{background:linear-gradient(120deg,#e1197a,#ff7a1a 70%,#ffb020)}
-.tt-box.sml{background:linear-gradient(120deg,#1546d6,#2165ff 55%,#3fb6ff)}
-.tt-k{font-size:15px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;opacity:.95}
-.tt-ap{font-size:clamp(38px,6vw,64px);font-weight:900;line-height:1.1;margin:4px 0}
-.tt-d{font-size:20px;font-weight:700}
-</style>
-<section class="tt-strip" id="ttStrip">
-  <div class="tt-box ul"><div class="tt-k">Team Undeniable Life · <span class="tt-m">Month</span> total</div><div class="tt-ap" id="ttULap">—</div><div class="tt-d"><span id="ttULd">—</span> deals</div></div>
-  <div class="tt-box sml"><div class="tt-k">Team Self Made Life · <span class="tt-m">Month</span> total</div><div class="tt-ap" id="ttSMLap">—</div><div class="tt-d"><span id="ttSMLd">—</span> deals</div></div>
-</section>
-<script>
-(function(){
-  var M=['January','February','March','April','May','June','July','August','September','October','November','December'];
-  function fmt(n){return '$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
-  function show(rows,period){
-    var t={UL:{ap:0,d:0},SML:{ap:0,d:0}};
-    rows.forEach(function(r){ if(!t[r.team]) return; t[r.team].ap+=Number(r.ap)||0; t[r.team].d+=Number(r.n||1); });
-    ['UL','SML'].forEach(function(k){ document.getElementById('tt'+k+'ap').textContent=fmt(Math.round(t[k].ap*100)/100); document.getElementById('tt'+k+'d').textContent=t[k].d; });
-    if(period){var m=M[+period.split('-')[1]-1]; [].forEach.call(document.querySelectorAll('.tt-m'),function(e){e.textContent=m;});}
-  }
-  function fromData(){ // fallback: board DATA embedded in page
-    if(typeof DATA==='undefined'||!DATA.agents) return false;
-    var rows=[]; DATA.agents.forEach(function(a){ if(a.deals>0) rows.push({agent:a.name,team:a.team,ap:a.ap,n:a.deals}); });
-    show(rows,DATA.period); return true;
-  }
-  function load(){
-    fetch('../feed/deals.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();})
-      .then(function(f){show(f.deals||[],f.period);}).catch(fromData);
-  }
-  load(); setInterval(load,30000);
-})();
-</script>
-<!-- /TEAM TOTALS STRIP -->
 
 
   <section class="panel hero">
@@ -277,23 +249,20 @@ nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb0
     </div>
   </section>
 
-  <div class="section-title">Breakdown by agency</div>
+  <div class="section-title">The Collective</div>
   <section class="agencies">
     <div class="team-card all" id="cardALL"></div>
-    <div class="team-card ul" id="cardUL"></div>
-    <div class="team-card sml" id="cardSML"></div>
   </section>
 
   <div class="section-title">Top producers</div>
   <div class="tops">
-    <div class="top-col ul"><div class="top-h"><img src="assets/icon_ul.png" alt="Undeniable Life" title="Undeniable Life" /><span>Undeniable Life</span></div><ol id="topUL"></ol></div>
-    <div class="top-col sml"><div class="top-h"><img src="assets/icon_sml.png" alt="Self Made Life" title="Self Made Life" /><span>Self Made Life</span></div><ol id="topSML"></ol></div>
+    <div class="top-col all" style="grid-column:1/-1"><div class="top-h"><span>🏆 The Collective · Top 10</span></div><ol id="topALL"></ol></div>
   </div>
 
   <div class="section-title">Carrier mix · whole team</div>
   <section class="panel carriers" id="carriers"></section>
 
-  <p class="note">Totals include every December 2026 sale posted in <b>Self Made Life #daily-sales💰</b> and <b>Undeniable Life Group #daily-sales</b>. Each deal counts once.</p>
+  <p class="note">Totals include every December 2026 sale posted in <b>The Collective</b> daily sales channels. Each deal counts once.</p>
 </div>
 
 <script>
@@ -322,7 +291,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function initials(n){ return n.split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase(); }
 function levelFor(ap){ let l=LEVELS[0]; for(const x of LEVELS){ if(ap>=x.ap) l=x; } return l; }
 function nextLevel(ap){ return LEVELS.find(x=>x.ap>ap); }
-function teamBadge(team){ const t=TEAMS[team]; return `<span class="tb ${t.cls}" title="${t.name}"><img src="${t.badge}" alt="${t.name}" /></span>`; }
+function teamBadge(team){ return ''; }
 function countUp(el,to,dec){
   if(!el) return;
   el.dataset.cu=to; el.dataset.cudec=dec?1:0; delete el.dataset.ci;
@@ -521,7 +490,7 @@ function collectiveCard(){
   const ap=ul.ap+sm.ap, deals=ul.deals+sm.deals, prod=ul.producers+sm.producers;
   const top=(sm.top && (!ul.top || sm.top.ap>=ul.top.ap)) ? sm.top : ul.top;
   const st=growthStats();
-  el.innerHTML='<div class="tlogo-txt"><img src="assets/logo_collective.png" alt="The Collective" /></div><div class="tname">The Collective · Both teams</div>'+
+  el.innerHTML='<div class="tlogo-txt"><img src="assets/logo_collective.png" alt="The Collective" /></div><div class="tname">The Collective</div>'+
     '<div class="tap num" data-ap="'+ap+'">$0</div>'+
     '<div class="tap-l">'+MONL+' AP</div>'+
     '<div class="tstats">'+
@@ -530,7 +499,7 @@ function collectiveCard(){
       '<div><b class="num" data-avg="'+(deals? ap/deals:0)+'">$0</b><span>Avg deal</span></div>'+
     '</div>'+
     '<div class="tstats" style="grid-template-columns:1fr; margin-top:8px"><div><b class="num" data-pace="'+Math.round(st.pace/100)*100+'">$0</b><span>'+MONL+' pace</span></div></div>'+
-    '<div class="mvp"><div class="av">'+esc(initials(top.name))+'</div><div><div class="k">Top producer · both teams</div><div class="nm">'+esc(top.name)+'</div></div><div class="amt num" data-ap="'+top.ap+'">$0</div></div>'+
+    '<div class="mvp"><div class="av">'+esc(initials(top.name))+'</div><div><div class="k">Top producer</div><div class="nm">'+esc(top.name)+'</div></div><div class="amt num" data-ap="'+top.ap+'">$0</div></div>'+
     trackHTML('ALL','#b58cff');
   el.querySelectorAll('[data-ap]').forEach(n=>countUp(n,Number(n.dataset.ap),true));
   el.querySelectorAll('[data-int]').forEach(n=>countInt(n,Number(n.dataset.int)));
@@ -556,6 +525,12 @@ function teamCard(key){
   el.querySelectorAll('[data-int]').forEach(n=>countInt(n,Number(n.dataset.int)));
   el.querySelectorAll('[data-avg]').forEach(n=>countUp(n,Number(n.dataset.avg)));
 }
+function topsAll(){
+  const rows=DATA.agents.filter(a=>a.ap>0).sort((a,b)=>b.ap-a.ap||b.deals-a.deals).slice(0,10);
+  document.getElementById('topALL').innerHTML = rows.length ? rows.map((a,i)=>`<li><span class="rk ${i===0?'g':''}">${i+1}</span><div>${esc(a.name)}<div class="d">${a.deals} deal${a.deals===1?'':'s'}</div></div><span class="a num" data-ap="${a.ap}">$0</span></li>`).join('')
+    : '<div class="none">No deals yet</div>';
+  document.querySelectorAll('#topALL [data-ap]').forEach(n=>countUp(n,Number(n.dataset.ap),true));
+}
 function tops(){
   for(const key of ['UL','SML']){
     const rows=DATA.agents.filter(a=>a.team===key&&a.ap>0).sort((a,b)=>b.ap-a.ap).slice(0,5);
@@ -572,7 +547,7 @@ function carriers(){
   document.querySelectorAll('#carriers [data-ap]').forEach(n=>countUp(n,Number(n.dataset.ap)));
   setTimeout(()=>document.querySelectorAll('.cr .bar i').forEach(i=>i.style.width=i.dataset.w+'%'),150);
 }
-initHeader(); heroTotals(); collectiveCard(); teamCard('UL'); teamCard('SML'); tops(); carriers(); setTimeout(confetti,500);
+initHeader(); heroTotals(); collectiveCard(); topsAll(); carriers(); setTimeout(confetti,500);
 /* tell the app shell which Board sub-screen is open, so #teams/#daily/#kpis deep links and the bottom Board tab stay in sync */
 (function(){try{if(window.parent!==window){var k=document.querySelector('nav.bsw a.on');parent.postMessage({collectiveBoardSub:k?k.dataset.sub:'leaderboard'},'*')}}catch(e){}})();
 

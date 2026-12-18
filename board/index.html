@@ -122,6 +122,12 @@ h1 .grad-text{padding-right:2px}
 #confetti{position:fixed; inset:0; pointer-events:none; z-index:40}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important; transition:none!important}}
 
+/* Collective unified (2026-12-18, Danny approved): one team, no agency colors/badges */
+.avatar.ul,.avatar.sml{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important;color:#1a1408}
+.agent.ul::before,.agent.sml::before{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important}
+.agent.ul .fill,.agent.sml .fill{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important}
+.tbw,.tb{display:none!important}
+
 .mini-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px auto 20px; max-width:860px}
 @media (max-width:640px){.mini-stats{grid-template-columns:1fr 1fr}}
 .mini{padding:14px 10px; border-radius:18px; background:var(--glass); border:var(--glass-border); box-shadow:var(--shadow); transition:transform .2s, box-shadow .2s}
@@ -254,13 +260,13 @@ nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb0
     <div class="brandbar"><img class="logo" src="assets/logo_collective.png" alt="THE COLLECTIVE" /></div>
     <div class="eyebrow"><span class="dot"></span><span>December 2026</span><span class="sep">•</span><span id="daysLeft"></span></div>
     <h1>December <span class="grad-text">Leaderboard</span></h1>
-    <p class="sub">Every December sale from Undeniable Life and Self Made Life.</p>
+    <p class="sub">Every December sale from The Collective.</p>
     <div class="updated" id="updated"></div>
   </header>
 
   <nav class="tabs bsw" aria-label="Board views">
     <a href="index.html" data-sub="leaderboard" class="on" aria-current="page">Leaderboard</a>
-    <a href="totals.html" data-sub="teams">Team Totals</a>
+    <a href="totals.html" data-sub="teams">Totals</a>
     <a href="daily.html" data-sub="daily">Daily Revenue</a>
     <a href="../kpis/" data-sub="kpis">KPIs</a>
   </nav>
@@ -291,11 +297,7 @@ nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb0
     <div class="mini"><div class="ic">🔥</div><div class="l">Best day</div><div class="v" id="bestDay">—</div></div>
   </div>
 
-  <div class="filters" id="filters">
-    <button class="pill active" data-f="ALL">Whole team</button>
-    <button class="pill ul" data-f="UL"><span class="fdot ul"></span>Undeniable Life</button>
-    <button class="pill sml" data-f="SML"><span class="fdot sml"></span>Self Made Life</button>
-  </div>
+  <div class="filters" id="filters" hidden></div>
 
   <div class="section-title">Podium</div>
   <div class="podium" id="podium"></div>
@@ -309,7 +311,7 @@ nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb0
   </details>
 
   <div class="legend" id="legend"></div>
-  <p class="note">AP from December 2026 sales posted in <b>Self Made Life #daily-sales💰</b> and <b>Undeniable Life Group #daily-sales</b> (Oct 1–31, Arizona time). Each deal counts once.<br/>The logo under each name shows the agent's agency.</p>
+  <p class="note">AP from December 2026 sales posted in <b>The Collective</b> daily sales channels (Arizona time). Each deal counts once.</p>
 </div>
 
 <script>
@@ -338,7 +340,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function initials(n){ return n.split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase(); }
 function levelFor(ap){ let l=LEVELS[0]; for(const x of LEVELS){ if(ap>=x.ap) l=x; } return l; }
 function nextLevel(ap){ return LEVELS.find(x=>x.ap>ap); }
-function teamBadge(team){ const t=TEAMS[team]; return `<span class="tb ${t.cls}" title="${t.name}"><img src="${t.badge}" alt="${t.name}" /></span>`; }
+function teamBadge(team){ return ''; }
 function countUp(el,to,dec){
   if(!el) return;
   el.dataset.cu=to; el.dataset.cudec=dec?1:0; delete el.dataset.ci;

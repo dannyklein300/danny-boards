@@ -122,6 +122,12 @@ h1 .grad-text{padding-right:2px}
 #confetti{position:fixed; inset:0; pointer-events:none; z-index:40}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important; transition:none!important}}
 
+/* Collective unified (2026-12-18, Danny approved): one team, no agency colors/badges */
+.avatar.ul,.avatar.sml{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important;color:#1a1408}
+.agent.ul::before,.agent.sml::before{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important}
+.agent.ul .fill,.agent.sml .fill{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important}
+.tbw,.tb{display:none!important}
+
 .month-teams{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:16px}
 .mt{display:flex; flex-direction:column; align-items:center; gap:4px; padding:14px 10px 12px; border-radius:18px; border:1px solid var(--line); position:relative; overflow:hidden}
 .mt::before{content:""; position:absolute; left:0; right:0; top:0; height:3px}
@@ -240,6 +246,13 @@ nav.tabs.bsw a::before{display:none}
 nav.tabs.bsw a:hover{background:rgba(255,255,255,.12);color:#fff}
 nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb020 100%);border-color:transparent;color:#0b0c0e;box-shadow:0 6px 18px rgba(255,122,26,.35)}
 @media (max-width:560px){nav.tabs.bsw{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Collective unified (2026-12-18, Danny approved): one team, no agency colors/badges */
+.avatar.ul,.avatar.sml{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important;color:#1a1408}
+.agent.ul::before,.agent.sml::before{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important}
+.agent.ul .fill,.agent.sml .fill{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important}
+.tbw,.tb{display:none!important}
+.deal.ul .av,.deal.sml .av{background:linear-gradient(120deg,#b8862b,#e8c36a 55%,#f6e3a8)!important;color:#1a1408}
+
 </style>
 <!--collective-insets--><script>if(window!==window.top)document.documentElement.classList.add("in-app")</script><style>html:not(.in-app) body{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:max(16px, env(safe-area-inset-bottom,0px))}</style><!--collective-app--><link rel="manifest" href="../manifest.webmanifest?v=trophy1"><link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png?v=trophy1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Collective"></head>
 <body>
@@ -250,13 +263,13 @@ nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb0
     <div class="brandbar"><img class="logo" src="assets/logo_collective.png" alt="THE COLLECTIVE" /></div>
     <div class="eyebrow"><span class="dot"></span><span>December 2026</span><span class="sep">•</span><span id="daysLeft"></span></div>
     <h1>Daily <span class="grad-text">Revenue</span></h1>
-    <p class="sub">Every December sale, day by day, from Undeniable Life and Self Made Life.</p>
+    <p class="sub">Every December sale, day by day, from The Collective.</p>
     <div class="updated" id="updated"></div>
   </header>
 
   <nav class="tabs bsw" aria-label="Board views">
     <a href="index.html" data-sub="leaderboard">Leaderboard</a>
-    <a href="totals.html" data-sub="teams">Team Totals</a>
+    <a href="totals.html" data-sub="teams">Totals</a>
     <a href="daily.html" data-sub="daily" class="on" aria-current="page">Daily Revenue</a>
     <a href="../kpis/" data-sub="kpis">KPIs</a>
   </nav>
@@ -264,10 +277,6 @@ nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb0
   <section class="panel hero">
     <div class="kicker">Combined team revenue · December 2026</div>
     <div class="big num grad-text" id="grandAp">$0</div>
-    <div class="month-teams">
-      <div class="mt ul"><div class="mt-h"><img src="assets/icon_ul.png" alt="Undeniable Life" title="Undeniable Life" /><span class="mt-n">Undeniable Life</span></div><b class="num" id="mUL">$0</b><span id="mULd"></span></div>
-      <div class="mt sml"><div class="mt-h"><img src="assets/icon_sml.png" alt="Self Made Life" title="Self Made Life" /><span class="mt-n">Self Made Life</span></div><b class="num" id="mSML">$0</b><span id="mSMLd"></span></div>
-    </div>
     <div class="chips">
       <div class="chip"><b class="num" id="cDays">0</b><span>Days with sales</span></div>
       <div class="chip"><b class="num" id="cBest">—</b><span>Best day</span></div>
@@ -278,11 +287,6 @@ nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb0
 
   <div class="section-title">December calendar</div>
   <section class="panel calp">
-    <div class="legend">
-      <span class="lg ul"><i></i>Undeniable Life</span>
-      <span class="lg sml"><i></i>Self Made Life</span>
-      <span class="lg tot">Day total</span>
-    </div>
     <div class="cal-head" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
     <div class="cal" id="cal" role="grid" aria-label="December 2026 daily revenue"></div>
     <p class="hint">Tap a day to see who closed what.</p>
@@ -291,7 +295,7 @@ nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb0
   <div class="section-title">Who did what</div>
   <section class="days" id="days"></section>
 
-  <p class="note">Revenue is annual premium (AP) from every December 2026 sale posted in <b>Self Made Life #daily-sales💰</b> and <b>Undeniable Life Group #daily-sales</b>, by Arizona time. Each deal counts once.</p>
+  <p class="note">Revenue is annual premium (AP) from every December 2026 sale posted in <b>The Collective</b> daily sales channels, by Arizona time. Each deal counts once.</p>
 </div>
 
 <script>
@@ -320,7 +324,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function initials(n){ return n.split(/\s+/).slice(0,2).map(w=>w[0]||'').join('').toUpperCase(); }
 function levelFor(ap){ let l=LEVELS[0]; for(const x of LEVELS){ if(ap>=x.ap) l=x; } return l; }
 function nextLevel(ap){ return LEVELS.find(x=>x.ap>ap); }
-function teamBadge(team){ const t=TEAMS[team]; return `<span class="tb ${t.cls}" title="${t.name}"><img src="${t.badge}" alt="${t.name}" /></span>`; }
+function teamBadge(team){ return ''; }
 function countUp(el,to,dec){
   if(!el) return;
   el.dataset.cu=to; el.dataset.cudec=dec?1:0; delete el.dataset.ci;
@@ -500,10 +504,6 @@ function hero(){
   const UL=active.reduce((s,d)=>s+d.UL,0), SML=active.reduce((s,d)=>s+d.SML,0);
   const nUL=active.reduce((s,d)=>s+d.nUL,0), nSML=active.reduce((s,d)=>s+d.nSML,0);
   countUp(document.getElementById('grandAp'), UL+SML, true);
-  countUp(document.getElementById('mUL'), UL, true);
-  countUp(document.getElementById('mSML'), SML, true);
-  document.getElementById('mULd').textContent=nUL+' deal'+(nUL===1?'':'s')+' · '+MON+' AP';
-  document.getElementById('mSMLd').textContent=nSML+' deal'+(nSML===1?'':'s')+' · '+MON+' AP';
   countInt(document.getElementById('cDays'), active.length);
   countInt(document.getElementById('cDeals'), nUL+nSML);
   document.getElementById('cBest').textContent = BEST ? MON+' '+BEST.d : '—';
@@ -521,8 +521,8 @@ function calendar(){
     const cls=['day', has?'has':(fut?'future':'none')];
     if(d===TODAY) cls.push('today');
     if(BEST && d===BEST.d && active.length>1) cls.push('best');
-    const label=`${DOW[new Date(Y,M,d).getDay()]}, ${MON} ${d}: `+(has?`Undeniable Life ${money(x.UL,true)}, Self Made Life ${money(x.SML,true)}, total ${money(x.total,true)}`:(fut?'upcoming':'no sales'));
-    const rows = (has||!fut) ? `<div class="dr ul${x.UL?'':' zero'}"><i></i><b>${amt(x.UL)}</b></div><div class="dr sml${x.SML?'':' zero'}"><i></i><b>${amt(x.SML)}</b></div>` : '';
+    const label=`${DOW[new Date(Y,M,d).getDay()]}, ${MON} ${d}: `+(has?`total ${money(x.total,true)}`:(fut?'upcoming':'no sales'));
+    const rows = '';
     const tot = has ? `<div class="tot">${amt(x.total)}<span class="s"> total</span></div>` : '';
     const tag = has ? 'button type="button"' : 'div';
     h+=`<${tag} class="${cls.join(' ')}" data-d="${d}" style="animation-delay:${(first+d)*12}ms" aria-label="${esc(label)}"><div class="dn">${d}${d===TODAY?'<em>Today</em>':''}</div>${rows}${tot}</${tag.split(' ')[0]}>`;
@@ -541,14 +541,14 @@ function dayItem(x){
     const t=TEAMS[p.team];
     const what=[p.carrier?`<b>${esc(p.carrier)}</b>`:'', p.detail?esc(p.detail):''].filter(Boolean).join(' · ');
     return `<div class="deal ${t.cls}" style="animation-delay:${i*40}ms"><div class="av">${esc(initials(p.name))}</div>
-      <div><div class="who"><span class="nm">${esc(p.name)}</span>${teamBadge(p.team)}</div><div class="what">${what||'Sale'}${p.time?' · '+esc(p.time):''}</div></div>
+      <div><div class="who"><span class="nm">${esc(p.name)}</span></div><div class="what">${what||'Sale'}${p.time?' · '+esc(p.time):''}</div></div>
       <div class="ap">${money(p.ap,true)}<small>${p.policies>1?p.policies+' policies':'AP'}</small></div></div>`;
   }).join('');
   const ul = `<span class="ul"><i></i>Undeniable Life ${money(x.UL,true)}${x.nUL?` · ${x.nUL} deal${x.nUL===1?'':'s'}`:''}</span>`;
   const sml= `<span class="sml"><i></i>Self Made Life ${money(x.SML,true)}${x.nSML?` · ${x.nSML} deal${x.nSML===1?'':'s'}`:''}</span>`;
   return `<details class="dd${x.d===TODAY?' istoday':''}" id="day-${x.d}" data-d="${x.d}">
     <summary><div class="date"><small>${DOW3[dt.getDay()]}</small><b>${x.d}</b></div>
-      <div class="sumtxt"><div class="t1">${dn}, ${MON} ${x.d}${x.d===TODAY?' · Today':''}${BEST&&x.d===BEST.d&&active.length>1?' 🔥':''}</div><div class="t2">${ul}${sml}</div></div>
+      <div class="sumtxt"><div class="t1">${dn}, ${MON} ${x.d}${x.d===TODAY?' · Today':''}${BEST&&x.d===BEST.d&&active.length>1?' 🔥':''}</div><div class="t2"><span>${x.n} deal${x.n===1?'':'s'} · ${money(x.total,true)} AP</span></div></div>
       <div class="right"><span class="amt grad-text">${money(x.total,true)}</span><span class="chev">▼</span></div></summary>
     <div class="deals">${deals}</div></details>`;
 }
