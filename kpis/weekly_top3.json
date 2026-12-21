@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-21T13:26:03-07:00",
+"generated": "2026-12-21T16:06:45-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -11,23 +11,23 @@
 "top3": [
 {
 "rank": 1,
+"name": "𝐍𝐀𝐊𝐈 | 𝟐𝐒𝐓𝐑𝐎𝐍𝐆",
+"team": "SML",
+"ap": 3220.92,
+"deals": 2
+},
+{
+"rank": 2,
 "name": "Spencer",
 "team": "SML",
 "ap": 2778.0,
 "deals": 1
 },
 {
-"rank": 2,
+"rank": 3,
 "name": "BobbyBuild",
 "team": "SML",
 "ap": 792.0,
-"deals": 1
-},
-{
-"rank": 3,
-"name": "Crete Vallery",
-"team": "UL",
-"ap": 569.4,
 "deals": 1
 }
 ]
