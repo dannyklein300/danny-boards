@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-21T11:29:03-07:00",
+"generated": "2026-12-21T11:35:33-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -11,6 +11,13 @@
 "top3": [
 {
 "rank": 1,
+"name": "Spencer",
+"team": "SML",
+"ap": 2778.0,
+"deals": 1
+},
+{
+"rank": 2,
 "name": "Crete Vallery",
 "team": "UL",
 "ap": 569.4,
