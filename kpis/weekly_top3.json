@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-21T11:35:33-07:00",
+"generated": "2026-12-21T13:26:03-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -18,6 +18,13 @@
 },
 {
 "rank": 2,
+"name": "BobbyBuild",
+"team": "SML",
+"ap": 792.0,
+"deals": 1
+},
+{
+"rank": 3,
 "name": "Crete Vallery",
 "team": "UL",
 "ap": 569.4,
