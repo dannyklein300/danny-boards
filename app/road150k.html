@@ -186,7 +186,6 @@ var REDUCED=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').ma
 var D=null, GOAL=150000, TIERS=[], BY={}, listScroll=0, currentAgent=null;
 var TIER_COLORS={Bronze:'#cd7f32',Silver:'#c0c7d1',Gold:'#ffb020',Platinum:'#9fe3ff','150K Club':'#ffb020'};
 var TIER_ICONS={Bronze:'🥉',Silver:'🥈',Gold:'🥇',Platinum:'💠','150K Club':'🏆'};
-var MEDALS=['🥇','🥈','🥉'];
 function $(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function money(n){return '$'+Math.round(Number(n)).toLocaleString('en-US')}
@@ -209,38 +208,13 @@ function ringSVG(p,size,stroke,id,lv){
     '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="'+stroke+'"/>'+
     '<circle cx="'+size/2+'" cy="'+size/2+'" r="'+r+'" fill="none" stroke="url(#'+id+')" stroke-width="'+stroke+'" stroke-linecap="round" stroke-dasharray="'+c.toFixed(2)+'" stroke-dashoffset="'+off.toFixed(2)+'"/></svg>';
 }
-function q1Countdown(q){
-  var t=dayNum(todayPhoenix()),s=dayNum(q.start),e=dayNum(q.end);
-  if(t<s)return {v:s-t,l:'days until Q1 starts'};
-  if(t<=e)return {v:e-t+1,l:'days left in Q1'};
-  return {v:0,l:'Q1 complete'};
-}
-
 // ---------- main view (built once) ----------
 function buildMain(){
-  var q=D.q1,y=D.year,ags=y.agents,n=ags.length;
+  var y=D.year,ags=y.agents,n=ags.length;
   var h='<div class="top">'+(INAPP?'<button class="back" id="toboard" type="button">‹ Board</button>':'<div class="brand">THE COLLECTIVE</div>')+'</div>';
 
-  // Q1 compact
-  var cd=q1Countdown(q), qa=q.agents||[];
-  h+='<section class="card q1 sec" id="q1"><div class="kicker">'+esc(q.label||'Q1')+' TRACKER · ISSUED-PAID</div>';
-  h+='<div class="qrow"><div><h2>Q1 Total Production</h2><div class="qbig num">'+money(q.total)+'</div></div><div class="qcd"><div class="v num">'+cd.v+'</div><div class="l">'+esc(cd.l)+'</div></div></div>';
-  h+='<div class="qmeta lbl"><span><b class="num">'+q.policies+'</b> policies</span><span><b class="num">'+qa.length+'</b> agents</span><span>Jan 1 – Mar 31</span></div>';
-  h+='<ol class="qtop">';
-  qa.slice(0,3).forEach(function(a,i){h+='<li class="r'+(i+1)+'"><span>'+MEDALS[i]+'</span><span>'+esc(a.name)+'</span><span class="ap num">'+money(a.ap)+'</span></li>'});
-  h+='</ol>';
-  if(q.preview_label)h+='<div class="note">'+esc(q.preview_label)+'</div>';
-  h+='<div class="src">'+esc(D.source)+'</div></section>';
-
-  // Level up: everyone is on the road to 150K
-  h+='<section class="card goal sec" id="race"><div class="kicker">YEARLY RACE · '+esc(y.label)+'</div><h2 class="hl">Level up. Everyone gets there. 🚀</h2>';
-  h+='<div class="sub2">Every agent is on the road to '+moneyK(GOAL)+'. Each level unlocked is a new milestone.</div>';
-  h+='<div class="ladder">';
-  TIERS.forEach(function(t,i){
-    var c=ags.filter(function(a){return a.ap>=t.at}).length, col=TIER_COLORS[t.name]||'#ffb020';
-    h+='<div class="lv'+(i===TIERS.length-1?' top':'')+'" style="--c:'+col+';--g:'+col+'99"><div class="nd">'+TIER_ICONS[t.name]+'</div><div class="tx"><div class="tn">Level '+(i+1)+' · '+esc(t.name)+'<small>'+moneyK(t.at)+'</small></div><div class="un"><b class="num">'+c+'</b> '+(c===1?'agent':'agents')+' unlocked '+esc(t.name)+'</div></div>'+(i===TIERS.length-1?'<span class="pill">TOP LEVEL</span>':'')+'</div>';
-  });
-  h+='</div>';
+  // Agent rankings (Yearly Race header and level ladder removed Dec 22, 2026 at Danny Klein's request)
+  h+='<section class="card goal sec" id="race">';
   h+='<div class="info"><div><div class="lbl">Team total AP</div><b class="num">'+money(y.total)+'</b></div><div><div class="lbl">Policies</div><b class="num">'+y.policies.toLocaleString('en-US')+'</b></div><div><div class="lbl">Agents on the road</div><b class="num">'+n+'</b></div></div>';
   if(y.label_text)h+='<div class="note">'+esc(y.label_text)+'</div>';
   h+='<div class="tools"><label class="search"><span>⌕</span><input id="q" type="search" placeholder="Find an agent" autocomplete="off" enterkeyhint="search"/></label></div>';
