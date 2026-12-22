@@ -116,6 +116,17 @@ html.a2hs-standalone .a2hs-link{display:none}
 .ev.branded>.ev-btn{width:calc(100% - 36px);max-width:none;box-sizing:border-box;padding:10px 14px;white-space:normal;text-align:center;line-height:1.25;overflow-wrap:anywhere}
 .ev.branded .lk-form .ev-btn{width:100%;box-sizing:border-box;white-space:normal}
 .ev .ev-cal{white-space:normal;overflow-wrap:anywhere}
+
+/* new-agent-onboarding (2026-12-22): small New Agent Onboarding picture directly above the form link */
+.onb{margin:28px auto 0;max-width:560px}
+.onb h2{font-size:22px;font-weight:900;margin:0 0 4px;text-align:center;color:#FFFFFF;letter-spacing:-.005em}
+.onb .hint{margin-bottom:16px}
+.onb-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:16px 16px 16px 20px;border-radius:20px;background:var(--glass);border:1px solid var(--line);position:relative;overflow:hidden}
+.onb-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(#e0deb8,#ed9181)}
+.onb-pic{display:block;line-height:0}
+.onb-pic img{display:block;width:100%;max-width:240px;height:auto;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+.onb-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:14px;background:var(--cream);color:#0b0c0e;font:900 15.5px var(--font);text-decoration:none}
+.onb-link:active{transform:scale(.985)}
 </style></head><body>
 <div class="wrap">
 <div class="top"><div class="wm">THE COLLECTIVE</div><div class="sub">COMMUNITY · <b>JOIN THE TEAM</b></div></div>
@@ -123,6 +134,7 @@ html.a2hs-standalone .a2hs-link{display:none}
 <h1>Join the team</h1>
 <p class="hint">Tap a card to join. Opens in a new tab.</p>
 <div class="cards" id="cards"><div class="empty">Loading…</div></div>
+<div class="onb" id="onboarding"><h2>New Agent Onboarding</h2><p class="hint">Tap to open the form. Opens in a new tab.</p><div class="onb-card"><a class="onb-pic" href="https://docs.google.com/forms/d/e/1FAIpQLSfaEKf9SyP5bCWvcxfpQffTVLrtgxCjKn-MTPD8bPQOQYF6dQ/viewform" target="_blank" rel="noopener noreferrer" aria-label="New Agent Onboarding Form"><img src="assets/new-agent-onboarding.webp" alt="Welcome to the Team: New Agent Onboarding" width="1280" height="720" loading="lazy" decoding="async"></a><a class="onb-link" href="https://docs.google.com/forms/d/e/1FAIpQLSfaEKf9SyP5bCWvcxfpQffTVLrtgxCjKn-MTPD8bPQOQYF6dQ/viewform" target="_blank" rel="noopener noreferrer">New Agent Onboarding Form ↗</a></div></div>
 <div class="cals" id="cals"><h2>Calendars</h2><p class="hint">Tap a calendar to book. Opens in a new tab.</p><div class="cards" id="calcards"></div></div>
 <div class="events" id="events"><h2>Events</h2><p class="hint">Upcoming 2027 events · all times MST</p>
 <div class="evs">
