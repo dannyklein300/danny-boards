@@ -147,6 +147,21 @@ details.catacc:not([open])>.hint,details.catacc:not([open])>.grid{display:none}
 .skoolbtn + .skoolbtn.ytbtn{margin-top:-2px}
 .skoolbtn.ytbtn .yti{width:44px;height:44px;flex:0 0 44px;border-radius:12px;background:#0b0c0e;display:grid;place-items:center}
 .skoolbtn.ytbtn .yti svg{width:30px;height:21px}
+
+/* sml-zoom-records (2026-12-23): "SML Zoom Training Records" section tab */
+.szr-list{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:760px){.szr-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.szr{display:flex;gap:12px;min-width:0;padding:13px 14px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025))}
+.szr-n{flex:0 0 30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:900;background:#2D8CFF;color:#fff}
+.szr-b{flex:1 1 auto;min-width:0}
+.szr-t{font-size:15.5px;font-weight:900;line-height:1.25;color:var(--cream);overflow-wrap:anywhere}
+.szr-m{margin-top:4px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.szr-p{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.szr-p code{font:800 13px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--cream);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:7px;padding:3px 7px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.szr-cp{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.07);color:var(--cream);border-radius:8px;padding:4px 9px;font:800 12px var(--font);cursor:pointer}
+.szr-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.szr-w{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:10px;background:#2D8CFF;color:#fff;font-size:13.5px;font-weight:900;text-decoration:none}
+.szr-w:hover{filter:brightness(1.08)}
 </style><script src="../assets/training/hls.min.js" defer></script>
 </head><body>
 <div class="wrap">
@@ -215,8 +230,30 @@ fetch('../assets/training/course-lessons.json',{cache:'no-store'}).then(r=>r.ok?
   D.videos=[...lessons,...D.videos.filter(v=>!v.course)];
   recats(); setCount(); render();
 }).catch(()=>{});
+
+/* sml-zoom-records (2026-12-23): last 20 Zoom recordings from Self Made Life #live-trainings, newest first */
+const SMLZ=[{"t": "National Training Call with Kristian Calibuso", "d": "Jul 27, 2026", "p": "", "u": "https://us06web.zoom.us/rec/share/gT0DtRxhDC56oqpDmLHVRQhxyjcSNy4FrG035zAYR-TWEU7BUz99i_UkiJk_tdR4.k0DDOAQUEdW448zG", "id": "1531674307833495642"}, {"t": "National Training Call with Tyler Glennon", "d": "Jun 29, 2026", "p": "", "u": "https://us06web.zoom.us/rec/share/wQmiHgcsHOYcCwpVI1otRM_KRUHpNoCmPrinxGauthcPuNYO75hVycELZoaKwzPp.Tn8bPjQorpvWH4-4", "id": "1521534591398314034"}, {"t": "SML National Call: Cody Bryant", "d": "May 21, 2026", "p": "", "u": "https://us06web.zoom.us/rec/share/MzNkJ0sYrbf7WlENoXRHhQCO15s63EvRvIRJbQv-CpXMvpRqhp5zBzb6k-SpW149.0JbPPgIDI3hxbC0g", "id": "1507138575853031626"}, {"t": "Tuesday Training: Sales, Schedule, Script (Driving the Why)", "d": "May 19, 2026", "p": "", "u": "https://us06web.zoom.us/rec/share/fwToc1lRP8S6cMkaFytr0dI0IlbymO5116_Xe7I1wTw21jrZQynEtPWWKVvqRg5r.Oq4Ztazh4HLvwDdw", "id": "1506428430512820365"}, {"t": "Paul McClain SML National Call", "d": "May 14, 2026", "p": "", "u": "https://us06web.zoom.us/rec/share/pnX8QzkWiOuy150g--lLPewPSJdEyCQWpF_yu4q0eHfPrfNs-NMcmaaYLzHvgc63.LzwImISTlEJlAmCB", "id": "1504618152074674408"}, {"t": "Morning Training Call", "d": "May 11, 2026", "p": "", "u": "https://us06web.zoom.us/rec/share/qffTHu9em1tgEhnOYi2oBpwRJtV9uiU-xDxgu82FA9tKEQh3q8qBJZqEvAaSCEgn.2aKGG6w7BVkzf-qf", "id": "1503504021472804864"}, {"t": "Joe Turner: 0 to $1,100,000 / Month in 1 Year", "d": "May 7, 2026", "p": "2=&%GkY+", "u": "https://us06web.zoom.us/rec/share/EgVV9pwOg_nSESBk9P4z98PGI1ii1fB4DtOoZBwj8KyMS5x25SD6mJAR9QRyRdMS.P3Sds3aaDU1y5ImM", "id": "1502052659153211634"}, {"t": "Training with Trevor McAlees", "d": "May 5, 2026", "p": "@BHy#C@5", "u": "https://us06web.zoom.us/rec/share/CyzjNXETMEymIjecr9ssIxlj8uga74D5WCp38lXzGpY4YTnjecZEkwzc7EPBhMaq.-HAxvfDv3ZTZpNNH", "id": "1501322235540144389"}, {"t": "National Training Call with Ryan Koske", "d": "May 4, 2026", "p": "", "u": "https://us06web.zoom.us/rec/share/1NsNn5tUEZ0aez_H6tY1Kdzr9zGxUgDn_pTZeasMfQmQ2QNBB8ZcaA1lGtUcjX9n.RB8sM2yFrnFbKNV6?startTime=1777921310000", "id": "1500967768823038103"}, {"t": "SML National Call: New to Selling Business w/ Steven Shatkin", "d": "Apr 30, 2026", "p": "", "u": "https://us06web.zoom.us/rec/share/SE6Dy0ncv-SdF8r4Nz4edfpj4loj3kTLdccc80AlUVB4620-dW_Gjm3mNBN3WYVX.MFlJstg4fXG_1zUs", "id": "1499502344256360530"}, {"t": "SML Zoom Recording", "d": "Apr 9, 2026", "p": "5nr!=T0C", "u": "https://us06web.zoom.us/rec/share/tLcFboCG4r43_qdzu0EPwklMu1sSjf9Lw08QLmiMkWXV9QN3vDEI5n5JLiic4Xax.wx3mlfN86a6aN7SL", "id": "1491887586330017802"}, {"t": "Recording of Today's Training", "d": "Apr 7, 2026", "p": "7vdKZ$.8", "u": "https://us06web.zoom.us/rec/share/OZIfs3H94Z_4iyo9nmFH9nnvYgOeS48n9Rw7DaIjk7HK_hN7bYBBLQR1jJc56DfU.9MxwEEfgN3dWH2UX", "id": "1491162372012773507"}, {"t": "Today's Natty Call", "d": "Apr 2, 2026", "p": "2w*YeVCz", "u": "https://us06web.zoom.us/rec/share/9bJfkWIDmJOz4YQNqUA74z5Hw8awXg2nLCnMNn1kT9f5EnRgpvJE7Ky5hXKkPQw.BotR4A9oKv7dF4yI?startTime=1775156410000", "id": "1489354506402660566"}, {"t": "SML Zoom Recording", "d": "Mar 12, 2026", "p": "7NRcN&m7", "u": "https://us06web.zoom.us/rec/share/4vueiAANd5mUwbpJtYVKQ-b885tHe3NgVfYOkJgEnp-QvaTXZ8tocXkwvnyizO0.waLcFVKO4RwjJspq", "id": "1481813510580207637"}, {"t": "SML Zoom Recording", "d": "Mar 10, 2026", "p": "RAv+b9SE", "u": "https://us06web.zoom.us/rec/share/ZE3hyKtiKUf0xO1iAjMHWxf5r4OBYrOeJeAangvA72Y3RMIUjF8LrxdUwT8e_82Z.UAEwAGeO1sAzVF6R", "id": "1481024614393188454"}, {"t": "National Training Call", "d": "Feb 16, 2026", "p": "", "u": "https://us06web.zoom.us/rec/share/vqcyHJU9DAX5udft5uQCMcl4-4yhnx4b-nyDC55lKp_OyCiYRbF5L2XUN1g3s3Jr.9aa0HcXdV2mhjkmo?startTime=1771270430000", "id": "1473659670143959287"}, {"t": "Script Training (Yesterday's)", "d": "Feb 4, 2026", "dl": "Posted", "p": "i0!rZ1^x", "u": "https://us06web.zoom.us/rec/share/dD2fmviVCto0xsrlBl2sGP0Hrp6KrV29FbJREdR9Pk49CBNtz-BAukW35lbUg4yX.bA29JggQYc_GeE79", "id": "1468710748686651606"}, {"t": "National Training Call with Jonah and Claudia Lewis", "d": "Jan 26, 2026", "p": "", "u": "https://us06web.zoom.us/rec/share/KiRHGrK_s91WyIaCPdO88jyP04yqyWjSoIb0SVfPYx9y8VxM6wDnOXQhTqMEH3pM.YdSiemdCAvbznvtJ?startTime=1769457965000", "id": "1465507451020247053"}, {"t": "Goal Setting for 2026", "d": "Jan 5, 2026", "p": "", "u": "https://us06web.zoom.us/rec/share/J5eyRxayTw8LXuRC8GxbEF2Ad1TisB853u9v6ciTmwMxofgycwcaZOUfqK8JG5DG.RlBJE82lpGIsMCVk?startTime=1767643279000", "id": "1457921659863306242"}, {"t": "National Training Call with Ryan Koske", "d": "Dec 29, 2025", "p": "", "u": "https://us06web.zoom.us/rec/share/gg2VhsdCSf7eglYerfm8yaqCE7MXoGIG8eWHkllhv3Vojz_t2Mn_rRbFPo3190jF.mVTpqwmjHf5_TMms?startTime=1767043855000", "id": "1455706535803093185"}];
+const SMLZ_KEY='smlzoom';
+function smlzMatch(r){return match(r.t,r.d,'sml zoom training records',r.p?'passcode':'')}
+function smlzCard(r,i){
+  return '<article class="szr"><div class="szr-n" aria-hidden="true">'+(i+1)+'</div><div class="szr-b"><div class="szr-t">'+esc(r.t)+'</div>'
+   +'<div class="szr-m">'+esc(r.dl||'Recorded')+' '+esc(r.d)+' · Posted by Tyler Glennon</div>'
+   +(r.p?'<div class="szr-p"><span>Passcode:</span><code>'+esc(r.p)+'</code><button type="button" class="szr-cp" data-pc="'+esc(r.p)+'">Copy</button></div>':'')
+   +'<div class="szr-a"><a class="szr-w" href="'+esc(r.u)+'" target="_blank" rel="noopener noreferrer">▶ Watch on Zoom ↗</a></div></div></article>';
+}
+function smlzSection(){
+  const rs=SMLZ.filter(smlzMatch);
+  if(!rs.length)return '';
+  return '<section class="smlz" id="smlz"><h2>SML Zoom Training Records</h2><p class="hint">The last 20 Zoom recordings from Self Made Life #live-trainings, newest first. Opens in a new tab.</p><div class="szr-list">'+rs.map(r=>smlzCard(r,SMLZ.indexOf(r))).join('')+'</div></section>';
+}
+function smlzCopy(txt,btn){
+  const done=()=>{btn.textContent='Copied ✓';setTimeout(()=>{btn.textContent='Copy'},1500)};
+  const fallback=()=>{try{const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove();done()}catch(e){}};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,fallback)}else fallback();
+}
+$('#main').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.szr-cp');if(b)smlzCopy(b.dataset.pc,b)});
 function chips(){
-  const items=[['all','All videos',D.videos.length],...CATS.map(c=>[c,c,D.videos.filter(v=>v.c===c).length]),['resources','Resources',D.res.length]];
+  const items=[['all','All videos',D.videos.length],...CATS.map(c=>[c,c,D.videos.filter(v=>v.c===c).length]),['resources','Resources',D.res.length],[SMLZ_KEY,'SML Zoom Training Records',SMLZ.length]];
   $('#chips').innerHTML=items.map(([k,l,n])=>'<button data-c="'+esc(k)+'" class="'+(k===cat?'on':'')+'">'+esc(l)+' <i>'+n+'</i></button>').join('');
 }
 function vcard(v){
@@ -232,7 +269,7 @@ function render(){
   THUMB_I=0;
   chips();
   let h='';
-  const showVideos=cat!=='resources';
+  const showVideos=cat!=='resources'&&cat!==SMLZ_KEY;
   if(showVideos){
     for(const c of CATS){
       if(cat!=='all'&&cat!==c)continue;
@@ -255,6 +292,7 @@ const showRes=cat==='resources'||(cat==='all'&&q);
     if(ss.length)rh+='<div class="rg"><h3>📈 Lead strategy by stage</h3><div class="stages">'+ss.map(s=>'<button class="st" data-i="'+esc(s.p)+'" data-t="'+esc(s.t)+'"><img loading="lazy" src="../'+esc(s.p)+'" alt="'+esc(s.t)+'"/><span>'+esc(s.t)+'</span></button>').join('')+'</div></div>';
     if(rh)h+='<section><h2>Resources</h2><p class="hint">Scripts, comp, tools and carrier logins. Opens in a new tab.</p>'+rh+'</section>';
   }
+  if(cat===SMLZ_KEY||(cat==='all'&&q))h+=smlzSection();
   if(!h)h='<div class="empty">Nothing matches “'+esc($('#q').value)+'”.<br/>Try a carrier name, like “Transamerica”.</div>';
   else if(cat==='resources'||cat==='all'&&!q) ;
   if(h!==LAST_H){LAST_H=h;$('#main').innerHTML=h;}
