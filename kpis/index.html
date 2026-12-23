@@ -569,6 +569,8 @@ a.r150in .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 a.r150in .t{font-size:19px;font-weight:900;letter-spacing:.01em;color:#fff3cf;text-shadow:0 0 12px rgba(255,190,70,.6)}
 a.r150in .s{font-size:12px;font-weight:700;color:#ffe2a3}
 a.r150in .go{font-size:26px;font-weight:900;color:#ffe08a;line-height:1}
+/* 2026-12-23 fix: KPIs page has a generic .go{width:100%;padding;gradient} submit-button rule; the chevron now uses its own class, and these resets keep it a plain arrow even if .go is reused */
+a.r150in .go,a.r150in .r150go{width:auto;min-width:0;flex:0 0 auto;margin:0;padding:0 2px;border:0;border-radius:0;background:none;box-shadow:none;transform:none;display:inline-block}
 a.r150in:active{transform:scale(.99)}
 </style>
 <!--collective-insets--><script>if(window!==window.top)document.documentElement.classList.add("in-app")</script><style>html:not(.in-app) body{padding-top:calc(env(safe-area-inset-top,0px) + 8px);padding-bottom:max(16px, env(safe-area-inset-bottom,0px))}</style><!--collective-app--><link rel="manifest" href="../manifest.webmanifest?v=trophy1"><link rel="apple-touch-icon" sizes="180x180" href="../icons/apple-touch-icon-180.png?v=trophy1"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Collective"></head>
@@ -591,7 +593,7 @@ a.r150in:active{transform:scale(.99)}
     <a href="./" data-sub="kpis" class="on" aria-current="page">KPIs</a>
   </nav>
 
-  <a class="r150in" id="r150in" href="../app/road150k.html" aria-label="Open Road to 150K"><span class="ic" aria-hidden="true">&#127937;</span><span class="tx"><span class="t">Road to 150K</span><span class="s">Level up. Every agent gets there. &#128640;</span></span><span class="go" aria-hidden="true">&#8250;</span></a>
+  <a class="r150in" id="r150in" href="../app/road150k.html" aria-label="Open Road to 150K"><span class="ic" aria-hidden="true">&#127937;</span><span class="tx"><span class="t">Road to 150K</span><span class="s">Level up. Every agent gets there. &#128640;</span></span><span class="r150go" aria-hidden="true">&#8250;</span></a>
 
   <!-- Check out today -->
   <div class="glass checkout" id="checkout">

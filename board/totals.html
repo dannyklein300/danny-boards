@@ -137,6 +137,8 @@ a.r150in .tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 a.r150in .t{font-size:19px;font-weight:900;letter-spacing:.01em;color:#fff3cf;text-shadow:0 0 12px rgba(255,190,70,.6)}
 a.r150in .s{font-size:12px;font-weight:700;color:#ffe2a3}
 a.r150in .go{font-size:26px;font-weight:900;color:#ffe08a;line-height:1}
+/* 2026-12-23 fix: KPIs page has a generic .go{width:100%;padding;gradient} submit-button rule; the chevron now uses its own class, and these resets keep it a plain arrow even if .go is reused */
+a.r150in .go,a.r150in .r150go{width:auto;min-width:0;flex:0 0 auto;margin:0;padding:0 2px;border:0;border-radius:0;background:none;box-shadow:none;transform:none;display:inline-block}
 a.r150in:active{transform:scale(.99)}
 
 
@@ -240,7 +242,7 @@ nav.tabs.bsw a.on{background:linear-gradient(110deg,#e1197a 0%,#ff7a1a 45%,#ffb0
     <a href="../kpis/" data-sub="kpis">KPIs</a>
   </nav>
 
-  <a class="r150in" id="r150in" href="../app/road150k.html" aria-label="Open Road to 150K"><span class="ic" aria-hidden="true">🏁</span><span class="tx"><span class="t">Road to 150K</span><span class="s">Level up. Every agent gets there. 🚀</span></span><span class="go" aria-hidden="true">›</span></a>
+  <a class="r150in" id="r150in" href="../app/road150k.html" aria-label="Open Road to 150K"><span class="ic" aria-hidden="true">🏁</span><span class="tx"><span class="t">Road to 150K</span><span class="s">Level up. Every agent gets there. 🚀</span></span><span class="r150go" aria-hidden="true">›</span></a>
 
 
   <section class="panel hero">
