@@ -172,6 +172,9 @@ h1,h2{margin:0;letter-spacing:-.02em}
 .ahero.L5{overflow:hidden}
 .ahero.L5::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,90,60,.14) 42%,rgba(255,220,90,.24) 50%,rgba(80,220,255,.14) 58%,transparent 70%);background-size:260% 100%;animation:clubshim 5s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){.ag.L5 .lane .fill,.ag.L5::after,.ahero.L5::after{animation:none}}
+
+/* 2026-12-23 (Danny approved): narrow phones 360-375px, keep the agent row's AP / tier line from clipping */
+@media (max-width:380px){.am{font-size:9.5px;gap:4px;letter-spacing:-.01em}}
 </style></head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
