@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-21T05:52:00-07:00",
+ "updated": "2026-12-22T05:56:00-07:00",
  "source": "Source: Pinnacle Score · Self Made Life Agency · Issued AP",
  "team_filter": "Self Made Life Agency",
  "metric": "Issued AP",
@@ -41,9 +41,9 @@
   "preview_label": "December 2026 issued AP from Pinnacle Score. Q1 2027 starts Jan 1.",
   "preview_period": "2026-12",
   "preview_url": "https://www.score.insure/leaderboard?month=2026-12&teams=Self+Made+Life+Agency",
-  "total": 165881,
-  "policies": 122,
-  "agents_sum": 165883,
+  "total": 172041,
+  "policies": 126,
+  "agents_sum": 172043,
   "agents": [
    {
     "name": "Salote Tupoumalohi",
@@ -64,22 +64,22 @@
     "policies": 5
    },
    {
-    "name": "Justin McKnight",
-    "score_name": "Justin McKnight",
-    "ap": 14568,
-    "policies": 8
-   },
-   {
     "name": "Spencer Town",
     "score_name": "Spencer Town",
-    "ap": 12504,
-    "policies": 10
+    "ap": 16600,
+    "policies": 12
+   },
+   {
+    "name": "Justin McKnight",
+    "score_name": "Justin McKnight",
+    "ap": 15465,
+    "policies": 9
    },
    {
     "name": "Joseph Delpino",
     "score_name": "Joseph Delpino",
-    "ap": 10942,
-    "policies": 9
+    "ap": 12109,
+    "policies": 10
    },
    {
     "name": "Robert Tellez",
@@ -251,9 +251,9 @@
     "name": "150K Club"
    }
   ],
-  "total": 1493933,
-  "policies": 1091,
-  "agents_sum": 1493934,
+  "total": 1500093,
+  "policies": 1095,
+  "agents_sum": 1500094,
   "agents": [
    {
     "rank": 1,
@@ -266,6 +266,15 @@
    },
    {
     "rank": 2,
+    "name": "Spencer Town",
+    "score_name": "Spencer Town",
+    "slug": "spencer-town",
+    "ap": 138121,
+    "policies": 88,
+    "score": 192
+   },
+   {
+    "rank": 3,
     "name": "Tyler Glennon",
     "score_name": "Tyler Glennon",
     "slug": "tyler-glennon",
@@ -274,22 +283,13 @@
     "score": 168
    },
    {
-    "rank": 3,
-    "name": "Spencer Town",
-    "score_name": "Spencer Town",
-    "slug": "spencer-town",
-    "ap": 134024,
-    "policies": 86,
-    "score": 188
-   },
-   {
     "rank": 4,
     "name": "Justin McKnight",
     "score_name": "Justin McKnight",
     "slug": "justin-mcknight",
-    "ap": 120549,
-    "policies": 80,
-    "score": 139
+    "ap": 121446,
+    "policies": 81,
+    "score": 142
    },
    {
     "rank": 5,
@@ -359,9 +359,9 @@
     "name": "Joseph Delpino",
     "score_name": "Joseph Delpino",
     "slug": "joseph-delpino",
-    "ap": 28011,
-    "policies": 26,
-    "score": 38
+    "ap": 29177,
+    "policies": 27,
+    "score": 39
    },
    {
     "rank": 13,
