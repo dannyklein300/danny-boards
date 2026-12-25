@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-23T05:55:00-07:00",
+ "updated": "2026-12-24T05:58:00-07:00",
  "source": "Source: Pinnacle Score · Self Made Life Agency · Issued AP",
  "team_filter": "Self Made Life Agency",
  "metric": "Issued AP",
@@ -41,15 +41,15 @@
   "preview_label": "December 2026 issued AP from Pinnacle Score. Q1 2027 starts Jan 1.",
   "preview_period": "2026-12",
   "preview_url": "https://www.score.insure/leaderboard?month=2026-12&teams=Self+Made+Life+Agency",
-  "total": 194384,
-  "policies": 142,
-  "agents_sum": 194384,
+  "total": 199337,
+  "policies": 146,
+  "agents_sum": 199339,
   "agents": [
    {
     "name": "Salote Tupoumalohi",
     "score_name": "Salote Tupoumalohi",
-    "ap": 25131,
-    "policies": 20
+    "ap": 27230,
+    "policies": 21
    },
    {
     "name": "Steven Shatkin",
@@ -114,19 +114,19 @@
    {
     "name": "Mellissa S Luna",
     "score_name": "Mellissa S Luna",
-    "ap": 4703,
-    "policies": 5
+    "ap": 5966,
+    "policies": 6
+   },
+   {
+    "name": "Melanie Mafuahingano",
+    "score_name": "Melanie Mafuahingano",
+    "ap": 4415,
+    "policies": 4
    },
    {
     "name": "Jonathan Ramos Pagan",
     "score_name": "Jonathan Ramos Pagan",
     "ap": 3821,
-    "policies": 3
-   },
-   {
-    "name": "Melanie Mafuahingano",
-    "score_name": "Melanie Mafuahingano",
-    "ap": 3665,
     "policies": 3
    },
    {
@@ -144,8 +144,8 @@
    {
     "name": "Lane Anderson",
     "score_name": "Lane Anderson",
-    "ap": 2372,
-    "policies": 2
+    "ap": 3215,
+    "policies": 3
    },
    {
     "name": "Alexandria Lake",
@@ -275,9 +275,9 @@
     "name": "150K Club"
    }
   ],
-  "total": 1522435,
-  "policies": 1111,
-  "agents_sum": 1522436,
+  "total": 1528588,
+  "policies": 1116,
+  "agents_sum": 1528588,
   "agents": [
    {
     "rank": 1,
@@ -286,7 +286,7 @@
     "slug": "steven-shatkin",
     "ap": 305405,
     "policies": 188,
-    "score": 323
+    "score": 322
    },
    {
     "rank": 2,
@@ -295,7 +295,7 @@
     "slug": "spencer-town",
     "ap": 138121,
     "policies": 88,
-    "score": 192
+    "score": 191
    },
    {
     "rank": 3,
@@ -320,9 +320,9 @@
     "name": "Salote Tupoumalohi",
     "score_name": "Salote Tupoumalohi",
     "slug": "salote-tupoumalohi",
-    "ap": 107818,
-    "policies": 61,
-    "score": 79
+    "ap": 111116,
+    "policies": 63,
+    "score": 82
    },
    {
     "rank": 6,
@@ -362,21 +362,21 @@
    },
    {
     "rank": 10,
+    "name": "Mellissa S Luna",
+    "score_name": "Mellissa S Luna",
+    "slug": "mellissa-s-luna",
+    "ap": 31553,
+    "policies": 31,
+    "score": 47
+   },
+   {
+    "rank": 11,
     "name": "Izick Raymond Ruiz",
     "score_name": "Izick Raymond Ruiz",
     "slug": "izick-raymond-ruiz",
     "ap": 31368,
     "policies": 29,
     "score": 47
-   },
-   {
-    "rank": 11,
-    "name": "Mellissa S Luna",
-    "score_name": "Mellissa S Luna",
-    "slug": "mellissa-s-luna",
-    "ap": 30291,
-    "policies": 30,
-    "score": 45
    },
    {
     "rank": 12,
@@ -401,9 +401,9 @@
     "name": "Melanie Mafuahingano",
     "score_name": "Melanie Mafuahingano",
     "slug": "melanie-mafuahingano",
-    "ap": 21434,
-    "policies": 19,
-    "score": 36
+    "ap": 22183,
+    "policies": 20,
+    "score": 38
    },
    {
     "rank": 15,
@@ -556,7 +556,7 @@
     "slug": "sukhraj-sandhu",
     "ap": 7156,
     "policies": 3,
-    "score": 8
+    "score": 7
    },
    {
     "rank": 32,
@@ -776,6 +776,15 @@
    },
    {
     "rank": 56,
+    "name": "Lane Anderson",
+    "score_name": "Lane Anderson",
+    "slug": "lane-anderson",
+    "ap": 3215,
+    "policies": 3,
+    "score": 6
+   },
+   {
+    "rank": 57,
     "name": "Carter Casselbury",
     "score_name": "Carter Casselbury",
     "slug": "carter-casselbury",
@@ -784,7 +793,7 @@
     "score": 5
    },
    {
-    "rank": 57,
+    "rank": 58,
     "name": "Tay Nobles",
     "score_name": "Tay Nobles",
     "slug": "tay-nobles",
@@ -793,7 +802,7 @@
     "score": 4
    },
    {
-    "rank": 58,
+    "rank": 59,
     "name": "Morgan Whiteman",
     "score_name": "Morgan Whiteman",
     "slug": "morgan-whiteman",
@@ -802,7 +811,7 @@
     "score": 3
    },
    {
-    "rank": 59,
+    "rank": 60,
     "name": "Adrian Lopez Olaiz",
     "score_name": "Adrian Lopez Olaiz",
     "slug": "adrian-lopez-olaiz",
@@ -811,20 +820,11 @@
     "score": 3
    },
    {
-    "rank": 60,
+    "rank": 61,
     "name": "Fehoko Sekona",
     "score_name": "Fehoko Sekona",
     "slug": "fehoko-sekona",
     "ap": 2684,
-    "policies": 2,
-    "score": 3
-   },
-   {
-    "rank": 61,
-    "name": "Lane Anderson",
-    "score_name": "Lane Anderson",
-    "slug": "lane-anderson",
-    "ap": 2372,
     "policies": 2,
     "score": 3
    },

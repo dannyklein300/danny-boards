@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-24T05:58:00-07:00",
+ "updated": "2026-12-25T07:59:00-05:00",
  "source": "Source: Pinnacle Score · Self Made Life Agency · Issued AP",
  "team_filter": "Self Made Life Agency",
  "metric": "Issued AP",
@@ -41,9 +41,9 @@
   "preview_label": "December 2026 issued AP from Pinnacle Score. Q1 2027 starts Jan 1.",
   "preview_period": "2026-12",
   "preview_url": "https://www.score.insure/leaderboard?month=2026-12&teams=Self+Made+Life+Agency",
-  "total": 199337,
-  "policies": 146,
-  "agents_sum": 199339,
+  "total": 209859,
+  "policies": 154,
+  "agents_sum": 209862,
   "agents": [
    {
     "name": "Salote Tupoumalohi",
@@ -54,8 +54,8 @@
    {
     "name": "Steven Shatkin",
     "score_name": "Steven Shatkin",
-    "ap": 23548,
-    "policies": 17
+    "ap": 24597,
+    "policies": 18
    },
    {
     "name": "Logan Knecht",
@@ -66,8 +66,8 @@
    {
     "name": "Spencer Town",
     "score_name": "Spencer Town",
-    "ap": 16600,
-    "policies": 12
+    "ap": 17541,
+    "policies": 13
    },
    {
     "name": "Justin McKnight",
@@ -76,16 +76,16 @@
     "policies": 9
    },
    {
+    "name": "Robert Tellez",
+    "score_name": "Robert Tellez",
+    "ap": 14658,
+    "policies": 10
+   },
+   {
     "name": "Joseph Delpino",
     "score_name": "Joseph Delpino",
     "ap": 12109,
     "policies": 10
-   },
-   {
-    "name": "Robert Tellez",
-    "score_name": "Robert Tellez",
-    "ap": 11566,
-    "policies": 8
    },
    {
     "name": "Tajveer Singh",
@@ -128,6 +128,12 @@
     "score_name": "Jonathan Ramos Pagan",
     "ap": 3821,
     "policies": 3
+   },
+   {
+    "name": "Adolfo Castillo",
+    "score_name": "Adolfo Castillo",
+    "ap": 3604,
+    "policies": 1
    },
    {
     "name": "Izick Raymond Ruiz",
@@ -220,6 +226,12 @@
     "policies": 1
    },
    {
+    "name": "Crete Vallery",
+    "score_name": "Crete Vallery",
+    "ap": 1231,
+    "policies": 2
+   },
+   {
     "name": "Robert (Bobby) Barton",
     "score_name": "Robert (Bobby) Barton",
     "ap": 900,
@@ -235,6 +247,12 @@
     "name": "Demond Maack",
     "score_name": "Demond Maack",
     "ap": 702,
+    "policies": 1
+   },
+   {
+    "name": "Zeshan Raja",
+    "score_name": "Zeshan Raja",
+    "ap": 606,
     "policies": 1
    },
    {
@@ -275,27 +293,27 @@
     "name": "150K Club"
    }
   ],
-  "total": 1528588,
-  "policies": 1116,
-  "agents_sum": 1528588,
+  "total": 1539111,
+  "policies": 1124,
+  "agents_sum": 1539110,
   "agents": [
    {
     "rank": 1,
     "name": "Steven Shatkin",
     "score_name": "Steven Shatkin",
     "slug": "steven-shatkin",
-    "ap": 305405,
-    "policies": 188,
-    "score": 322
+    "ap": 306454,
+    "policies": 189,
+    "score": 323
    },
    {
     "rank": 2,
     "name": "Spencer Town",
     "score_name": "Spencer Town",
     "slug": "spencer-town",
-    "ap": 138121,
-    "policies": 88,
-    "score": 191
+    "ap": 139062,
+    "policies": 89,
+    "score": 193
    },
    {
     "rank": 3,
@@ -398,21 +416,21 @@
    },
    {
     "rank": 14,
+    "name": "Robert Tellez",
+    "score_name": "Robert Tellez",
+    "slug": "robert-tellez",
+    "ap": 24293,
+    "policies": 20,
+    "score": 27
+   },
+   {
+    "rank": 15,
     "name": "Melanie Mafuahingano",
     "score_name": "Melanie Mafuahingano",
     "slug": "melanie-mafuahingano",
     "ap": 22183,
     "policies": 20,
-    "score": 38
-   },
-   {
-    "rank": 15,
-    "name": "Robert Tellez",
-    "score_name": "Robert Tellez",
-    "slug": "robert-tellez",
-    "ap": 21202,
-    "policies": 18,
-    "score": 24
+    "score": 37
    },
    {
     "rank": 16,
@@ -446,9 +464,9 @@
     "name": "Crete Vallery",
     "score_name": "Crete Vallery",
     "slug": "crete-vallery",
-    "ap": 13213,
-    "policies": 8,
-    "score": 12
+    "ap": 14444,
+    "policies": 10,
+    "score": 16
    },
    {
     "rank": 20,
@@ -668,6 +686,15 @@
    },
    {
     "rank": 44,
+    "name": "Adolfo Castillo",
+    "score_name": "Adolfo Castillo",
+    "slug": "adolfo-castillo",
+    "ap": 5185,
+    "policies": 2,
+    "score": 6
+   },
+   {
+    "rank": 45,
     "name": "Ashley Allen",
     "score_name": "Ashley Allen",
     "slug": "ashley-allen",
@@ -676,7 +703,7 @@
     "score": 7
    },
    {
-    "rank": 45,
+    "rank": 46,
     "name": "Shane Stephens",
     "score_name": "Shane Stephens",
     "slug": "shane-stephens",
@@ -685,7 +712,7 @@
     "score": 9
    },
    {
-    "rank": 46,
+    "rank": 47,
     "name": "Ginger Haskins",
     "score_name": "Ginger Haskins",
     "slug": "ginger-haskins",
@@ -694,7 +721,7 @@
     "score": 8
    },
    {
-    "rank": 47,
+    "rank": 48,
     "name": "Ramon Ruiz",
     "score_name": "Ramon Ruiz",
     "slug": "ramon-ruiz",
@@ -703,7 +730,7 @@
     "score": 4
    },
    {
-    "rank": 48,
+    "rank": 49,
     "name": "Patrick Rotondo",
     "score_name": "Patrick Rotondo",
     "slug": "patrick-rotondo",
@@ -712,7 +739,7 @@
     "score": 3
    },
    {
-    "rank": 49,
+    "rank": 50,
     "name": "James Wyman",
     "score_name": "James Wyman",
     "slug": "james-wyman",
@@ -721,7 +748,7 @@
     "score": 8
    },
    {
-    "rank": 50,
+    "rank": 51,
     "name": "Da'Meon Wilkes",
     "score_name": "Da'Meon Wilkes",
     "slug": "da-meon-wilkes",
@@ -730,7 +757,7 @@
     "score": 7
    },
    {
-    "rank": 51,
+    "rank": 52,
     "name": "Nia Ramos",
     "score_name": "Nia Ramos",
     "slug": "nia-ramos",
@@ -739,7 +766,7 @@
     "score": 9
    },
    {
-    "rank": 52,
+    "rank": 53,
     "name": "Jared Timmons",
     "score_name": "Jared Timmons",
     "slug": "jared-timmons",
@@ -748,7 +775,7 @@
     "score": 6
    },
    {
-    "rank": 53,
+    "rank": 54,
     "name": "Logan Parker",
     "score_name": "Logan Parker",
     "slug": "logan-parker",
@@ -757,7 +784,7 @@
     "score": 3
    },
    {
-    "rank": 54,
+    "rank": 55,
     "name": "Alia Al-Mazem",
     "score_name": "Alia Al-Mazem",
     "slug": "alia-al-mazem",
@@ -766,7 +793,7 @@
     "score": 7
    },
    {
-    "rank": 55,
+    "rank": 56,
     "name": "Cody Bryant",
     "score_name": "Cody Bryant",
     "slug": "cody-bryant",
@@ -775,7 +802,7 @@
     "score": 6
    },
    {
-    "rank": 56,
+    "rank": 57,
     "name": "Lane Anderson",
     "score_name": "Lane Anderson",
     "slug": "lane-anderson",
@@ -784,7 +811,7 @@
     "score": 6
    },
    {
-    "rank": 57,
+    "rank": 58,
     "name": "Carter Casselbury",
     "score_name": "Carter Casselbury",
     "slug": "carter-casselbury",
@@ -793,7 +820,7 @@
     "score": 5
    },
    {
-    "rank": 58,
+    "rank": 59,
     "name": "Tay Nobles",
     "score_name": "Tay Nobles",
     "slug": "tay-nobles",
@@ -802,7 +829,7 @@
     "score": 4
    },
    {
-    "rank": 59,
+    "rank": 60,
     "name": "Morgan Whiteman",
     "score_name": "Morgan Whiteman",
     "slug": "morgan-whiteman",
@@ -811,7 +838,7 @@
     "score": 3
    },
    {
-    "rank": 60,
+    "rank": 61,
     "name": "Adrian Lopez Olaiz",
     "score_name": "Adrian Lopez Olaiz",
     "slug": "adrian-lopez-olaiz",
@@ -820,7 +847,7 @@
     "score": 3
    },
    {
-    "rank": 61,
+    "rank": 62,
     "name": "Fehoko Sekona",
     "score_name": "Fehoko Sekona",
     "slug": "fehoko-sekona",
@@ -829,7 +856,7 @@
     "score": 3
    },
    {
-    "rank": 62,
+    "rank": 63,
     "name": "Owen Harris",
     "score_name": "Owen Harris",
     "slug": "owen-harris",
@@ -838,7 +865,7 @@
     "score": 4
    },
    {
-    "rank": 63,
+    "rank": 64,
     "name": "Alvaro Andres Hernandez",
     "score_name": "Alvaro Andres Hernandez",
     "slug": "alvaro-andres-hernandez",
@@ -847,7 +874,7 @@
     "score": 3
    },
    {
-    "rank": 64,
+    "rank": 65,
     "name": "Danny Klein",
     "score_name": "Daniel Klein",
     "slug": "danny-klein",
@@ -856,7 +883,7 @@
     "score": 4
    },
    {
-    "rank": 65,
+    "rank": 66,
     "name": "Alex Rohan",
     "score_name": "Alex Rohan",
     "slug": "alex-rohan",
@@ -865,7 +892,7 @@
     "score": 2
    },
    {
-    "rank": 66,
+    "rank": 67,
     "name": "Samantha Fisch",
     "score_name": "Samantha Fisch",
     "slug": "samantha-fisch",
@@ -874,7 +901,7 @@
     "score": 2
    },
    {
-    "rank": 67,
+    "rank": 68,
     "name": "Jonathan Patterson",
     "score_name": "Jonathan Patterson",
     "slug": "jonathan-patterson",
@@ -883,20 +910,11 @@
     "score": 3
    },
    {
-    "rank": 68,
+    "rank": 69,
     "name": "Jose Arias",
     "score_name": "Jose Arias",
     "slug": "jose-arias",
     "ap": 1595,
-    "policies": 1,
-    "score": 2
-   },
-   {
-    "rank": 69,
-    "name": "Adolfo Castillo",
-    "score_name": "Adolfo Castillo",
-    "slug": "adolfo-castillo",
-    "ap": 1581,
     "policies": 1,
     "score": 2
    },
@@ -1118,6 +1136,15 @@
    },
    {
     "rank": 94,
+    "name": "Zeshan Raja",
+    "score_name": "Zeshan Raja",
+    "slug": "zeshan-raja",
+    "ap": 606,
+    "policies": 1,
+    "score": 2
+   },
+   {
+    "rank": 95,
     "name": "Carlos Fierro",
     "score_name": "Carlos Fierro",
     "slug": "carlos-fierro",
@@ -1126,7 +1153,7 @@
     "score": 1
    },
    {
-    "rank": 95,
+    "rank": 96,
     "name": "Alexandria Moore",
     "score_name": "Alexandria Moore",
     "slug": "alexandria-moore",
@@ -1135,7 +1162,7 @@
     "score": 1
    },
    {
-    "rank": 96,
+    "rank": 97,
     "name": "Daniel Miller",
     "score_name": "Daniel Miller",
     "slug": "daniel-miller",
@@ -1144,7 +1171,7 @@
     "score": 1
    },
    {
-    "rank": 97,
+    "rank": 98,
     "name": "Jeremy Aguilar",
     "score_name": "Jeremy Aguilar",
     "slug": "jeremy-aguilar",
@@ -1153,7 +1180,7 @@
     "score": 1
    },
    {
-    "rank": 98,
+    "rank": 99,
     "name": "Build Kingdom Financial",
     "score_name": "Build Kingdom Financial",
     "slug": "build-kingdom-financial",
@@ -1162,7 +1189,7 @@
     "score": 1
    },
    {
-    "rank": 99,
+    "rank": 100,
     "name": "Jayson Arnoldus",
     "score_name": "Jayson Arnoldus",
     "slug": "jayson-arnoldus",
