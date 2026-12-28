@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-28T11:34:08-07:00",
+"generated": "2026-12-28T12:37:59-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -14,6 +14,13 @@
 "name": "Spencer",
 "team": "SML",
 "ap": 1498.0,
+"deals": 1
+},
+{
+"rank": 2,
+"name": "Justin McKnight",
+"team": "SML",
+"ap": 1344.0,
 "deals": 1
 }
 ]
