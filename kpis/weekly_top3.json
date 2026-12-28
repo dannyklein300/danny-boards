@@ -1,7 +1,15 @@
 {
-"generated": "2026-12-27T21:38:47-07:00",
+"generated": "2026-12-28T09:41:06-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
+{
+"show_monday": "2027-01-04",
+"show_at": "2027-01-04T08:00:00-07:00",
+"week_start": "2026-12-28",
+"week_end": "2027-01-03",
+"label": "Dec 28, 2026 – Jan 3, 2027",
+"top3": []
+},
 {
 "show_monday": "2026-12-28",
 "show_at": "2026-12-28T08:00:00-07:00",
@@ -18,8 +26,8 @@
 },
 {
 "rank": 2,
-"name": "Demond",
-"team": "SML",
+"name": "Demond Maack",
+"team": "UL",
 "ap": 9182.04,
 "deals": 4
 },
@@ -329,36 +337,6 @@
 "team": "SML",
 "ap": 8339.64,
 "deals": 5
-}
-]
-},
-{
-"show_monday": "2026-10-12",
-"show_at": "2026-10-12T08:00:00-07:00",
-"week_start": "2026-10-05",
-"week_end": "2026-10-11",
-"label": "Oct 5 – Oct 11, 2026",
-"top3": [
-{
-"rank": 1,
-"name": "Naki Tupoumalohi",
-"team": "SML",
-"ap": 22126.68,
-"deals": 3
-},
-{
-"rank": 2,
-"name": "Steve Shatkin",
-"team": "SML",
-"ap": 14025.0,
-"deals": 5
-},
-{
-"rank": 3,
-"name": "Justin McKnight",
-"team": "SML",
-"ap": 10758.12,
-"deals": 6
 }
 ]
 }
