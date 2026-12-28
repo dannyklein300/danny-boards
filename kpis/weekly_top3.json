@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-28T09:41:06-07:00",
+"generated": "2026-12-28T11:34:08-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -8,7 +8,15 @@
 "week_start": "2026-12-28",
 "week_end": "2027-01-03",
 "label": "Dec 28, 2026 – Jan 3, 2027",
-"top3": []
+"top3": [
+{
+"rank": 1,
+"name": "Spencer",
+"team": "SML",
+"ap": 1498.0,
+"deals": 1
+}
+]
 },
 {
 "show_monday": "2026-12-28",
