@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-28T12:37:59-07:00",
+"generated": "2026-12-28T13:33:39-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -18,6 +18,13 @@
 },
 {
 "rank": 2,
+"name": "Logan Knecht",
+"team": "SML",
+"ap": 1433.76,
+"deals": 1
+},
+{
+"rank": 3,
 "name": "Justin McKnight",
 "team": "SML",
 "ap": 1344.0,
