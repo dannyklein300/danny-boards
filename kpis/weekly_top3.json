@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-29T12:29:19-07:00",
+"generated": "2026-12-29T13:23:04-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -11,24 +11,24 @@
 "top3": [
 {
 "rank": 1,
+"name": "Logan Knecht",
+"team": "SML",
+"ap": 8633.76,
+"deals": 2
+},
+{
+"rank": 2,
 "name": "Chayce Glassow",
 "team": "SML",
 "ap": 3672.36,
 "deals": 2
 },
 {
-"rank": 2,
+"rank": 3,
 "name": "Demond Maack",
 "team": "UL",
 "ap": 3651.12,
 "deals": 1
-},
-{
-"rank": 3,
-"name": "Spencer",
-"team": "SML",
-"ap": 2541.0,
-"deals": 2
 }
 ]
 },
