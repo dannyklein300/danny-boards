@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-29T11:27:11-07:00",
+"generated": "2026-12-29T12:29:19-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -11,16 +11,16 @@
 "top3": [
 {
 "rank": 1,
-"name": "Demond Maack",
-"team": "UL",
-"ap": 3651.12,
-"deals": 1
+"name": "Chayce Glassow",
+"team": "SML",
+"ap": 3672.36,
+"deals": 2
 },
 {
 "rank": 2,
-"name": "Chayce Glassow",
-"team": "SML",
-"ap": 3061.08,
+"name": "Demond Maack",
+"team": "UL",
+"ap": 3651.12,
 "deals": 1
 },
 {
