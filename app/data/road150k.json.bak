@@ -1,6 +1,6 @@
 {
  "version": 2,
- "updated": "2026-12-26T08:01:03-05:00",
+ "updated": "2026-12-29T05:56:33-07:00",
  "source": "Source: Pinnacle Score · Self Made Life Agency · Issued AP",
  "team_filter": "Self Made Life Agency",
  "metric": "Issued AP",
@@ -41,9 +41,9 @@
   "preview_label": "December 2026 issued AP from Pinnacle Score. Q1 2027 starts Jan 1.",
   "preview_period": "2026-12",
   "preview_url": "https://www.score.insure/leaderboard?month=2026-12&teams=Self+Made+Life+Agency",
-  "total": 209859,
-  "policies": 154,
-  "agents_sum": 209862,
+  "total": 212559,
+  "policies": 156,
+  "agents_sum": 212561,
   "agents": [
    {
     "name": "Salote Tupoumalohi",
@@ -60,8 +60,8 @@
    {
     "name": "Logan Knecht",
     "score_name": "Logan Knecht",
-    "ap": 17817,
-    "policies": 5
+    "ap": 19249,
+    "policies": 6
    },
    {
     "name": "Spencer Town",
@@ -120,8 +120,8 @@
    {
     "name": "Melanie Mafuahingano",
     "score_name": "Melanie Mafuahingano",
-    "ap": 4415,
-    "policies": 4
+    "ap": 5682,
+    "policies": 5
    },
    {
     "name": "Jonathan Ramos Pagan",
@@ -293,9 +293,9 @@
     "name": "150K Club"
    }
   ],
-  "total": 1539111,
-  "policies": 1124,
-  "agents_sum": 1539110,
+  "total": 1541810,
+  "policies": 1126,
+  "agents_sum": 1541810,
   "agents": [
    {
     "rank": 1,
@@ -313,7 +313,7 @@
     "slug": "spencer-town",
     "ap": 139062,
     "policies": 89,
-    "score": 193
+    "score": 192
    },
    {
     "rank": 3,
@@ -331,7 +331,7 @@
     "slug": "justin-mcknight",
     "ap": 121446,
     "policies": 81,
-    "score": 142
+    "score": 141
    },
    {
     "rank": 5,
@@ -428,9 +428,9 @@
     "name": "Melanie Mafuahingano",
     "score_name": "Melanie Mafuahingano",
     "slug": "melanie-mafuahingano",
-    "ap": 22183,
-    "policies": 20,
-    "score": 36
+    "ap": 23450,
+    "policies": 21,
+    "score": 39
    },
    {
     "rank": 16,
@@ -446,9 +446,9 @@
     "name": "Logan Knecht",
     "score_name": "Logan Knecht",
     "slug": "logan-knecht",
-    "ap": 18219,
-    "policies": 6,
-    "score": 15
+    "ap": 19652,
+    "policies": 7,
+    "score": 18
    },
    {
     "rank": 18,
@@ -511,7 +511,7 @@
     "slug": "jaiden-javier",
     "ap": 9300,
     "policies": 10,
-    "score": null
+    "score": 18
    },
    {
     "rank": 25,
@@ -547,7 +547,7 @@
     "slug": "tyler-lehmann",
     "ap": 7842,
     "policies": 5,
-    "score": 9
+    "score": 8
    },
    {
     "rank": 29,
