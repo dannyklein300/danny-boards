@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-30T19:34:28-07:00",
+"generated": "2026-12-31T09:43:24-07:00",
 "timezone": "America/Phoenix",
 "weeks": [
 {
@@ -18,17 +18,17 @@
 },
 {
 "rank": 2,
+"name": "Chayce Glassow",
+"team": "SML",
+"ap": 6980.16,
+"deals": 4
+},
+{
+"rank": 3,
 "name": "Spencer",
 "team": "SML",
 "ap": 5708.0,
 "deals": 5
-},
-{
-"rank": 3,
-"name": "Chayce Glassow",
-"team": "SML",
-"ap": 5650.56,
-"deals": 3
 }
 ]
 },
