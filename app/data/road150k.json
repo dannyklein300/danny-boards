@@ -1,19 +1,19 @@
 {
  "version": 2,
- "updated": "2027-01-01T06:06:00-07:00",
+ "updated": "2027-01-02T05:59:00-07:00",
  "source": "Source: Pinnacle Score · Self Made Life Agency · Issued AP",
  "team_filter": "Self Made Life Agency",
  "metric": "Issued AP",
  "preview": false,
  "q1": {
-  "total": 22448,
-  "policies": 17,
+  "total": 26068,
+  "policies": 20,
   "agents": [
    {
     "name": "Spencer Town",
     "score_name": "Spencer Town",
-    "ap": 9265,
-    "policies": 7
+    "ap": 10443,
+    "policies": 8
    },
    {
     "name": "Steven Shatkin",
@@ -40,9 +40,21 @@
     "policies": 1
    },
    {
+    "name": "Dustyn Howard",
+    "score_name": "Dustyn Howard",
+    "ap": 1623,
+    "policies": 1
+   },
+   {
     "name": "Emanuel Caraballo",
     "score_name": "Emanuel Caraballo",
     "ap": 931,
+    "policies": 1
+   },
+   {
+    "name": "Brandon Hall",
+    "score_name": "Brandon Hall",
+    "ap": 819,
     "policies": 1
    }
   ],
@@ -59,8 +71,8 @@
     "month": "2027-01",
     "url": "https://www.score.insure/leaderboard?month=2027-01&teams=Self+Made+Life+Agency",
     "status": "captured",
-    "total": 22448,
-    "policies": 17
+    "total": 26068,
+    "policies": 20
    },
    {
     "month": "2027-02",
@@ -78,7 +90,7 @@
    }
   ],
   "goal": null,
-  "agents_sum": 22448
+  "agents_sum": 26068
  },
  "year": {
   "label": "2027",
@@ -110,18 +122,18 @@
     "name": "150K Club"
    }
   ],
-  "total": 22448,
-  "policies": 17,
-  "agents_sum": 22448,
+  "total": 26068,
+  "policies": 20,
+  "agents_sum": 26068,
   "agents": [
    {
     "rank": 1,
     "name": "Spencer Town",
     "score_name": "Spencer Town",
     "slug": "spencer-town",
-    "ap": 9265,
-    "policies": 7,
-    "score": 15
+    "ap": 10443,
+    "policies": 8,
+    "score": 17
    },
    {
     "rank": 2,
@@ -161,12 +173,30 @@
    },
    {
     "rank": 6,
+    "name": "Dustyn Howard",
+    "score_name": "Dustyn Howard",
+    "slug": "dustyn-howard",
+    "ap": 1623,
+    "policies": 1,
+    "score": 2
+   },
+   {
+    "rank": 7,
     "name": "Emanuel Caraballo",
     "score_name": "Emanuel Caraballo",
     "slug": "emanuel-caraballo",
     "ap": 931,
     "policies": 1,
     "score": null
+   },
+   {
+    "rank": 8,
+    "name": "Brandon Hall",
+    "score_name": "Brandon Hall",
+    "slug": "brandon-hall",
+    "ap": 819,
+    "policies": 1,
+    "score": 2
    }
   ]
  }
